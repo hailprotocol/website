@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -58,7 +60,7 @@
       <li><a href="/spec/bridges/"><span class="tn">11</span><span>Bridges</span></a></li>
       <li><a href="/spec/security/"><span class="tn">12</span><span>Security considerations</span></a></li>
       <li><a href="/spec/privacy/"><span class="tn">13</span><span>Privacy considerations</span></a></li>
-      <li class="on"><a href="/spec/errors/" aria-current="page"><span class="tn">14</span><span>Errors</span></a><ol><li><a href="#codes"><span>Codes</span></a></li><li><a href="#silent-outcomes"><span>Silent outcomes</span></a></li></ol></li>
+      <li class="on"><a href="/spec/errors/" aria-current="page"><span class="tn">14</span><span>Errors</span></a><ol><li><a href="#codes"><span class="tn"></span><span>Codes</span></a></li><li><a href="#silent-outcomes"><span class="tn"></span><span>Silent outcomes</span></a></li></ol></li>
       <li><a href="/spec/conformance/"><span class="tn">15</span><span>Conformance and versions</span></a></li>
       <li><a href="/spec/appendix-did/"><span class="tn">A</span><span>Appendix: DID mapping (optional)</span></a></li>
     </ol>
@@ -86,7 +88,7 @@
         <li><a href="/spec/bridges/"><span class="tn">11</span><span>Bridges</span></a></li>
         <li><a href="/spec/security/"><span class="tn">12</span><span>Security considerations</span></a></li>
         <li><a href="/spec/privacy/"><span class="tn">13</span><span>Privacy considerations</span></a></li>
-        <li class="on"><a href="/spec/errors/" aria-current="page"><span class="tn">14</span><span>Errors</span></a><ol><li><a href="#codes"><span>Codes</span></a></li><li><a href="#silent-outcomes"><span>Silent outcomes</span></a></li></ol></li>
+        <li class="on"><a href="/spec/errors/" aria-current="page"><span class="tn">14</span><span>Errors</span></a><ol><li><a href="#codes"><span class="tn"></span><span>Codes</span></a></li><li><a href="#silent-outcomes"><span class="tn"></span><span>Silent outcomes</span></a></li></ol></li>
         <li><a href="/spec/conformance/"><span class="tn">15</span><span>Conformance and versions</span></a></li>
         <li><a href="/spec/appendix-did/"><span class="tn">A</span><span>Appendix: DID mapping (optional)</span></a></li>
       </ol>
@@ -98,7 +100,7 @@
   <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_RATE_LIMITED&quot;</span><span class="p">,</span>
   <span class="k">&quot;message&quot;</span>: <span class="s">&quot;Too many knocks from ara.ax today&quot;</span><span class="p">,</span>
   <span class="k">&quot;retryAfterMs&quot;</span>: <span class="n">3600000</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/error.json"><code>schemas/v1/error.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/error.json"><code>schemas/v1/error.json</code></a></figcaption></figure>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td><code>code</code></td><td>Stable machine readable code. Clients act on this, never on <code>message</code>.</td></tr>
 <tr><td><code>message</code></td><td>Human readable text for logs. <span class="kw">MUST NOT</span> reveal hidden principals or blocks.</td></tr>
@@ -106,20 +108,20 @@
 </tbody></table></div>
 <p>Errors for single events inside a transaction use the same object under <code>results[].error</code> (<a href="/spec/federation-api/#2-send">09</a>).</p>
 <h2 id="codes"><span class="ht">Codes</span><a class="anchor" href="#codes" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Code</th><th scope="col">HTTP</th><th scope="col">When</th></tr></thead><tbody>
-<tr><td><code>HAIL_BAD_REQUEST</code></td><td>400</td><td>The body is not valid JSON or does not match the schema</td></tr>
-<tr><td><code>HAIL_BAD_EVENT</code></td><td>400</td><td>An event fails validation: schema, signature, hash, <code>onBehalfOf</code>, <code>performer</code>, state machine, wrong sender</td></tr>
-<tr><td><code>HAIL_UNKNOWN_VERSION</code></td><td>400</td><td>Unsupported API, spec or conversation version</td></tr>
-<tr><td><code>HAIL_UNAUTHORIZED</code></td><td>401</td><td>Missing or invalid request signature</td></tr>
-<tr><td><code>HAIL_FORBIDDEN</code></td><td>403</td><td>Server ACL, not a member, not allowed to send this event type</td></tr>
-<tr><td><code>HAIL_KNOCK_REQUIRED</code></td><td>403</td><td>The target accepts contact only after a knock</td></tr>
-<tr><td><code>HAIL_GRANT_REQUIRED</code></td><td>403</td><td>No live grant covers the skill or resource</td></tr>
-<tr><td><code>HAIL_CHAIN_TOO_DEEP</code></td><td>403</td><td>More than 4 hops, or a principal appears twice in the chain</td></tr>
-<tr><td><code>HAIL_NOT_FOUND</code></td><td>404</td><td>Missing, or hidden from this caller (the two are not told apart)</td></tr>
-<tr><td><code>HAIL_HANDLE_MOVED</code></td><td>410</td><td>The handle was renamed within 90 days; the body adds <code>handle</code> with the new one</td></tr>
-<tr><td><code>HAIL_TOO_LARGE</code></td><td>413</td><td>Transaction over 50 events, 50 signals or 1 MiB</td></tr>
-<tr><td><code>HAIL_BUDGET_EXCEEDED</code></td><td>429</td><td>The task or grant budget is used up</td></tr>
-<tr><td><code>HAIL_RATE_LIMITED</code></td><td>429</td><td>Too many requests or knocks; see <code>retryAfterMs</code></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">HTTP</th><th scope="col" role="columnheader">When</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_BAD_REQUEST</code></td><td role="cell" data-label="HTTP">400</td><td role="cell" data-label="When">The body is not valid JSON or does not match the schema</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_BAD_EVENT</code></td><td role="cell" data-label="HTTP">400</td><td role="cell" data-label="When">An event fails validation: schema, signature, hash, <code>onBehalfOf</code>, <code>performer</code>, state machine, wrong sender</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_UNKNOWN_VERSION</code></td><td role="cell" data-label="HTTP">400</td><td role="cell" data-label="When">Unsupported API, spec or conversation version</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_UNAUTHORIZED</code></td><td role="cell" data-label="HTTP">401</td><td role="cell" data-label="When">Missing or invalid request signature</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_FORBIDDEN</code></td><td role="cell" data-label="HTTP">403</td><td role="cell" data-label="When">Server ACL, not a member, not allowed to send this event type</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_KNOCK_REQUIRED</code></td><td role="cell" data-label="HTTP">403</td><td role="cell" data-label="When">The target accepts contact only after a knock</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_GRANT_REQUIRED</code></td><td role="cell" data-label="HTTP">403</td><td role="cell" data-label="When">No live grant covers the skill or resource</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_CHAIN_TOO_DEEP</code></td><td role="cell" data-label="HTTP">403</td><td role="cell" data-label="When">More than 4 hops, or a principal appears twice in the chain</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_NOT_FOUND</code></td><td role="cell" data-label="HTTP">404</td><td role="cell" data-label="When">Missing, or hidden from this caller (the two are not told apart)</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_HANDLE_MOVED</code></td><td role="cell" data-label="HTTP">410</td><td role="cell" data-label="When">The handle was renamed within 90 days; the body adds <code>handle</code> with the new one</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_TOO_LARGE</code></td><td role="cell" data-label="HTTP">413</td><td role="cell" data-label="When">Transaction over 50 events, 50 signals or 1 MiB</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_BUDGET_EXCEEDED</code></td><td role="cell" data-label="HTTP">429</td><td role="cell" data-label="When">The task or grant budget is used up</td></tr>
+<tr role="row"><td role="cell" data-label="Code"><code>HAIL_RATE_LIMITED</code></td><td role="cell" data-label="HTTP">429</td><td role="cell" data-label="When">Too many requests or knocks; see <code>retryAfterMs</code></td></tr>
 </tbody></table></div>
 <p>Other codes:</p>
 <ul>
@@ -134,7 +136,7 @@
       <a class="prev" href="/spec/privacy/" rel="prev"><span class="pl">Previous</span><span class="pt">13. Privacy considerations</span></a>
       <a class="next" href="/spec/conformance/" rel="next"><span class="pl">Next</span><span class="pt">15. Conformance and versions</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/14-errors.md"><code>spec/14-errors.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/14-errors.md"><code>spec/14-errors.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -145,9 +147,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

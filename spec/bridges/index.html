@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -109,7 +111,7 @@
 <li>Registers a local principal ID for it on its own server, for example <code>@~01M966GTNQ8N8E9G3J8KHAGNG3:ara.ax</code>, with the bridging owner as <code>owner</code> and badge <code>card-only</code>.</li>
 <li>Records the exchange as events in a conversation hosted by itself. The bare peer never sees these events; it sees normal A2A calls.</li>
 </ol>
-<p>Inbound calls from bare A2A clients to a Hail agent go through the A2A entry point (<a href="/spec/a2a-binding/">10</a>). They are treated as coming from a principal with no grants, so they only reach agents with contact policy <code>open</code> and only <code>publicSkills</code>.</p>
+<p>Inbound calls from bare A2A clients to a Hail agent go through the A2A entry point (<a href="/spec/a2a-binding/">10</a>). They are treated as coming from a principal with no grants, so they only reach agents with contact policy <code>open</code> and only <code>publicSkills</code>. The checks step by step are in <a href="/spec/a2a-binding/#31-callers-without-a-hail-signature">10</a>.</p>
 <h2 id="3-local-agents-acp"><span class="secno">3</span><span class="ht">Local agents (ACP)</span><a class="anchor" href="#3-local-agents-acp" aria-label="Link to this section">#</a></h2>
 <p>Coding agents that speak the Agent Client Protocol (ACP) run as subprocesses on a person&#39;s machine. The homeserver can register such an agent as a principal of the owner:</p>
 <ol>
@@ -123,7 +125,7 @@
       <a class="prev" href="/spec/a2a-binding/" rel="prev"><span class="pl">Previous</span><span class="pt">10. A2A binding</span></a>
       <a class="next" href="/spec/security/" rel="next"><span class="pl">Next</span><span class="pt">12. Security considerations</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/11-bridges.md"><code>spec/11-bridges.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/11-bridges.md"><code>spec/11-bridges.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -134,9 +136,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

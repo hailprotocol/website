@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -110,7 +112,7 @@
 <li>자기 서버에 그 에이전트의 로컬 주체 ID를 등록한다. 예를 들어 <code>@~01M966GTNQ8N8E9G3J8KHAGNG3:ara.ax</code>로, 다리를 놓은 주인을 <code>owner</code>로, 배지는 <code>card-only</code>로 둔다.</li>
 <li>주고받은 내용을 자기가 호스트인 대화에 이벤트로 남긴다. 맨 상대는 이 이벤트를 보지 못하고, 평범한 A2A 호출만 본다.</li>
 </ol>
-<p>맨 A2A 클라이언트가 Hail 에이전트를 부르면 A2A 입구(<a href="/ko/spec/a2a-binding/">10</a>)로 들어온다. 허가가 하나도 없는 주체가 부른 것으로 다루므로, 연락 정책이 <code>open</code>인 에이전트의 <code>publicSkills</code>에만 닿는다.</p>
+<p>맨 A2A 클라이언트가 Hail 에이전트를 부르면 A2A 입구(<a href="/ko/spec/a2a-binding/">10</a>)로 들어온다. 허가가 하나도 없는 주체가 부른 것으로 다루므로, 연락 정책이 <code>open</code>인 에이전트의 <code>publicSkills</code>에만 닿는다. 단계별 확인은 <a href="/ko/spec/a2a-binding/#31-hail-서명이-없는-호출자">10</a>에 있다.</p>
 <h2 id="3-로컬-에이전트acp"><span class="secno">3</span><span class="ht">로컬 에이전트(ACP)</span><a class="anchor" href="#3-로컬-에이전트acp" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>Agent Client Protocol(ACP)을 말하는 코딩 에이전트는 사람의 컴퓨터에서 하위 프로세스로 돈다. 홈서버는 이런 에이전트를 주인의 주체로 등록할 수 있다.</p>
 <ol>
@@ -124,7 +126,7 @@
       <a class="prev" href="/ko/spec/a2a-binding/" rel="prev"><span class="pl">이전</span><span class="pt">10. A2A 연결</span></a>
       <a class="next" href="/ko/spec/security/" rel="next"><span class="pl">다음</span><span class="pt">12. 보안 고려 사항</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/11-bridges.md">이 문서의 원본</a>은 <code>ko/spec/11-bridges.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/11-bridges.md">이 문서의 원본</a>은 <code>ko/spec/11-bridges.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -135,9 +137,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -104,7 +106,7 @@
 <p>If <code>S</code> carries a port, skip steps 1 and 2 and connect to that port directly.</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
   <span class="k">&quot;hail.server&quot;</span>: <span class="s">&quot;hail.example.com:443&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/well-known.json"><code>schemas/v1/well-known.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/well-known.json"><code>schemas/v1/well-known.json</code></a></figcaption></figure>
 <p>Rules:</p>
 <ol>
 <li>The TLS certificate presented by the target host <span class="kw">MUST</span> be valid for that host (the delegated name, not <code>S</code>). The well-known file itself <span class="kw">MUST</span> be fetched over HTTPS with a certificate valid for <code>S</code>.</li>
@@ -126,7 +128,7 @@
   <span class="k">&quot;principalId&quot;</span>: <span class="s">&quot;@~01M996Y7N38PR21BYY870PFZ44:example.com&quot;</span><span class="p">,</span>
   <span class="k">&quot;kind&quot;</span>: <span class="s">&quot;agent&quot;</span><span class="p">,</span>
   <span class="k">&quot;cardUrl&quot;</span>: <span class="s">&quot;https://hail.example.com/_hail/federation/v1/principals/%40~01M996Y7N38PR21BYY870PFZ44%3Aexample.com/card&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/resolve.json"><code>schemas/v1/resolve.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/resolve.json"><code>schemas/v1/resolve.json</code></a></figcaption></figure>
 <ol>
 <li><code>resolve</code> <span class="kw">MUST</span> require a signed request (<a href="/spec/identity-keys/">05</a>). Unsigned requests get 401 <code>HAIL_UNAUTHORIZED</code>.</li>
 <li>A principal that does not exist and a principal the caller may not see <span class="kw">MUST</span> get the same answer: 404 <code>HAIL_NOT_FOUND</code>, with the same body and similar timing. This keeps contact policies from leaking who exists. A principal with contact policy <code>owner</code> is never visible to other servers.</li>
@@ -144,15 +146,17 @@
   <span class="k">&quot;software&quot;</span>: <span class="p">{</span> <span class="k">&quot;name&quot;</span>: <span class="s">&quot;ara&quot;</span><span class="p">,</span> <span class="k">&quot;version&quot;</span>: <span class="s">&quot;1.0.7&quot;</span> <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;specVersions&quot;</span>: <span class="p">[</span><span class="s">&quot;1.0&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;conversationVersions&quot;</span>: <span class="p">[</span><span class="s">&quot;1&quot;</span><span class="p">]</span><span class="p">,</span>
-  <span class="k">&quot;extensions&quot;</span>: <span class="p">[</span><span class="s">&quot;https://hailprotocol.org/ext/v1&quot;</span><span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/server.json"><code>schemas/v1/server.json</code></a></figcaption></figure>
+  <span class="k">&quot;extensions&quot;</span>: <span class="p">[</span><span class="s">&quot;https://hailprotocol.org/ext/v1&quot;</span><span class="p">]</span><span class="p">,</span>
+  <span class="k">&quot;organization&quot;</span>: <span class="p">[</span><span class="s">&quot;example.org&quot;</span><span class="p">]</span>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/server.json"><code>schemas/v1/server.json</code></a></figcaption></figure>
+<p><code>organization</code> is optional. It lists the server names that the operator groups with this one for the contact policy <code>organization</code> (<a href="/spec/access-control/#2-contact-policy">08</a>).</p>
 <p><code>GET /_hail/federation/v1/keys</code> returns the server keys (<a href="/spec/identity-keys/">05</a>).</p>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/namespaces/" rel="prev"><span class="pl">Previous</span><span class="pt">03. Spelling and namespaces</span></a>
       <a class="next" href="/spec/identity-keys/" rel="next"><span class="pl">Next</span><span class="pt">05. Identity and keys</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/04-discovery.md"><code>spec/04-discovery.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/04-discovery.md"><code>spec/04-discovery.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -163,9 +167,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -95,29 +97,29 @@
     <div class="prose">
 <p>Every name in Hail follows one of a few spelling rules, so that a reader can tell from the shape of a string where it belongs.</p>
 <h2 id="1-spelling-rules"><span class="secno">1</span><span class="ht">Spelling rules</span><a class="anchor" href="#1-spelling-rules" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Rule</th><th scope="col">Applies to</th><th scope="col">Example</th></tr></thead><tbody>
-<tr><td><code>hailprotocol</code> is one word and is never split</td><td>Domain, GitHub organization, package names</td><td><code>hailprotocol.org</code>, <code>github.com/hailprotocol</code>, crate <code>hailprotocol</code></td></tr>
-<tr><td><code>hail</code> in lower case</td><td>Wire names: event types, scopes, URI scheme</td><td><code>hail.message</code>, <code>hail:</code></td></tr>
-<tr><td><code>HAIL_</code> in upper case with underscores</td><td>Error codes</td><td><code>HAIL_NOT_FOUND</code></td></tr>
-<tr><td><code>Hail-</code> in HTTP header case</td><td>HTTP header names</td><td><code>Hail-Origin</code>, <code>Hail-Destination</code></td></tr>
-<tr><td><code>/_hail/</code></td><td>HTTP path prefix of the federation API</td><td><code>/_hail/federation/v1/keys</code></td></tr>
-<tr><td>camelCase</td><td>JSON field names, as in A2A</td><td><code>onBehalfOf</code>, <code>originTs</code></td></tr>
-<tr><td>Hyphen</td><td>Only inside URLs and package names</td><td><code>/.well-known/hail/server</code>, <code>rust-sdk</code>, <code>hailprotocol-core</code></td></tr>
-<tr><td>Underscore</td><td>Only inside one segment of an identifier</td><td><code>hail.task.status</code> is split by dots; <code>HAIL_BAD_EVENT</code> joins words by underscores</td></tr>
-<tr><td>Dot</td><td>Only for hierarchy</td><td><code>com.example.calendar</code></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rule</th><th scope="col" role="columnheader">Applies to</th><th scope="col" role="columnheader">Example</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Rule"><code>hailprotocol</code> is one word and is never split</td><td role="cell" data-label="Applies to">Domain, GitHub organization, package names</td><td role="cell" data-label="Example"><code>hailprotocol.org</code>, <code>github.com/hailprotocol</code>, crate <code>hailprotocol</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule"><code>hail</code> in lower case</td><td role="cell" data-label="Applies to">Wire names: event types, scopes, URI scheme</td><td role="cell" data-label="Example"><code>hail.message</code>, <code>hail:</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule"><code>HAIL_</code> in upper case with underscores</td><td role="cell" data-label="Applies to">Error codes</td><td role="cell" data-label="Example"><code>HAIL_NOT_FOUND</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule"><code>Hail-</code> in HTTP header case</td><td role="cell" data-label="Applies to">HTTP header names</td><td role="cell" data-label="Example"><code>Hail-Origin</code>, <code>Hail-Destination</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule"><code>/_hail/</code></td><td role="cell" data-label="Applies to">HTTP path prefix of the federation API</td><td role="cell" data-label="Example"><code>/_hail/federation/v1/keys</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule">camelCase</td><td role="cell" data-label="Applies to">JSON field names, as in A2A</td><td role="cell" data-label="Example"><code>onBehalfOf</code>, <code>originTs</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule">Hyphen</td><td role="cell" data-label="Applies to">Only inside URLs and package names</td><td role="cell" data-label="Example"><code>/.well-known/hail/server</code>, <code>rust-sdk</code>, <code>hailprotocol-core</code></td></tr>
+<tr role="row"><td role="cell" data-label="Rule">Underscore</td><td role="cell" data-label="Applies to">Only inside one segment of an identifier</td><td role="cell" data-label="Example"><code>hail.task.status</code> is split by dots; <code>HAIL_BAD_EVENT</code> joins words by underscores</td></tr>
+<tr role="row"><td role="cell" data-label="Rule">Dot</td><td role="cell" data-label="Applies to">Only for hierarchy</td><td role="cell" data-label="Example"><code>com.example.calendar</code></td></tr>
 </tbody></table></div>
 <p>Repository names inside the <code>hailprotocol</code> organization carry no prefix: <code>specification</code>, <code>rust-sdk</code>, <code>typescript-sdk</code>, <code>conformance</code>, <code>demo</code>, <code>website</code>. Packages are named <code>hailprotocol</code> and <code>hailprotocol-&lt;part&gt;</code> on crates.io and <code>@hailprotocol/&lt;part&gt;</code> on npm.</p>
 <h2 id="2-who-owns-which-names"><span class="secno">2</span><span class="ht">Who owns which names</span><a class="anchor" href="#2-who-owns-which-names" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Kind of name</th><th scope="col">Core (this specification)</th><th scope="col">Proposal stage (HIP 42 as example)</th><th scope="col">Company or product extension</th></tr></thead><tbody>
-<tr><td>Persistent event type</td><td><code>hail.message</code>, <code>hail.task.request</code></td><td><code>hail.hip42.reaction</code></td><td><code>ax.ara.calendar.proposal</code>, <code>com.example.note</code></td></tr>
-<tr><td>Ephemeral type</td><td><code>hail.typing</code>, <code>hail.receipt</code></td><td><code>hail.hip42.presence</code></td><td><code>ax.ara.cursor</code></td></tr>
-<tr><td>Agent Card extension</td><td><code>https://hailprotocol.org/ext/v1</code></td><td><code>https://hailprotocol.org/ext/hip42</code></td><td><code>https://ara.ax/ext/hail-calendar/v1</code></td></tr>
-<tr><td>Scope</td><td><code>skill:&lt;id&gt;</code> (any A2A skill ID)</td><td><code>hail.hip42.thing:read</code></td><td><code>ax.ara.calendar.freebusy:read</code></td></tr>
-<tr><td>Error code</td><td><code>HAIL_NOT_FOUND</code></td><td><code>HAIL_HIP42_NO_REACTIONS</code></td><td><code>AX_ARA_QUOTA</code></td></tr>
-<tr><td>HTTP path</td><td><code>/_hail/federation/v1/...</code>, <code>/_hail/a2a/v1/...</code></td><td><code>/_hail/hip42/v1/...</code></td><td>Not under <code>/_hail/</code></td></tr>
-<tr><td>Well-known</td><td><code>/.well-known/hail/server</code></td><td>Not allowed</td><td>Not allowed</td></tr>
-<tr><td>JSON Schema</td><td><code>https://hailprotocol.org/schema/v1/&lt;name&gt;.json</code></td><td><code>https://hailprotocol.org/schema/hip42/&lt;name&gt;.json</code></td><td>Owner&#39;s own domain</td></tr>
-<tr><td>Part metadata key</td><td><code>https://hailprotocol.org/ext/v1</code></td><td><code>https://hailprotocol.org/ext/hip42</code></td><td>Owner&#39;s own extension URI</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Kind of name</th><th scope="col" role="columnheader">Core (this specification)</th><th scope="col" role="columnheader">Proposal stage (HIP 42 as example)</th><th scope="col" role="columnheader">Company or product extension</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Kind of name">Persistent event type</td><td role="cell" data-label="Core (this specification)"><code>hail.message</code>, <code>hail.task.request</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>hail.hip42.reaction</code></td><td role="cell" data-label="Company or product extension"><code>ax.ara.calendar.proposal</code>, <code>com.example.note</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Ephemeral type</td><td role="cell" data-label="Core (this specification)"><code>hail.typing</code>, <code>hail.receipt</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>hail.hip42.presence</code></td><td role="cell" data-label="Company or product extension"><code>ax.ara.cursor</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Agent Card extension</td><td role="cell" data-label="Core (this specification)"><code>https://hailprotocol.org/ext/v1</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>https://hailprotocol.org/ext/hip42</code></td><td role="cell" data-label="Company or product extension"><code>https://ara.ax/ext/hail-calendar/v1</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Scope</td><td role="cell" data-label="Core (this specification)"><code>skill:&lt;id&gt;</code> (any A2A skill ID)</td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>hail.hip42.thing:read</code></td><td role="cell" data-label="Company or product extension"><code>ax.ara.calendar.freebusy:read</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Error code</td><td role="cell" data-label="Core (this specification)"><code>HAIL_NOT_FOUND</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>HAIL_HIP42_NO_REACTIONS</code></td><td role="cell" data-label="Company or product extension"><code>AX_ARA_QUOTA</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">HTTP path</td><td role="cell" data-label="Core (this specification)"><code>/_hail/federation/v1/...</code>, <code>/_hail/a2a/v1/...</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>/_hail/hip42/v1/...</code></td><td role="cell" data-label="Company or product extension">Not under <code>/_hail/</code></td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Well-known</td><td role="cell" data-label="Core (this specification)"><code>/.well-known/hail/server</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)">Not allowed</td><td role="cell" data-label="Company or product extension">Not allowed</td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">JSON Schema</td><td role="cell" data-label="Core (this specification)"><code>https://hailprotocol.org/schema/v1/&lt;name&gt;.json</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>https://hailprotocol.org/schema/hip42/&lt;name&gt;.json</code></td><td role="cell" data-label="Company or product extension">Owner&#39;s own domain</td></tr>
+<tr role="row"><td role="cell" data-label="Kind of name">Part metadata key</td><td role="cell" data-label="Core (this specification)"><code>https://hailprotocol.org/ext/v1</code></td><td role="cell" data-label="Proposal stage (HIP 42 as example)"><code>https://hailprotocol.org/ext/hip42</code></td><td role="cell" data-label="Company or product extension">Owner&#39;s own extension URI</td></tr>
 </tbody></table></div>
 <p>Rules:</p>
 <ol>
@@ -127,11 +129,11 @@
 <li>Receivers <span class="kw">MUST</span> keep event types, content fields and ephemeral types they do not understand, store them, forward them and include them in hashes. They <span class="kw">MAY</span> decline to display them.</li>
 </ol>
 <h2 id="3-versions-in-names"><span class="secno">3</span><span class="ht">Versions in names</span><a class="anchor" href="#3-versions-in-names" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Where</th><th scope="col">Form</th><th scope="col">Example</th></tr></thead><tbody>
-<tr><td>Specification</td><td><code>major.minor</code></td><td><code>1.0</code></td></tr>
-<tr><td>HTTP API</td><td><code>/v&lt;major&gt;</code> in the path</td><td><code>/_hail/federation/v1/</code></td></tr>
-<tr><td>Conversation rules</td><td>Integer string in <code>hail.conversation.create</code></td><td><code>&quot;version&quot;: &quot;1&quot;</code></td></tr>
-<tr><td>Extension URI and schemas</td><td><code>/v&lt;major&gt;</code> at the end</td><td><code>https://hailprotocol.org/ext/v1</code></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Form</th><th scope="col" role="columnheader">Example</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Where">Specification</td><td role="cell" data-label="Form"><code>major.minor</code></td><td role="cell" data-label="Example"><code>1.0</code></td></tr>
+<tr role="row"><td role="cell" data-label="Where">HTTP API</td><td role="cell" data-label="Form"><code>/v&lt;major&gt;</code> in the path</td><td role="cell" data-label="Example"><code>/_hail/federation/v1/</code></td></tr>
+<tr role="row"><td role="cell" data-label="Where">Conversation rules</td><td role="cell" data-label="Form">Integer string in <code>hail.conversation.create</code></td><td role="cell" data-label="Example"><code>&quot;version&quot;: &quot;1&quot;</code></td></tr>
+<tr role="row"><td role="cell" data-label="Where">Extension URI and schemas</td><td role="cell" data-label="Form"><code>/v&lt;major&gt;</code> at the end</td><td role="cell" data-label="Example"><code>https://hailprotocol.org/ext/v1</code></td></tr>
 </tbody></table></div>
 <p>See <a href="/spec/conformance/">15</a> for how versions are negotiated.</p>
     </div>
@@ -139,7 +141,7 @@
       <a class="prev" href="/spec/identifiers/" rel="prev"><span class="pl">Previous</span><span class="pt">02. Identifiers</span></a>
       <a class="next" href="/spec/discovery/" rel="next"><span class="pl">Next</span><span class="pt">04. Discovery</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/03-namespaces.md"><code>spec/03-namespaces.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/03-namespaces.md"><code>spec/03-namespaces.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -150,9 +152,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -95,10 +97,10 @@
     <div class="prose">
 <p>A conversation is an ordered log of events shared by its members. Each conversation has exactly one conversation host: the server named in its ID. The host gives every event its position (<code>depth</code>) and a second signature. Every participant server keeps a full copy.</p>
 <h2 id="1-kinds"><span class="secno">1</span><span class="ht">Kinds</span><a class="anchor" href="#1-kinds" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Kind</th><th scope="col">Members</th><th scope="col">Typical use</th></tr></thead><tbody>
-<tr><td><code>direct</code></td><td>Two principals</td><td>A person or agent talking to one other principal</td></tr>
-<tr><td><code>group</code></td><td>Two or more</td><td>Several people and agents working together</td></tr>
-<tr><td><code>task</code></td><td>Requester and performer, plus their owners as observers</td><td>One delegated task with its own budget</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Kind</th><th scope="col" role="columnheader">Members</th><th scope="col" role="columnheader">Typical use</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Kind"><code>direct</code></td><td role="cell" data-label="Members">Two principals</td><td role="cell" data-label="Typical use">A person or agent talking to one other principal</td></tr>
+<tr role="row"><td role="cell" data-label="Kind"><code>group</code></td><td role="cell" data-label="Members">Two or more</td><td role="cell" data-label="Typical use">Several people and agents working together</td></tr>
+<tr role="row"><td role="cell" data-label="Kind"><code>task</code></td><td role="cell" data-label="Members">Requester and performer, plus their owners as observers</td><td role="cell" data-label="Typical use">One delegated task with its own budget</td></tr>
 </tbody></table></div>
 <p>The kind is fixed in <code>hail.conversation.create</code> and cannot change.</p>
 <h2 id="2-envelope"><span class="secno">2</span><span class="ht">Envelope</span><a class="anchor" href="#2-envelope" aria-label="Link to this section">#</a></h2>
@@ -153,36 +155,36 @@
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;depth&quot;</span>: <span class="n">3</span><span class="p">,</span>
   <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/events.json"><code>vectors/events.json</code></a>, case <code>cases</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/vectors/events.json"><code>vectors/events.json</code></a>, case <code>cases</code></figcaption></figure>
 <p>The block above is replaced from <code>vectors/events.json</code> by <code>scripts/sync-docs.mjs</code>, so the values are real.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td>Yes</td><td>Event type (<a href="/spec/namespaces/">03</a>).</td></tr>
-<tr><td><code>conversation</code></td><td>Yes</td><td>Conversation ID.</td></tr>
-<tr><td><code>sender</code></td><td>Yes</td><td>Principal ID of the sender. Its server name <span class="kw">MUST</span> equal the origin server.</td></tr>
-<tr><td><code>onBehalfOf</code></td><td>If the sender is an agent</td><td>Principal ID of the person the agent acts for. It <span class="kw">MUST</span> be the sender&#39;s owner. Servers <span class="kw">MUST</span> reject an agent event without it, or with any other principal, with <code>HAIL_BAD_EVENT</code>.</td></tr>
-<tr><td><code>originTs</code></td><td>Yes</td><td>Time of creation at the origin, milliseconds.</td></tr>
-<tr><td><code>depth</code></td><td>After sequencing</td><td>Position in the conversation, assigned by the host: 0 for <code>hail.conversation.create</code>, then 1, 2, 3 with no gaps.</td></tr>
-<tr><td><code>content</code></td><td>Yes</td><td>Type specific content, see Section 4.</td></tr>
-<tr><td><code>chain</code></td><td>If the event was caused by delegation</td><td><code>root</code> is the principal who started the work, <code>via</code> lists the agents it passed through in order, <code>hops</code> equals the length of <code>via</code> (<a href="/spec/access-control/#6-chains-budgets-and-rates">08</a>).</td></tr>
-<tr><td><code>hashes.sha256</code></td><td>Yes</td><td>Content hash, Section 5.</td></tr>
-<tr><td><code>signatures</code></td><td>Yes</td><td><code>origin</code> and, after sequencing, <code>host</code>. Each is <code>{server, keyId, sig}</code>.</td></tr>
-<tr><td><code>eventId</code></td><td>After sequencing</td><td>Section 5.</td></tr>
-<tr><td><code>unsigned</code></td><td>No</td><td>Data added in transit (for example <code>ageMs</code>). Not hashed, not signed, and receivers <span class="kw">MUST NOT</span> trust it.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">Required</th><th scope="col" role="columnheader">Meaning</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Field"><code>type</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Event type (<a href="/spec/namespaces/">03</a>).</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>conversation</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Conversation ID.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>sender</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Principal ID of the sender. Its server name <span class="kw">MUST</span> equal the origin server.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>onBehalfOf</code></td><td role="cell" data-label="Required">If the sender is an agent</td><td role="cell" data-label="Meaning">Principal ID of the person the agent acts for. It <span class="kw">MUST</span> be the sender&#39;s owner. Servers <span class="kw">MUST</span> reject an agent event without it, or with any other principal, with <code>HAIL_BAD_EVENT</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>originTs</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Time of creation at the origin, milliseconds.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>depth</code></td><td role="cell" data-label="Required">After sequencing</td><td role="cell" data-label="Meaning">Position in the conversation, assigned by the host: 0 for <code>hail.conversation.create</code>, then 1, 2, 3 with no gaps.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>content</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Type specific content, see Section 4.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>chain</code></td><td role="cell" data-label="Required">If the event was caused by delegation</td><td role="cell" data-label="Meaning"><code>root</code> is the principal who started the work, <code>via</code> lists the agents it passed through in order, <code>hops</code> equals the length of <code>via</code> (<a href="/spec/access-control/#6-chains-budgets-and-rates">08</a>).</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>hashes.sha256</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Content hash, Section 5.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>signatures</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning"><code>origin</code> and, after sequencing, <code>host</code>. Each is <code>{server, keyId, sig}</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>eventId</code></td><td role="cell" data-label="Required">After sequencing</td><td role="cell" data-label="Meaning">Section 5.</td></tr>
+<tr role="row"><td role="cell" data-label="Field"><code>unsigned</code></td><td role="cell" data-label="Required">No</td><td role="cell" data-label="Meaning">Data added in transit (for example <code>ageMs</code>). Not hashed, not signed, and receivers <span class="kw">MUST NOT</span> trust it.</td></tr>
 </tbody></table></div>
 <p>Unknown top level fields <span class="kw">MUST</span> be kept and are covered by the content hash, but are removed by redaction.</p>
 <h2 id="3-event-types"><span class="secno">3</span><span class="ht">Event types</span><a class="anchor" href="#3-event-types" aria-label="Link to this section">#</a></h2>
 <h3 id="31-persistent-events"><span class="secno">3.1</span><span class="ht">Persistent events</span><a class="anchor" href="#31-persistent-events" aria-label="Link to this section">#</a></h3>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Type</th><th scope="col">Content</th><th scope="col">Who may send</th></tr></thead><tbody>
-<tr><td><code>hail.conversation.create</code></td><td><code>version</code> (&quot;1&quot;), <code>kind</code>, <code>creator</code>, optional <code>predecessor</code> <code>{conversation, eventId}</code></td><td>Creator, at depth 0</td></tr>
-<tr><td><code>hail.conversation.config</code></td><td>Any of <code>name</code>, <code>topic</code>, <code>joinRule</code> (<code>invite</code>, <code>knock</code>, <code>open</code>), <code>historyVisibility</code> (<code>joined</code>, <code>shared</code>)</td><td>Creator and principals it promoted</td></tr>
-<tr><td><code>hail.conversation.tombstone</code></td><td><code>successor</code> conversation ID, optional <code>reason</code></td><td>Creator, or the host operator</td></tr>
-<tr><td><code>hail.member</code></td><td><code>membership</code> (<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, optional <code>reason</code></td><td><code>invite</code> and <code>remove</code>: members allowed by config; <code>join</code>: the invited principal; <code>leave</code>: the principal itself</td></tr>
-<tr><td><code>hail.message</code></td><td><code>parts</code> (A2A Parts), optional <code>replyTo</code> event ID, optional <code>taskId</code></td><td>Members</td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code> (Parts), <code>performer</code> (optional only in <code>direct</code> conversations), optional <code>grantId</code>, optional <code>budget</code></td><td>Members (<a href="/spec/tasks/">07</a>)</td></tr>
-<tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code>, <code>reason</code> (only for auth required), optional <code>message</code></td><td>Performer of the task</td></tr>
-<tr><td><code>hail.task.artifact</code></td><td><code>taskId</code>, <code>artifact</code> (A2A Artifact), optional <code>append</code>, <code>lastChunk</code></td><td>Performer</td></tr>
-<tr><td><code>hail.task.cancel</code></td><td><code>taskId</code>, optional <code>reason</code></td><td>Requester, or the owner of either side</td></tr>
-<tr><td><code>hail.redaction</code></td><td><code>redacts</code> event ID, optional <code>reason</code></td><td>Sender of the redacted event, or the creator</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Content</th><th scope="col" role="columnheader">Who may send</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Type"><code>hail.conversation.create</code></td><td role="cell" data-label="Content"><code>version</code> (&quot;1&quot;), <code>kind</code>, <code>creator</code>, optional <code>predecessor</code> <code>{conversation, eventId}</code></td><td role="cell" data-label="Who may send">Creator, at depth 0</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.conversation.config</code></td><td role="cell" data-label="Content">Any of <code>name</code>, <code>topic</code>, <code>joinRule</code> (<code>invite</code>, <code>knock</code>, <code>open</code>), <code>historyVisibility</code> (<code>joined</code>, <code>shared</code>)</td><td role="cell" data-label="Who may send">Creator and principals it promoted</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.conversation.tombstone</code></td><td role="cell" data-label="Content"><code>successor</code> conversation ID, optional <code>reason</code></td><td role="cell" data-label="Who may send">Creator, or the host operator</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.member</code></td><td role="cell" data-label="Content"><code>membership</code> (<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, optional <code>reason</code></td><td role="cell" data-label="Who may send"><code>invite</code> and <code>remove</code>: members allowed by config; <code>join</code>: the invited principal; <code>leave</code>: the principal itself</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.message</code></td><td role="cell" data-label="Content"><code>parts</code> (A2A Parts), optional <code>replyTo</code> event ID, optional <code>taskId</code></td><td role="cell" data-label="Who may send">Members</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.task.request</code></td><td role="cell" data-label="Content"><code>taskId</code>, <code>skill</code>, <code>input</code> (Parts), <code>performer</code> (optional only in <code>direct</code> conversations), optional <code>grantId</code>, optional <code>budget</code></td><td role="cell" data-label="Who may send">Members (<a href="/spec/tasks/">07</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.task.status</code></td><td role="cell" data-label="Content"><code>taskId</code>, <code>state</code>, <code>reason</code> (only for auth required), optional <code>message</code></td><td role="cell" data-label="Who may send">Performer of the task</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.task.artifact</code></td><td role="cell" data-label="Content"><code>taskId</code>, <code>artifact</code> (A2A Artifact), optional <code>append</code>, <code>lastChunk</code></td><td role="cell" data-label="Who may send">Performer</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.task.cancel</code></td><td role="cell" data-label="Content"><code>taskId</code>, optional <code>reason</code></td><td role="cell" data-label="Who may send">Requester, or the owner of either side</td></tr>
+<tr role="row"><td role="cell" data-label="Type"><code>hail.redaction</code></td><td role="cell" data-label="Content"><code>redacts</code> event ID, optional <code>reason</code></td><td role="cell" data-label="Who may send">Sender of the redacted event, or the creator</td></tr>
 </tbody></table></div>
 <p>The JSON Schema for each content type is in <code>schemas/v1/content/</code>.</p>
 <h3 id="32-ephemeral-signals"><span class="secno">3.2</span><span class="ht">Ephemeral signals</span><a class="anchor" href="#32-ephemeral-signals" aria-label="Link to this section">#</a></h3>
@@ -205,14 +207,15 @@
 <li>Receivers <span class="kw">MUST</span> drop events whose <code>eventId</code> they already have.</li>
 <li>A sender retries failed transactions with exponential backoff (for example 1, 2, 4, 8 seconds and so on, with jitter) for at most 24 hours. After that the events are marked failed and the owner is told.</li>
 </ul>
+<p>Until the host answers, the origin shows a proposed event as pending and knows it by its <code>hashes.sha256</code>, which sequencing does not change. The transaction result settles each event. An <code>eventId</code> means the host sequenced it, and the sequenced copy will arrive under that ID. An <code>error</code> means the host refused it: the origin shows the event as failed with that error code and <span class="kw">MUST NOT</span> send it again unchanged. While the transaction as a whole fails with transient errors, its events stay pending; when the 24 hours run out they are failed as well. The transaction result is the only report the host gives on a proposed event.</p>
 <p>If the host is unreachable, the conversation is read only for everyone else. Participants keep their copy. To move on, a member creates a new conversation whose <code>hail.conversation.create</code> names the old one as <code>predecessor</code>, and when the old host returns, the creator of the old conversation <span class="kw">SHOULD</span> post <code>hail.conversation.tombstone</code> with the <code>successor</code>. Clients follow tombstones to the successor.</p>
 <h2 id="5-hashes-signatures-and-the-event-id"><span class="secno">5</span><span class="ht">Hashes, signatures and the event ID</span><a class="anchor" href="#5-hashes-signatures-and-the-event-id" aria-label="Link to this section">#</a></h2>
 <p>The three values protect different things so that redaction can remove content without breaking anything.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Value</th><th scope="col">Input</th><th scope="col">Purpose</th></tr></thead><tbody>
-<tr><td><code>hashes.sha256</code></td><td>JCS of the full event without <code>signatures</code>, <code>unsigned</code>, <code>eventId</code>, <code>hashes</code> and <code>depth</code></td><td>Proves the content a redacted event used to have</td></tr>
-<tr><td><code>signatures.origin.sig</code></td><td>JCS of the redacted event without <code>signatures</code>, <code>eventId</code> and <code>depth</code></td><td>Origin server vouches for it</td></tr>
-<tr><td><code>signatures.host.sig</code></td><td>JCS of the redacted event without <code>signatures</code> and <code>eventId</code> (with <code>depth</code>)</td><td>Host vouches for its place</td></tr>
-<tr><td><code>eventId</code></td><td><code>&quot;$&quot;</code> + base64url(SHA-256(the host signing input))</td><td>Stable name of the event</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Value</th><th scope="col" role="columnheader">Input</th><th scope="col" role="columnheader">Purpose</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Value"><code>hashes.sha256</code></td><td role="cell" data-label="Input">JCS of the full event without <code>signatures</code>, <code>unsigned</code>, <code>eventId</code>, <code>hashes</code> and <code>depth</code></td><td role="cell" data-label="Purpose">Proves the content a redacted event used to have</td></tr>
+<tr role="row"><td role="cell" data-label="Value"><code>signatures.origin.sig</code></td><td role="cell" data-label="Input">JCS of the redacted event without <code>signatures</code>, <code>eventId</code> and <code>depth</code></td><td role="cell" data-label="Purpose">Origin server vouches for it</td></tr>
+<tr role="row"><td role="cell" data-label="Value"><code>signatures.host.sig</code></td><td role="cell" data-label="Input">JCS of the redacted event without <code>signatures</code> and <code>eventId</code> (with <code>depth</code>)</td><td role="cell" data-label="Purpose">Host vouches for its place</td></tr>
+<tr role="row"><td role="cell" data-label="Value"><code>eventId</code></td><td role="cell" data-label="Input"><code>&quot;$&quot;</code> + base64url(SHA-256(the host signing input))</td><td role="cell" data-label="Purpose">Stable name of the event</td></tr>
 </tbody></table></div>
 <p>The redacted event keeps these top level fields: <code>type</code>, <code>conversation</code>, <code>sender</code>, <code>onBehalfOf</code>, <code>originTs</code>, <code>depth</code>, <code>chain</code>, <code>hashes</code>, <code>eventId</code>, <code>signatures</code>, <code>content</code>. Inside <code>content</code> it keeps only:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Type</th><th scope="col">Content kept</th></tr></thead><tbody>
@@ -244,13 +247,13 @@
     <span class="p">}</span>
   <span class="p">}</span>
 <span class="p">}</span></code></pre></figure>
-<p><code>sha256</code> (base64url) and <code>size</code> (bytes) are <span class="kw">REQUIRED</span>. A receiver fetches the file with <code>GET media/{server}/{mediaId}</code> using a signed request, and <span class="kw">MUST</span> discard it if the hash or size differ. The media server <span class="kw">MUST</span> only serve a file to servers that have a member in a conversation where the file was shared.</p>
+<p><code>sha256</code> (base64url) and <code>size</code> (bytes) are <span class="kw">REQUIRED</span>. A receiver fetches the file with <code>GET media/{server}/{mediaId}</code> using a signed request, and <span class="kw">MUST</span> discard it if the hash or size differ. The media server <span class="kw">MUST</span> only serve a file to a server that may read the event that shared it, by the rule of <code>GET conversations/{id}/events</code> (<a href="/spec/federation-api/#3-events-and-state">09</a>): the server has, or had, a member in that conversation, and <code>historyVisibility</code> lets it see that event. A server whose members have all left keeps access to the files it could see before, just as it keeps its copy of the events. Once the sharing event is redacted, the media server <span class="kw">MUST</span> stop serving the file to other servers.</p>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/identity-keys/" rel="prev"><span class="pl">Previous</span><span class="pt">05. Identity and keys</span></a>
       <a class="next" href="/spec/tasks/" rel="next"><span class="pl">Next</span><span class="pt">07. Tasks</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/06-conversations.md"><code>spec/06-conversations.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/06-conversations.md"><code>spec/06-conversations.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -261,9 +264,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

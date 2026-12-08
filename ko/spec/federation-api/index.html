@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -96,18 +98,18 @@
     <div class="prose">
 <p>모든 엔드포인트는 찾기(<a href="/ko/spec/discovery/">04</a>)로 알아낸 호스트의 HTTPS, <code>/_hail/federation/v1</code> 아래에 있다. 본문은 JSON(<code>application/json</code>, UTF-8)이다. 공개된 셋을 뺀 모든 요청은 서명해야 한다(<span class="kw">MUST</span>)(<a href="/ko/spec/identity-keys/#3-요청-서명">05</a>). 모든 오류는 <a href="/ko/spec/errors/">14</a>의 본문을 가진다.</p>
 <h2 id="1-엔드포인트"><span class="secno">1</span><span class="ht">엔드포인트</span><a class="anchor" href="#1-엔드포인트" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">메서드와 경로</th><th scope="col">서명</th><th scope="col">본문과 답</th><th scope="col">스키마</th></tr></thead><tbody>
-<tr><td><code>GET /.well-known/hail/server</code></td><td>아니오</td><td>서버 이름 위임</td><td><code>well-known</code></td></tr>
-<tr><td><code>GET server</code></td><td>아니오</td><td>이름, 소프트웨어, 스펙과 대화 버전</td><td><code>server</code></td></tr>
-<tr><td><code>GET keys</code></td><td>아니오(문서가 스스로 서명함)</td><td>서버 키</td><td><code>keys</code></td></tr>
-<tr><td><code>GET resolve/{handle}</code></td><td>예</td><td>주체 ID, 종류, 카드 URL. 없거나 숨겨졌으면 404</td><td><code>resolve</code></td></tr>
-<tr><td><code>GET principals/{principalId}/card</code></td><td>선택</td><td>Hail 확장이 든 A2A Agent Card</td><td><code>agent-card</code></td></tr>
-<tr><td><code>POST knock</code></td><td>예</td><td>노크 요청, 답은 노크 상태와 함께 202</td><td><code>knock</code>, <code>knock-status</code></td></tr>
-<tr><td><code>GET knock/{knockId}</code></td><td>예</td><td>노크 상태. 노크를 보낸 서버만 읽을 수 있다</td><td><code>knock-status</code></td></tr>
-<tr><td><code>PUT send/{txnId}</code></td><td>예</td><td>이벤트와 임시 신호 묶음, 답은 이벤트마다 결과 하나</td><td><code>transaction</code>, <code>transaction-result</code></td></tr>
-<tr><td><code>GET conversations/{conversationId}/events?from=&amp;limit=</code></td><td>예</td><td>depth 순 이벤트. <code>from</code>부터 포함, <code>limit</code>는 최대 500(기본 100)</td><td><code>conversation-events</code></td></tr>
-<tr><td><code>GET conversations/{conversationId}/state</code></td><td>예</td><td>지금의 depth와 최신 create, config, tombstone, member 이벤트</td><td><code>conversation-state</code></td></tr>
-<tr><td><code>GET media/{serverName}/{mediaId}</code></td><td>예</td><td>파일 바이트, <code>Content-Type</code>과 <code>Content-Length</code> 포함</td><td>없음</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">메서드와 경로</th><th scope="col" role="columnheader">서명</th><th scope="col" role="columnheader">본문과 답</th><th scope="col" role="columnheader">스키마</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET /.well-known/hail/server</code></td><td role="cell" data-label="서명">아니오</td><td role="cell" data-label="본문과 답">서버 이름 위임</td><td role="cell" data-label="스키마"><code>well-known</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET server</code></td><td role="cell" data-label="서명">아니오</td><td role="cell" data-label="본문과 답">이름, 소프트웨어, 스펙과 대화 버전</td><td role="cell" data-label="스키마"><code>server</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET keys</code></td><td role="cell" data-label="서명">아니오(문서가 스스로 서명함)</td><td role="cell" data-label="본문과 답">서버 키</td><td role="cell" data-label="스키마"><code>keys</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET resolve/{handle}</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">주체 ID, 종류, 카드 URL. 없거나 숨겨졌으면 404</td><td role="cell" data-label="스키마"><code>resolve</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET principals/{principalId}/card</code></td><td role="cell" data-label="서명">선택</td><td role="cell" data-label="본문과 답">Hail 확장이 든 A2A Agent Card</td><td role="cell" data-label="스키마"><code>agent-card</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>POST knock</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">노크 요청, 답은 노크 상태와 함께 202</td><td role="cell" data-label="스키마"><code>knock</code>, <code>knock-status</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET knock/{knockId}</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">노크 상태. 노크를 보낸 서버만 읽을 수 있다</td><td role="cell" data-label="스키마"><code>knock-status</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>PUT send/{txnId}</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">이벤트와 임시 신호 묶음, 답은 이벤트마다 결과 하나</td><td role="cell" data-label="스키마"><code>transaction</code>, <code>transaction-result</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET conversations/{conversationId}/events?from=&amp;limit=</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">depth 순 이벤트. <code>from</code>부터 포함, <code>limit</code>는 최대 500(기본 100)</td><td role="cell" data-label="스키마"><code>conversation-events</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET conversations/{conversationId}/state</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">지금의 depth와 최신 create, config, tombstone, member 이벤트</td><td role="cell" data-label="스키마"><code>conversation-state</code></td></tr>
+<tr role="row"><td role="cell" data-label="메서드와 경로"><code>GET media/{serverName}/{mediaId}</code></td><td role="cell" data-label="서명">예</td><td role="cell" data-label="본문과 답">파일 바이트, <code>Content-Type</code>과 <code>Content-Length</code> 포함</td><td role="cell" data-label="스키마">없음</td></tr>
 </tbody></table></div>
 <p>경로 안의 식별자는 퍼센트 인코딩(RFC 3986)한다. <code>@</code>는 <code>%40</code>, <code>:</code>는 <code>%3A</code>가 된다. 서버는 정확히 한 번만 디코딩해야 한다(<span class="kw">MUST</span>).</p>
 <h2 id="2-보내기"><span class="secno">2</span><span class="ht">보내기</span><a class="anchor" href="#2-보내기" aria-label="이 절로 바로 가는 링크">#</a></h2>
@@ -123,12 +125,20 @@
     <span class="p">{</span> <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span> <span class="p">}</span><span class="p">,</span>
     <span class="p">{</span> <span class="k">&quot;error&quot;</span>: <span class="p">{</span> <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_GRANT_REQUIRED&quot;</span><span class="p">,</span> <span class="k">&quot;message&quot;</span>: <span class="s">&quot;No grant covers skill:schedule.book&quot;</span> <span class="p">}</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
 <h2 id="3-이벤트와-상태"><span class="secno">3</span><span class="ht">이벤트와 상태</span><a class="anchor" href="#3-이벤트와-상태" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p><code>GET conversations/{id}/events</code>는 호출한 서버에 그 대화의 멤버가 지금 있거나 예전에 있었을 때만 답하고, 대화의 <code>historyVisibility</code>가 허락하는 이벤트만 준다(<code>joined</code>: 멤버가 들어온 뒤부터, <code>shared</code>: 전부). <code>next</code>는 다음에 물어볼 depth이고, 끝이면 <code>null</code>이다.</p>
 <p><code>GET conversations/{id}/state</code>는 새 참여 서버가 기록을 받기 전에 지금의 멤버와 설정을 알아보는 방법이다.</p>
 <h2 id="4-속도-제한과-재시도"><span class="secno">4</span><span class="ht">속도 제한과 재시도</span><a class="anchor" href="#4-속도-제한과-재시도" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>서버는 보낸 서버마다 속도를 제한하고, <code>retryAfterMs</code>와 HTTP <code>Retry-After</code> 헤더를 담아 429 <code>HAIL_RATE_LIMITED</code>로 답하는 것이 좋다(<span class="kw">SHOULD</span>). 클라이언트는 적어도 그만큼 기다려야 한다(<span class="kw">MUST</span>). 일시적인 오류(5xx, 시간 초과, 429)는 길어야 24시간 동안 지수 백오프로 다시 시도한다. 429가 아닌 4xx 오류는 그대로 다시 보내지 않아야 한다(<span class="kw">MUST NOT</span>).</p>
+<p>아래 값은 보내는 쪽이 속도를 가늠할 수 있게 권하는 기본값이다(<span class="kw">RECOMMENDED</span>). 서버는 다른 값을 써도 되지만(<span class="kw">MAY</span>), <a href="/ko/spec/access-control/#3-노크">08</a>의 노크 한도는 고정이다.</p>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">요청</th><th scope="col" role="columnheader">세는 단위</th><th scope="col" role="columnheader">권하는 한도</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="요청"><code>PUT send</code></td><td role="cell" data-label="세는 단위">보낸 서버</td><td role="cell" data-label="권하는 한도">분당 600</td></tr>
+<tr role="row"><td role="cell" data-label="요청"><code>GET resolve/{handle}</code>, <code>GET principals/{principalId}/card</code></td><td role="cell" data-label="세는 단위">보낸 서버, 서명이 없으면 클라이언트 주소</td><td role="cell" data-label="권하는 한도">분당 120</td></tr>
+<tr role="row"><td role="cell" data-label="요청"><code>GET conversations/{conversationId}/events</code>, <code>GET conversations/{conversationId}/state</code>, <code>GET media/{serverName}/{mediaId}</code></td><td role="cell" data-label="세는 단위">보낸 서버</td><td role="cell" data-label="권하는 한도">분당 120</td></tr>
+<tr role="row"><td role="cell" data-label="요청"><code>GET server</code>, <code>GET keys</code>, <code>GET /.well-known/hail/server</code></td><td role="cell" data-label="세는 단위">클라이언트 주소</td><td role="cell" data-label="권하는 한도">분당 60</td></tr>
+<tr role="row"><td role="cell" data-label="요청">A2A 입구</td><td role="cell" data-label="세는 단위">부른 주체, 맨 호출자는 클라이언트 주소</td><td role="cell" data-label="권하는 한도">분당 60</td></tr>
+</tbody></table></div>
 <h2 id="5-a2a-입구"><span class="secno">5</span><span class="ht">A2A 입구</span><a class="anchor" href="#5-a2a-입구" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p><code>/_hail/a2a/v1/{principalId}</code>는 주체 하나를 위한 A2A v1.0 HTTP+JSON 엔드포인트다. 그 주체의 Agent Card <code>supportedInterfaces</code>에 적힌다(<a href="/ko/spec/a2a-binding/">10</a>). 연합 엔드포인트와 A2A 입구를 나눠 두었기 때문에, A2A만 아는 클라이언트는 Hail 묶음을 몰라도 된다.</p>
     </div>
@@ -136,7 +146,7 @@
       <a class="prev" href="/ko/spec/access-control/" rel="prev"><span class="pl">이전</span><span class="pt">08. 접근 제어</span></a>
       <a class="next" href="/ko/spec/a2a-binding/" rel="next"><span class="pl">다음</span><span class="pt">10. A2A 연결</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/09-federation-api.md">이 문서의 원본</a>은 <code>ko/spec/09-federation-api.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/09-federation-api.md">이 문서의 원본</a>은 <code>ko/spec/09-federation-api.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -147,9 +157,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

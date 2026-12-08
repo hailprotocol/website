@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -56,7 +58,7 @@
       <li><a href="/ko/spec/federation-api/"><span class="tn">09</span><span>연합 API</span></a></li>
       <li><a href="/ko/spec/a2a-binding/"><span class="tn">10</span><span>A2A 연결</span></a></li>
       <li><a href="/ko/spec/bridges/"><span class="tn">11</span><span>다리</span></a></li>
-      <li class="on"><a href="/ko/spec/security/" aria-current="page"><span class="tn">12</span><span>보안 고려 사항</span></a><ol><li><a href="#이-버전의-한계"><span>이 버전의 한계</span></a></li></ol></li>
+      <li class="on"><a href="/ko/spec/security/" aria-current="page"><span class="tn">12</span><span>보안 고려 사항</span></a><ol><li><a href="#이-버전의-한계"><span class="tn"></span><span>이 버전의 한계</span></a></li></ol></li>
       <li><a href="/ko/spec/privacy/"><span class="tn">13</span><span>개인정보 고려 사항</span></a></li>
       <li><a href="/ko/spec/errors/"><span class="tn">14</span><span>오류</span></a></li>
       <li><a href="/ko/spec/conformance/"><span class="tn">15</span><span>적합성과 버전</span></a></li>
@@ -84,7 +86,7 @@
         <li><a href="/ko/spec/federation-api/"><span class="tn">09</span><span>연합 API</span></a></li>
         <li><a href="/ko/spec/a2a-binding/"><span class="tn">10</span><span>A2A 연결</span></a></li>
         <li><a href="/ko/spec/bridges/"><span class="tn">11</span><span>다리</span></a></li>
-        <li class="on"><a href="/ko/spec/security/" aria-current="page"><span class="tn">12</span><span>보안 고려 사항</span></a><ol><li><a href="#이-버전의-한계"><span>이 버전의 한계</span></a></li></ol></li>
+        <li class="on"><a href="/ko/spec/security/" aria-current="page"><span class="tn">12</span><span>보안 고려 사항</span></a><ol><li><a href="#이-버전의-한계"><span class="tn"></span><span>이 버전의 한계</span></a></li></ol></li>
         <li><a href="/ko/spec/privacy/"><span class="tn">13</span><span>개인정보 고려 사항</span></a></li>
         <li><a href="/ko/spec/errors/"><span class="tn">14</span><span>오류</span></a></li>
         <li><a href="/ko/spec/conformance/"><span class="tn">15</span><span>적합성과 버전</span></a></li>
@@ -94,21 +96,21 @@
     <h1><span class="docno">12</span><span class="ht">보안 고려 사항</span></h1>
     <p class="edition">이 한국어판은 영어 원문을 따른다. 뜻이 다르면 원문이 우선한다.</p>
     <div class="prose">
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">위협</th><th scope="col">방어</th><th scope="col">절</th></tr></thead><tbody>
-<tr><td>서버가 다른 서버인 척한다</td><td>주장한 서버에서 HTTPS로 받은 키로 RFC 9421 서명 확인</td><td><a href="/ko/spec/identity-keys/">05</a></td></tr>
-<tr><td>요청을 다시 보낸다(재전송)</td><td><code>created</code>, 길어야 300초인 <code>expires</code>, 10분 nonce 캐시, <code>txnId</code> 멱등</td><td><a href="/ko/spec/identity-keys/">05</a>, <a href="/ko/spec/federation-api/">09</a></td></tr>
-<tr><td>참여 서버가 기록을 위조하거나 순서를 바꾼다</td><td>보낸 서버와 호스트의 서명, <code>depth</code>는 호스트만 매김, 빈 번호는 호스트에서 채움</td><td><a href="/ko/spec/conversations/">06</a></td></tr>
-<tr><td>키를 도둑맞는다</td><td>7일 겹치는 교체, <code>revokedTs</code>, 영향받은 기록 다시 받기</td><td><a href="/ko/spec/identity-keys/">05</a></td></tr>
-<tr><td>찾기가 내부 서비스를 가리킨다(SSRF)</td><td>리다이렉트 안 따름, 사설과 루프백 주소 거절, 위임받은 호스트의 TLS</td><td><a href="/ko/spec/discovery/">04</a></td></tr>
-<tr><td>주체를 하나하나 떠본다</td><td>서명된 <code>resolve</code>, 없음과 숨김에 같은 404</td><td><a href="/ko/spec/discovery/">04</a></td></tr>
-<tr><td>스팸과 노크 폭주</td><td>연락 정책, 노크 한도(짝마다 하루 3, 서버 짝마다 하루 100), 속도 제한, 차단 뒤 조용히 버림</td><td><a href="/ko/spec/access-control/">08</a></td></tr>
-<tr><td>바깥 글로 하는 프롬프트 주입</td><td>바깥 글은 데이터, 허가된 도구만 존재, <code>send</code>는 기본 ask, 기억 쓰기는 승인 필요</td><td><a href="/ko/spec/access-control/#8-바깥-글은-데이터다">08</a></td></tr>
-<tr><td>위임을 통한 혼동된 대리인</td><td>최대 4단계에 반복 없는 사슬, 허가와 에이전트 자기 권한의 교집합, 허가 넘겨주기 금지</td><td><a href="/ko/spec/access-control/">08</a></td></tr>
-<tr><td>에이전트가 끝없이 돌고 비용이 샌다</td><td>턴 상한(30), 대화 생성 상한(짝마다 시간당 10), 예산</td><td><a href="/ko/spec/tasks/">07</a>, <a href="/ko/spec/access-control/">08</a></td></tr>
-<tr><td>파일이 바뀌어 있다</td><td>파트에 SHA-256과 크기, 맞지 않으면 버림</td><td><a href="/ko/spec/conversations/#8-파일">06</a></td></tr>
-<tr><td>너무 큰 요청</td><td>묶음마다 이벤트 50, 신호 50, 1 MiB</td><td><a href="/ko/spec/federation-api/">09</a></td></tr>
-<tr><td>카드를 사칭한다</td><td>서버 키로 카드 서명, <code>jku</code> 무시, 주체는 서명한 서버의 것이어야 함</td><td><a href="/ko/spec/identity-keys/#5-agent-card-서명">05</a></td></tr>
-<tr><td>호스트가 멈춰 대화가 멎는다</td><td>읽기 전용, 다음 대화, tombstone</td><td><a href="/ko/spec/conversations/">06</a></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">위협</th><th scope="col" role="columnheader">방어</th><th scope="col" role="columnheader">절</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="위협">서버가 다른 서버인 척한다</td><td role="cell" data-label="방어">주장한 서버에서 HTTPS로 받은 키로 RFC 9421 서명 확인</td><td role="cell" data-label="절"><a href="/ko/spec/identity-keys/">05</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">요청을 다시 보낸다(재전송)</td><td role="cell" data-label="방어"><code>created</code>, 길어야 300초인 <code>expires</code>, 10분 nonce 캐시, <code>txnId</code> 멱등</td><td role="cell" data-label="절"><a href="/ko/spec/identity-keys/">05</a>, <a href="/ko/spec/federation-api/">09</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">참여 서버가 기록을 위조하거나 순서를 바꾼다</td><td role="cell" data-label="방어">보낸 서버와 호스트의 서명, <code>depth</code>는 호스트만 매김, 빈 번호는 호스트에서 채움</td><td role="cell" data-label="절"><a href="/ko/spec/conversations/">06</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">키를 도둑맞는다</td><td role="cell" data-label="방어">7일 겹치는 교체, <code>revokedTs</code>, 영향받은 기록 다시 받기</td><td role="cell" data-label="절"><a href="/ko/spec/identity-keys/">05</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">찾기가 내부 서비스를 가리킨다(SSRF)</td><td role="cell" data-label="방어">리다이렉트 안 따름, 사설과 루프백 주소 거절, 위임받은 호스트의 TLS</td><td role="cell" data-label="절"><a href="/ko/spec/discovery/">04</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">주체를 하나하나 떠본다</td><td role="cell" data-label="방어">서명된 <code>resolve</code>, 없음과 숨김에 같은 404</td><td role="cell" data-label="절"><a href="/ko/spec/discovery/">04</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">스팸과 노크 폭주</td><td role="cell" data-label="방어">연락 정책, 노크 한도(짝마다 하루 3, 서버 짝마다 하루 100), 속도 제한, 차단 뒤 조용히 버림</td><td role="cell" data-label="절"><a href="/ko/spec/access-control/">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">바깥 글로 하는 프롬프트 주입</td><td role="cell" data-label="방어">바깥 글은 데이터, 허가된 도구만 존재, <code>send</code>는 기본 ask, 기억 쓰기는 승인 필요</td><td role="cell" data-label="절"><a href="/ko/spec/access-control/#8-바깥-글은-데이터다">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">위임을 통한 혼동된 대리인</td><td role="cell" data-label="방어">최대 4단계에 반복 없는 사슬, 허가와 에이전트 자기 권한의 교집합, 허가 넘겨주기 금지</td><td role="cell" data-label="절"><a href="/ko/spec/access-control/">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">에이전트가 끝없이 돌고 비용이 샌다</td><td role="cell" data-label="방어">턴 상한(30), 대화 생성 상한(짝마다 시간당 10), 예산</td><td role="cell" data-label="절"><a href="/ko/spec/tasks/">07</a>, <a href="/ko/spec/access-control/">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">파일이 바뀌어 있다</td><td role="cell" data-label="방어">파트에 SHA-256과 크기, 맞지 않으면 버림</td><td role="cell" data-label="절"><a href="/ko/spec/conversations/#8-파일">06</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">너무 큰 요청</td><td role="cell" data-label="방어">묶음마다 이벤트 50, 신호 50, 1 MiB</td><td role="cell" data-label="절"><a href="/ko/spec/federation-api/">09</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">카드를 사칭한다</td><td role="cell" data-label="방어">서버 키로 카드 서명, <code>jku</code> 무시, 주체는 서명한 서버의 것이어야 함</td><td role="cell" data-label="절"><a href="/ko/spec/identity-keys/#5-agent-card-서명">05</a></td></tr>
+<tr role="row"><td role="cell" data-label="위협">호스트가 멈춰 대화가 멎는다</td><td role="cell" data-label="방어">읽기 전용, 다음 대화, tombstone</td><td role="cell" data-label="절"><a href="/ko/spec/conversations/">06</a></td></tr>
 </tbody></table></div>
 <h2 id="이-버전의-한계"><span class="ht">이 버전의 한계</span><a class="anchor" href="#이-버전의-한계" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <ul>
@@ -122,7 +124,7 @@
       <a class="prev" href="/ko/spec/bridges/" rel="prev"><span class="pl">이전</span><span class="pt">11. 다리</span></a>
       <a class="next" href="/ko/spec/privacy/" rel="next"><span class="pl">다음</span><span class="pt">13. 개인정보 고려 사항</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/12-security.md">이 문서의 원본</a>은 <code>ko/spec/12-security.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/12-security.md">이 문서의 원본</a>은 <code>ko/spec/12-security.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -133,9 +135,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -95,18 +97,18 @@
     <div class="prose">
 <p>All endpoints are HTTPS on the host found by discovery (<a href="/spec/discovery/">04</a>), under <code>/_hail/federation/v1</code>. Bodies are JSON (<code>application/json</code>, UTF-8). Every request except the three public ones <span class="kw">MUST</span> be signed (<a href="/spec/identity-keys/#3-request-signatures">05</a>). Every error has the body in <a href="/spec/errors/">14</a>.</p>
 <h2 id="1-endpoints"><span class="secno">1</span><span class="ht">Endpoints</span><a class="anchor" href="#1-endpoints" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Method and path</th><th scope="col">Signed</th><th scope="col">Body and answer</th><th scope="col">Schema</th></tr></thead><tbody>
-<tr><td><code>GET /.well-known/hail/server</code></td><td>No</td><td>Delegation of the server name</td><td><code>well-known</code></td></tr>
-<tr><td><code>GET server</code></td><td>No</td><td>Name, software, spec and conversation versions</td><td><code>server</code></td></tr>
-<tr><td><code>GET keys</code></td><td>No (the document is self signed)</td><td>Server keys</td><td><code>keys</code></td></tr>
-<tr><td><code>GET resolve/{handle}</code></td><td>Yes</td><td>Principal ID, kind, card URL; 404 if missing or hidden</td><td><code>resolve</code></td></tr>
-<tr><td><code>GET principals/{principalId}/card</code></td><td>Optional</td><td>A2A Agent Card with the Hail extension</td><td><code>agent-card</code></td></tr>
-<tr><td><code>POST knock</code></td><td>Yes</td><td>Knock request, answer 202 with knock status</td><td><code>knock</code>, <code>knock-status</code></td></tr>
-<tr><td><code>GET knock/{knockId}</code></td><td>Yes</td><td>Knock status; only the server that sent the knock may read it</td><td><code>knock-status</code></td></tr>
-<tr><td><code>PUT send/{txnId}</code></td><td>Yes</td><td>Transaction of events and ephemeral signals, answer one result per event</td><td><code>transaction</code>, <code>transaction-result</code></td></tr>
-<tr><td><code>GET conversations/{conversationId}/events?from=&amp;limit=</code></td><td>Yes</td><td>Events by depth, from <code>from</code> inclusive, <code>limit</code> at most 500 (default 100)</td><td><code>conversation-events</code></td></tr>
-<tr><td><code>GET conversations/{conversationId}/state</code></td><td>Yes</td><td>Current depth and the latest create, config, tombstone and member events</td><td><code>conversation-state</code></td></tr>
-<tr><td><code>GET media/{serverName}/{mediaId}</code></td><td>Yes</td><td>File bytes, with <code>Content-Type</code> and <code>Content-Length</code></td><td>none</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Method and path</th><th scope="col" role="columnheader">Signed</th><th scope="col" role="columnheader">Body and answer</th><th scope="col" role="columnheader">Schema</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET /.well-known/hail/server</code></td><td role="cell" data-label="Signed">No</td><td role="cell" data-label="Body and answer">Delegation of the server name</td><td role="cell" data-label="Schema"><code>well-known</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET server</code></td><td role="cell" data-label="Signed">No</td><td role="cell" data-label="Body and answer">Name, software, spec and conversation versions</td><td role="cell" data-label="Schema"><code>server</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET keys</code></td><td role="cell" data-label="Signed">No (the document is self signed)</td><td role="cell" data-label="Body and answer">Server keys</td><td role="cell" data-label="Schema"><code>keys</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET resolve/{handle}</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Principal ID, kind, card URL; 404 if missing or hidden</td><td role="cell" data-label="Schema"><code>resolve</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET principals/{principalId}/card</code></td><td role="cell" data-label="Signed">Optional</td><td role="cell" data-label="Body and answer">A2A Agent Card with the Hail extension</td><td role="cell" data-label="Schema"><code>agent-card</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>POST knock</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Knock request, answer 202 with knock status</td><td role="cell" data-label="Schema"><code>knock</code>, <code>knock-status</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET knock/{knockId}</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Knock status; only the server that sent the knock may read it</td><td role="cell" data-label="Schema"><code>knock-status</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>PUT send/{txnId}</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Transaction of events and ephemeral signals, answer one result per event</td><td role="cell" data-label="Schema"><code>transaction</code>, <code>transaction-result</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET conversations/{conversationId}/events?from=&amp;limit=</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Events by depth, from <code>from</code> inclusive, <code>limit</code> at most 500 (default 100)</td><td role="cell" data-label="Schema"><code>conversation-events</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET conversations/{conversationId}/state</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">Current depth and the latest create, config, tombstone and member events</td><td role="cell" data-label="Schema"><code>conversation-state</code></td></tr>
+<tr role="row"><td role="cell" data-label="Method and path"><code>GET media/{serverName}/{mediaId}</code></td><td role="cell" data-label="Signed">Yes</td><td role="cell" data-label="Body and answer">File bytes, with <code>Content-Type</code> and <code>Content-Length</code></td><td role="cell" data-label="Schema">none</td></tr>
 </tbody></table></div>
 <p>Identifiers in paths are percent encoded (RFC 3986), so <code>@</code> becomes <code>%40</code> and <code>:</code> becomes <code>%3A</code>. Servers <span class="kw">MUST</span> decode exactly once.</p>
 <h2 id="2-send"><span class="secno">2</span><span class="ht">Send</span><a class="anchor" href="#2-send" aria-label="Link to this section">#</a></h2>
@@ -122,12 +124,20 @@
     <span class="p">{</span> <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span> <span class="p">}</span><span class="p">,</span>
     <span class="p">{</span> <span class="k">&quot;error&quot;</span>: <span class="p">{</span> <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_GRANT_REQUIRED&quot;</span><span class="p">,</span> <span class="k">&quot;message&quot;</span>: <span class="s">&quot;No grant covers skill:schedule.book&quot;</span> <span class="p">}</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
 <h2 id="3-events-and-state"><span class="secno">3</span><span class="ht">Events and state</span><a class="anchor" href="#3-events-and-state" aria-label="Link to this section">#</a></h2>
 <p><code>GET conversations/{id}/events</code> answers only if the caller&#39;s server has, or had, a member in the conversation, and only with events that the conversation&#39;s <code>historyVisibility</code> allows it to see (<code>joined</code>: from the member&#39;s join onward; <code>shared</code>: everything). <code>next</code> is the depth to ask for next, or <code>null</code> at the end.</p>
 <p><code>GET conversations/{id}/state</code> is how a new participant learns the current members and configuration before it fetches history.</p>
 <h2 id="4-rate-limits-and-retries"><span class="secno">4</span><span class="ht">Rate limits and retries</span><a class="anchor" href="#4-rate-limits-and-retries" aria-label="Link to this section">#</a></h2>
 <p>Servers <span class="kw">SHOULD</span> limit each origin server and answer 429 <code>HAIL_RATE_LIMITED</code> with <code>retryAfterMs</code> and an HTTP <code>Retry-After</code> header. Clients <span class="kw">MUST</span> wait at least that long. Transient errors (5xx, timeouts, 429) are retried with exponential backoff for at most 24 hours. Errors in the 4xx range other than 429 <span class="kw">MUST NOT</span> be retried unchanged.</p>
+<p>The limits below are <span class="kw">RECOMMENDED</span> defaults, so that senders can plan their rate. A server <span class="kw">MAY</span> choose others; the knock limits in <a href="/spec/access-control/#3-knock">08</a> are fixed.</p>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Requests</th><th scope="col" role="columnheader">Counted per</th><th scope="col" role="columnheader">Recommended limit</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Requests"><code>PUT send</code></td><td role="cell" data-label="Counted per">Origin server</td><td role="cell" data-label="Recommended limit">600 per minute</td></tr>
+<tr role="row"><td role="cell" data-label="Requests"><code>GET resolve/{handle}</code>, <code>GET principals/{principalId}/card</code></td><td role="cell" data-label="Counted per">Origin server, or client address when unsigned</td><td role="cell" data-label="Recommended limit">120 per minute</td></tr>
+<tr role="row"><td role="cell" data-label="Requests"><code>GET conversations/{conversationId}/events</code>, <code>GET conversations/{conversationId}/state</code>, <code>GET media/{serverName}/{mediaId}</code></td><td role="cell" data-label="Counted per">Origin server</td><td role="cell" data-label="Recommended limit">120 per minute</td></tr>
+<tr role="row"><td role="cell" data-label="Requests"><code>GET server</code>, <code>GET keys</code>, <code>GET /.well-known/hail/server</code></td><td role="cell" data-label="Counted per">Client address</td><td role="cell" data-label="Recommended limit">60 per minute</td></tr>
+<tr role="row"><td role="cell" data-label="Requests">A2A entry point</td><td role="cell" data-label="Counted per">The calling principal, or the client address of a bare caller</td><td role="cell" data-label="Recommended limit">60 per minute</td></tr>
+</tbody></table></div>
 <h2 id="5-the-a2a-entry-point"><span class="secno">5</span><span class="ht">The A2A entry point</span><a class="anchor" href="#5-the-a2a-entry-point" aria-label="Link to this section">#</a></h2>
 <p><code>/_hail/a2a/v1/{principalId}</code> is an A2A v1.0 HTTP+JSON endpoint for one principal. It is listed in that principal&#39;s Agent Card under <code>supportedInterfaces</code> (<a href="/spec/a2a-binding/">10</a>). Federation endpoints and the A2A entry point are kept apart so that plain A2A clients never need to know about Hail transactions.</p>
     </div>
@@ -135,7 +145,7 @@
       <a class="prev" href="/spec/access-control/" rel="prev"><span class="pl">Previous</span><span class="pt">08. Access control</span></a>
       <a class="next" href="/spec/a2a-binding/" rel="next"><span class="pl">Next</span><span class="pt">10. A2A binding</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/09-federation-api.md"><code>spec/09-federation-api.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/09-federation-api.md"><code>spec/09-federation-api.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -146,9 +156,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

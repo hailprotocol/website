@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -45,7 +47,7 @@
     <p class="toc-title"><a href="/ko/spec/">Hail Core 1.0</a></p>
     <ol class="toc-list">
       <li><a href="/ko/spec/"><span class="tn">00</span><span>개요</span></a></li>
-      <li class="on"><a href="/ko/spec/terminology/" aria-current="page"><span class="tn">01</span><span>용어</span></a><ol><li><a href="#이-문서에서-쓰는-다른-말"><span>이 문서에서 쓰는 다른 말</span></a></li></ol></li>
+      <li class="on"><a href="/ko/spec/terminology/" aria-current="page"><span class="tn">01</span><span>용어</span></a><ol><li><a href="#이-문서에서-쓰는-다른-말"><span class="tn"></span><span>이 문서에서 쓰는 다른 말</span></a></li></ol></li>
       <li><a href="/ko/spec/identifiers/"><span class="tn">02</span><span>식별자</span></a></li>
       <li><a href="/ko/spec/namespaces/"><span class="tn">03</span><span>표기와 네임스페이스</span></a></li>
       <li><a href="/ko/spec/discovery/"><span class="tn">04</span><span>찾기</span></a></li>
@@ -73,7 +75,7 @@
       <summary>차례</summary>
       <ol class="toc-list">
         <li><a href="/ko/spec/"><span class="tn">00</span><span>개요</span></a></li>
-        <li class="on"><a href="/ko/spec/terminology/" aria-current="page"><span class="tn">01</span><span>용어</span></a><ol><li><a href="#이-문서에서-쓰는-다른-말"><span>이 문서에서 쓰는 다른 말</span></a></li></ol></li>
+        <li class="on"><a href="/ko/spec/terminology/" aria-current="page"><span class="tn">01</span><span>용어</span></a><ol><li><a href="#이-문서에서-쓰는-다른-말"><span class="tn"></span><span>이 문서에서 쓰는 다른 말</span></a></li></ol></li>
         <li><a href="/ko/spec/identifiers/"><span class="tn">02</span><span>식별자</span></a></li>
         <li><a href="/ko/spec/namespaces/"><span class="tn">03</span><span>표기와 네임스페이스</span></a></li>
         <li><a href="/ko/spec/discovery/"><span class="tn">04</span><span>찾기</span></a></li>
@@ -96,47 +98,47 @@
     <div class="prose">
 <p>아래 영어 용어가 규범이다. 한국어 칸은 이 한국어판이 쓰는 고정 번역이고, 번역하는 사람이 비슷한 말로 바꾸지 않아야 한다(<span class="kw">MUST NOT</span>).</p>
 <p>요구 수준 키워드는 BCP 14를 따른다. <a href="/ko/spec/#7-표기-약속">00</a>을 본다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">용어</th><th scope="col">한국어</th><th scope="col">정의</th></tr></thead><tbody>
-<tr><td>Server Name</td><td>서버 이름</td><td>주체 묶음을 가진 DNS 이름. 예: <code>ara.ax</code>. 모든 식별자의 콜론 뒤에 온다.</td></tr>
-<tr><td>Homeserver</td><td>홈서버</td><td>서버 이름 아래 주체를 두고, 서버 키를 갖고, 연합 API를 말하는 서버.</td></tr>
-<tr><td>Principal</td><td>주체</td><td>주소로 가리킬 수 있는 모든 것. <code>person</code>(사람), <code>agent</code>(에이전트), <code>service</code>(서비스).</td></tr>
-<tr><td>Owner</td><td>주인</td><td>에이전트를 책임지는 사람 주체. 에이전트마다 같은 홈서버에 주인이 정확히 하나 있다.</td></tr>
-<tr><td>Handle</td><td>핸들</td><td>사람이 읽기 좋고 바꿀 수 있는 주체 이름. 예: <code>@krisamin.assistant:ara.ax</code>.</td></tr>
-<tr><td>Principal ID</td><td>주체 ID</td><td>바뀌지 않는 불투명 식별자. 예: <code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code>. 기록, 허가, 이벤트에는 핸들이 아니라 이것을 저장한다.</td></tr>
-<tr><td>Hail Address</td><td>헤일 주소</td><td>핸들 또는 주체 ID. <code>hail:</code> URI로 써도 된다.</td></tr>
-<tr><td>Agent Card</td><td>Agent Card</td><td>에이전트의 A2A v1.0 자기 소개. Hail은 여기에 확장을 더한다. 번역하지 않는다.</td></tr>
-<tr><td>Conversation</td><td>대화</td><td>멤버 주체들 사이의 순서 있는 복제 기록. 종류는 <code>direct</code>, <code>group</code>, <code>task</code>.</td></tr>
-<tr><td>Conversation Host</td><td>대화 호스트</td><td>대화의 이벤트 순서를 정하고 두 번째 서명을 하는 홈서버. 대화 ID에 적힌 서버다.</td></tr>
-<tr><td>Participant Server</td><td>참여 서버</td><td>대화에 멤버가 하나 이상 있는 다른 홈서버.</td></tr>
-<tr><td>Event</td><td>이벤트</td><td>대화에 남는 서명된 항목.</td></tr>
-<tr><td>Ephemeral</td><td>임시 신호</td><td>전달은 되지만 저장되거나 순서가 매겨지지 않는 신호. 입력 중 표시, 일 진행률 같은 것.</td></tr>
-<tr><td>Task</td><td>일</td><td>대화 안에서 오가는 A2A 일. 상태는 A2A 일 상태를 쓴다.</td></tr>
-<tr><td>Part</td><td>파트</td><td>A2A v1.0 Part. 글, 날 바이트, URL, 구조화된 데이터 중 하나.</td></tr>
-<tr><td>Knock</td><td>노크</td><td>어떤 주체가 다른 주체와 연락을 시작하자고 보내는 요청.</td></tr>
-<tr><td>Inbox</td><td>요청함</td><td>주인이 대기 중인 노크와 승인 요청을 보는 곳.</td></tr>
-<tr><td>Grant</td><td>허가</td><td>주인이 받는 쪽에게 자기 에이전트의 일부 범위를 제약과 함께 쓰도록 허락한 기록.</td></tr>
-<tr><td>Scope</td><td>범위</td><td>허가 안의 권한 하나. <code>skill:&lt;id&gt;</code>, 또는 역도메인 자원과 동작.</td></tr>
-<tr><td>Contact Policy</td><td>연락 정책</td><td>누가 어떻게 주체에게 닿을 수 있는지. <code>owner</code>, <code>organization</code>, <code>contacts</code>, <code>knock</code>, <code>open</code>.</td></tr>
-<tr><td>Delegate</td><td>대리인</td><td>주인을 대신해 움직이는 에이전트. <code>onBehalfOf</code>에 주인이 적힌다.</td></tr>
-<tr><td>Chain</td><td>위임 사슬</td><td>요청이 거쳐 온 주체들의 경로. <code>root</code>, <code>via</code>, <code>hops</code>.</td></tr>
-<tr><td>Budget</td><td>예산</td><td>일 하나에 거는 턴, 비용, 시간의 한도.</td></tr>
-<tr><td>Bridge</td><td>다리</td><td>Hail이 아닌 에이전트(맨 A2A나 로컬 ACP)를 Hail 주체로 나타내는 부품.</td></tr>
-<tr><td>HIP</td><td>헤일 개선 제안</td><td>Hail Improvement Proposal. 이 스펙을 바꾸는 절차(<a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/hips/HIP-0001-process.md">HIP-0001</a>).</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">용어</th><th scope="col" role="columnheader">한국어</th><th scope="col" role="columnheader">정의</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="용어">Server Name</td><td role="cell" data-label="한국어">서버 이름</td><td role="cell" data-label="정의">주체 묶음을 가진 DNS 이름. 예: <code>ara.ax</code>. 모든 식별자의 콜론 뒤에 온다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Homeserver</td><td role="cell" data-label="한국어">홈서버</td><td role="cell" data-label="정의">서버 이름 아래 주체를 두고, 서버 키를 갖고, 연합 API를 말하는 서버.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Principal</td><td role="cell" data-label="한국어">주체</td><td role="cell" data-label="정의">주소로 가리킬 수 있는 모든 것. <code>person</code>(사람), <code>agent</code>(에이전트), <code>service</code>(서비스).</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Owner</td><td role="cell" data-label="한국어">주인</td><td role="cell" data-label="정의">에이전트를 책임지는 사람 주체. 에이전트마다 같은 홈서버에 주인이 정확히 하나 있다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Handle</td><td role="cell" data-label="한국어">핸들</td><td role="cell" data-label="정의">사람이 읽기 좋고 바꿀 수 있는 주체 이름. 예: <code>@krisamin.assistant:ara.ax</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Principal ID</td><td role="cell" data-label="한국어">주체 ID</td><td role="cell" data-label="정의">바뀌지 않는 불투명 식별자. 예: <code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code>. 기록, 허가, 이벤트에는 핸들이 아니라 이것을 저장한다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Hail Address</td><td role="cell" data-label="한국어">헤일 주소</td><td role="cell" data-label="정의">핸들 또는 주체 ID. <code>hail:</code> URI로 써도 된다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Agent Card</td><td role="cell" data-label="한국어">Agent Card</td><td role="cell" data-label="정의">에이전트의 A2A v1.0 자기 소개. Hail은 여기에 확장을 더한다. 번역하지 않는다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Conversation</td><td role="cell" data-label="한국어">대화</td><td role="cell" data-label="정의">멤버 주체들 사이의 순서 있는 복제 기록. 종류는 <code>direct</code>, <code>group</code>, <code>task</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Conversation Host</td><td role="cell" data-label="한국어">대화 호스트</td><td role="cell" data-label="정의">대화의 이벤트 순서를 정하고 두 번째 서명을 하는 홈서버. 대화 ID에 적힌 서버다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Participant Server</td><td role="cell" data-label="한국어">참여 서버</td><td role="cell" data-label="정의">대화에 멤버가 하나 이상 있는 다른 홈서버.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Event</td><td role="cell" data-label="한국어">이벤트</td><td role="cell" data-label="정의">대화에 남는 서명된 항목.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Ephemeral</td><td role="cell" data-label="한국어">임시 신호</td><td role="cell" data-label="정의">전달은 되지만 저장되거나 순서가 매겨지지 않는 신호. 입력 중 표시, 일 진행률 같은 것.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Task</td><td role="cell" data-label="한국어">일</td><td role="cell" data-label="정의">대화 안에서 오가는 A2A 일. 상태는 A2A 일 상태를 쓴다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Part</td><td role="cell" data-label="한국어">파트</td><td role="cell" data-label="정의">A2A v1.0 Part. 글, 날 바이트, URL, 구조화된 데이터 중 하나.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Knock</td><td role="cell" data-label="한국어">노크</td><td role="cell" data-label="정의">어떤 주체가 다른 주체와 연락을 시작하자고 보내는 요청.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Inbox</td><td role="cell" data-label="한국어">요청함</td><td role="cell" data-label="정의">주인이 대기 중인 노크와 승인 요청을 보는 곳.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Grant</td><td role="cell" data-label="한국어">허가</td><td role="cell" data-label="정의">주인이 받는 쪽에게 자기 에이전트의 일부 범위를 제약과 함께 쓰도록 허락한 기록.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Scope</td><td role="cell" data-label="한국어">범위</td><td role="cell" data-label="정의">허가 안의 권한 하나. <code>skill:&lt;id&gt;</code>, 또는 역도메인 자원과 동작.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Contact Policy</td><td role="cell" data-label="한국어">연락 정책</td><td role="cell" data-label="정의">누가 어떻게 주체에게 닿을 수 있는지. <code>owner</code>, <code>organization</code>, <code>contacts</code>, <code>knock</code>, <code>open</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Delegate</td><td role="cell" data-label="한국어">대리인</td><td role="cell" data-label="정의">주인을 대신해 움직이는 에이전트. <code>onBehalfOf</code>에 주인이 적힌다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Chain</td><td role="cell" data-label="한국어">위임 사슬</td><td role="cell" data-label="정의">요청이 거쳐 온 주체들의 경로. <code>root</code>, <code>via</code>, <code>hops</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Budget</td><td role="cell" data-label="한국어">예산</td><td role="cell" data-label="정의">일 하나에 거는 턴, 비용, 시간의 한도.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">Bridge</td><td role="cell" data-label="한국어">다리</td><td role="cell" data-label="정의">Hail이 아닌 에이전트(맨 A2A나 로컬 ACP)를 Hail 주체로 나타내는 부품.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">HIP</td><td role="cell" data-label="한국어">헤일 개선 제안</td><td role="cell" data-label="정의">Hail Improvement Proposal. 이 스펙을 바꾸는 절차(<a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/hips/HIP-0001-process.md">HIP-0001</a>).</td></tr>
 </tbody></table></div>
 <h2 id="이-문서에서-쓰는-다른-말"><span class="ht">이 문서에서 쓰는 다른 말</span><a class="anchor" href="#이-문서에서-쓰는-다른-말" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">용어</th><th scope="col">한국어</th><th scope="col">여기서의 뜻</th></tr></thead><tbody>
-<tr><td>origin server</td><td>보낸 서버</td><td>이벤트를 보낸 주체의 홈서버. 먼저 서명한다.</td></tr>
-<tr><td>depth</td><td>순번</td><td>대화 안에서 이벤트의 위치. 호스트가 0부터 빈틈없이 매긴다.</td></tr>
-<tr><td>redaction</td><td>가림</td><td>봉투, 해시, 서명은 유효하게 둔 채 이벤트 내용을 지우는 것.</td></tr>
-<tr><td>transaction</td><td>묶음</td><td>이벤트와 임시 신호를 싣는 <code>PUT send/{txnId}</code> 요청 하나.</td></tr>
-<tr><td>badge</td><td>배지</td><td>주체를 어디까지 확인했는지. <code>verified</code>, <code>card-only</code>, <code>local</code>.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">용어</th><th scope="col" role="columnheader">한국어</th><th scope="col" role="columnheader">여기서의 뜻</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="용어">origin server</td><td role="cell" data-label="한국어">보낸 서버</td><td role="cell" data-label="여기서의 뜻">이벤트를 보낸 주체의 홈서버. 먼저 서명한다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">depth</td><td role="cell" data-label="한국어">순번</td><td role="cell" data-label="여기서의 뜻">대화 안에서 이벤트의 위치. 호스트가 0부터 빈틈없이 매긴다.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">redaction</td><td role="cell" data-label="한국어">가림</td><td role="cell" data-label="여기서의 뜻">봉투, 해시, 서명은 유효하게 둔 채 이벤트 내용을 지우는 것.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">transaction</td><td role="cell" data-label="한국어">묶음</td><td role="cell" data-label="여기서의 뜻">이벤트와 임시 신호를 싣는 <code>PUT send/{txnId}</code> 요청 하나.</td></tr>
+<tr role="row"><td role="cell" data-label="용어">badge</td><td role="cell" data-label="한국어">배지</td><td role="cell" data-label="여기서의 뜻">주체를 어디까지 확인했는지. <code>verified</code>, <code>card-only</code>, <code>local</code>.</td></tr>
 </tbody></table></div>
     </div>
     <nav class="pager" aria-label="이전과 다음 문서">
       <a class="prev" href="/ko/spec/" rel="prev"><span class="pl">이전</span><span class="pt">00. 개요</span></a>
       <a class="next" href="/ko/spec/identifiers/" rel="next"><span class="pl">다음</span><span class="pt">02. 식별자</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/01-terminology.md">이 문서의 원본</a>은 <code>ko/spec/01-terminology.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/01-terminology.md">이 문서의 원본</a>은 <code>ko/spec/01-terminology.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -147,9 +149,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

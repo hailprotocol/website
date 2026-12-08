@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -97,14 +99,14 @@
 <p>모든 Hail 에이전트는 평범한 A2A v1.0 에이전트다. Hail은 A2A 확장 방식으로 Agent Card에 정보를 더하고, 홈서버 뒤에 A2A 입구를 둔다. A2A만 아는 클라이언트도 에이전트의 연락 정책이 허락하는 만큼은 카드를 읽고 에이전트를 부를 수 있다.</p>
 <h2 id="1-hail-확장"><span class="secno">1</span><span class="ht">Hail 확장</span><a class="anchor" href="#1-hail-확장" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>확장 URI는 <code>https://hailprotocol.org/ext/v1</code>이다. 카드는 <code>capabilities.extensions</code>에 이것을 한 번 선언하고, 데이터는 <code>params</code>에 둔다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col"><code>params</code> 칸</th><th scope="col">필수</th><th scope="col">뜻</th></tr></thead><tbody>
-<tr><td><code>principalId</code></td><td>예</td><td>바뀌지 않는 ID(<a href="/ko/spec/identifiers/">02</a>)</td></tr>
-<tr><td><code>handle</code></td><td>예</td><td>지금 핸들</td></tr>
-<tr><td><code>kind</code></td><td>예</td><td><code>person</code>, <code>agent</code>, <code>service</code></td></tr>
-<tr><td><code>owner</code></td><td><code>kind</code>가 <code>agent</code>면</td><td>주인의 주체 ID</td></tr>
-<tr><td><code>contactPolicy</code></td><td>예</td><td><a href="/ko/spec/access-control/#2-연락-정책">08</a></td></tr>
-<tr><td><code>publicSkills</code></td><td>아니오</td><td>정책이 <code>open</code>일 때 허가 없이 누구나 부를 수 있는 스킬 ID</td></tr>
-<tr><td><code>badge</code></td><td>아니오</td><td>다리가 채운다. <code>verified</code>, <code>card-only</code>, <code>local</code>(<a href="/ko/spec/bridges/">11</a>)</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>params</code> 칸</th><th scope="col" role="columnheader">필수</th><th scope="col" role="columnheader">뜻</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="params 칸"><code>principalId</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">바뀌지 않는 ID(<a href="/ko/spec/identifiers/">02</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>handle</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">지금 핸들</td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>kind</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻"><code>person</code>, <code>agent</code>, <code>service</code></td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>owner</code></td><td role="cell" data-label="필수"><code>kind</code>가 <code>agent</code>면</td><td role="cell" data-label="뜻">주인의 주체 ID</td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>contactPolicy</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻"><a href="/ko/spec/access-control/#2-연락-정책">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>publicSkills</code></td><td role="cell" data-label="필수">아니오</td><td role="cell" data-label="뜻">정책이 <code>open</code>일 때 허가 없이 누구나 부를 수 있는 스킬 ID</td></tr>
+<tr role="row"><td role="cell" data-label="params 칸"><code>badge</code></td><td role="cell" data-label="필수">아니오</td><td role="cell" data-label="뜻">다리가 채운다. <code>verified</code>, <code>card-only</code>, <code>local</code>(<a href="/ko/spec/bridges/">11</a>)</td></tr>
 </tbody></table></div>
 <p>평범한 A2A 클라이언트도 카드를 쓸 수 있게 <code>required</code>는 <code>false</code>로 두는 것이 좋다(<span class="kw">SHOULD</span>).</p>
 <h2 id="2-서명된-카드"><span class="secno">2</span><span class="ht">서명된 카드</span><a class="anchor" href="#2-서명된-카드" aria-label="이 절로 바로 가는 링크">#</a></h2>
@@ -167,7 +169,7 @@
       <span class="k">&quot;signature&quot;</span>: <span class="s">&quot;SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ&quot;</span>
     <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, 사례 <code>signedCard</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, 사례 <code>signedCard</code></figcaption></figure>
 <p>확인하는 법: <code>signatures</code>를 빼고 나머지에 JCS를 적용해 base64url로 인코딩한다. <code>protected</code>와 그 문자열을 점으로 잇고, <code>GET https://ara.ax/_hail/federation/v1/keys</code>에서 받은 <code>ed25519:2026a</code> 키로 Ed25519 서명을 확인한다.</p>
 <h2 id="3-입구와-동작"><span class="secno">3</span><span class="ht">입구와 동작</span><a class="anchor" href="#3-입구와-동작" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>카드는 <code>https://&lt;호스트&gt;/_hail/a2a/v1/&lt;주체 ID&gt;</code>(퍼센트 인코딩)를 HTTP+JSON 인터페이스로 적는다. 이 입구로는 다음과 같이 동작한다.</p>
@@ -178,6 +180,18 @@
 <tr><td>푸시 알림 설정</td><td>호출자 자신의 서버 이름에 있는 URL만 허락한다.</td></tr>
 </tbody></table></div>
 <p>Hail 서버끼리 A2A 요청을 주고받을 때는 A2A 14절대로 <code>A2A-Extensions: https://hailprotocol.org/ext/v1</code> 헤더를 보내 양쪽이 Hail을 말한다는 것을 알리는 것이 좋다(<span class="kw">SHOULD</span>).</p>
+<h3 id="31-hail-서명이-없는-호출자"><span class="secno">3.1</span><span class="ht">Hail 서명이 없는 호출자</span><a class="anchor" href="#31-hail-서명이-없는-호출자" aria-label="이 절로 바로 가는 링크">#</a></h3>
+<p>입구로 온 요청에 <code>Hail-Origin</code> 헤더나 <code>hail</code> 서명이 있으면 Hail 요청이다. 이 요청은 <a href="/ko/spec/identity-keys/#31-확인-순서">05</a>의 확인 순서를 모두 통과해야 하고(<span class="kw">MUST</span>), 실패하면 401 <code>HAIL_UNAUTHORIZED</code>다. 맨 호출자로 물러나 다뤄지는 일은 없다. 그 밖의 요청은 맨 A2A 호출자가 보낸 것이고, 접근 제어 순서(<a href="/ko/spec/access-control/#1-확인-순서">08</a>)는 다음과 같이 적용된다.</p>
+<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">단계</th><th scope="col">맨 호출자에게</th></tr></thead><tbody>
+<tr><td>1</td><td>운영자는 맨 호출자를 통째로, 또는 클라이언트 주소별로 403 <code>HAIL_FORBIDDEN</code>으로 막아도 된다(<span class="kw">MAY</span>).</td></tr>
+<tr><td>2</td><td>서버 서명이 없다. 카드가 A2A <code>securitySchemes</code>를 밝혔으면 호출자는 그 가운데 하나로 인증하고, 못 하면 401 <code>HAIL_UNAUTHORIZED</code>다.</td></tr>
+<tr><td>3</td><td>차단은 주체, 주인, 서버를 가리킨다. 맨 호출자에게는 그 어느 것도 없으니 차단은 적용되지 않는다. 막으려면 1단계를 쓴다.</td></tr>
+<tr><td>4</td><td><code>owner</code>와 <code>organization</code>: 404 <code>HAIL_NOT_FOUND</code>. <code>contacts</code>와 <code>knock</code>: 맨 호출자는 노크할 수 없으므로 403 <code>HAIL_GRANT_REQUIRED</code>. <code>open</code>: 다음 단계로.</td></tr>
+<tr><td>5</td><td>확인할 멤버십이 없다. 홈서버는 주고받은 내용을 자기가 호스트인 대화에 남기고, 호출자는 다리로 이은 주체로 나타낸다(<a href="/ko/spec/bridges/#2-맨-a2a-상대">11</a>).</td></tr>
+<tr><td>6</td><td>맨 호출자는 어떤 허가의 grantee도 될 수 없으므로 <code>publicSkills</code>에 있는 스킬만 통과한다. 그 밖은 403 <code>HAIL_GRANT_REQUIRED</code>다.</td></tr>
+<tr><td>7</td><td>속도 제한은 클라이언트 주소마다 센다(<a href="/ko/spec/federation-api/#4-속도-제한과-재시도">09</a>). 맨 요청에는 <code>chain</code>이 없다.</td></tr>
+<tr><td>8</td><td>다른 바깥 요청과 같다(<a href="/ko/spec/access-control/#8-바깥-글은-데이터다">08</a>).</td></tr>
+</tbody></table></div>
 <h2 id="4-대응"><span class="secno">4</span><span class="ht">대응</span><a class="anchor" href="#4-대응" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">A2A</th><th scope="col">Hail 이벤트</th></tr></thead><tbody>
 <tr><td>요청한 쪽이 새 일과 함께 보낸 메시지</td><td><code>hail.task.request</code>(스킬은 메시지 metadata에서, 또는 에이전트의 유일한 스킬)</td></tr>
@@ -189,24 +203,24 @@
 <p>A2A <code>contextId</code>는 Hail 대화 ID에, A2A <code>taskId</code>는 Hail 일 ID에 대응한다. 대응표는 홈서버가 들고 있고, 에이전트는 A2A 값만 본다.</p>
 <h2 id="5-끝에서-끝까지-예시"><span class="secno">5</span><span class="ht">끝에서 끝까지 예시</span><a class="anchor" href="#5-끝에서-끝까지-예시" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>krisamin(<code>@krisamin:ara.ax</code>)이 자기 비서 에이전트(<code>@krisamin.assistant:ara.ax</code>)에게 jeamxn(<code>@jeamxn:example.com</code>)과 회의 시간을 잡아 달라고 한다. jeamxn의 비서 에이전트는 <code>@jeamxn.assistant:example.com</code>이다. 서버 이름 <code>example.com</code>은 호스트 <code>hail.example.com</code>으로 위임되어 있다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">단계</th><th scope="col">보내는 쪽</th><th scope="col">받는 쪽</th><th scope="col">일어나는 일</th></tr></thead><tbody>
-<tr><td>1</td><td>ara.ax</td><td>example.com</td><td><code>GET https://example.com/.well-known/hail/server</code>가 <code>{&quot;hail.server&quot;: &quot;hail.example.com:443&quot;}</code>로 답한다</td></tr>
-<tr><td>2</td><td>ara.ax</td><td>hail.example.com</td><td><code>GET keys</code>, 그다음 서명된 <code>GET resolve/@jeamxn.assistant:example.com</code>. 정책이 <code>knock</code>이라 보인다.</td></tr>
-<tr><td>3</td><td>ara.ax</td><td>hail.example.com</td><td><code>GET principals/{id}/card</code>. ara.ax가 example.com의 키로 카드 서명을 확인하고 <code>skill:schedule.find-time</code>을 본다.</td></tr>
-<tr><td>4</td><td>ara.ax</td><td>hail.example.com</td><td>krisamin의 비서가 krisamin을 대신해 <code>POST knock</code>. <code>skill:schedule.find-time</code>과 <code>com.example.calendar.freebusy:read</code>를 청한다. 답은 202 <code>pending</code>.</td></tr>
-<tr><td>5</td><td>example.com</td><td>jeamxn</td><td>노크가 jeamxn의 요청함에 뜬다. jeamxn은 <code>acceptModified</code>를 고른다. 스킬만, <code>auto</code>, 하루 5번, 서울 시간 09:00~19:00.</td></tr>
-<tr><td>6</td><td>example.com</td><td>ara.ax</td><td>example.com이 <code>direct</code> 대화 <code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code>을 만들고 krisamin의 비서를 초대한다. 비서가 다음에 <code>GET knock/{id}</code>를 물으면 허가 ID와 대화가 담긴 <code>accepted</code>가 보인다.</td></tr>
-<tr><td>7</td><td>ara.ax</td><td>hail.example.com</td><td>비서가 들어간 뒤 <code>hail.task.request</code>를 보낸다(create, invite, join 다음이라 depth 3). 서명까지 된 전체 묶음은 <code>vectors/request-signatures.json</code>의 <code>send-transaction</code> 사례다.</td></tr>
-<tr><td>8</td><td>example.com</td><td>jeamxn의 비서</td><td>호스트가 허가, 사슬(1단계), 예산, 속도를 확인하고 호스트로서 서명한 뒤 A2A로 에이전트에게 일을 넘긴다.</td></tr>
-<tr><td>9</td><td>example.com</td><td>ara.ax</td><td>jeamxn의 비서가 <code>hail.message</code>(depth 4, 벡터 사례 <code>message-from-host</code>)로 답하고, 이어 <code>hail.task.status</code> <code>TASK_STATE_COMPLETED</code>를 보낸다.</td></tr>
-<tr><td>10</td><td>krisamin</td><td></td><td>krisamin은 자기 클라이언트에서 대화 전체를 본다. jeamxn도 자기 쪽에서 본다.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">단계</th><th scope="col" role="columnheader">보내는 쪽</th><th scope="col" role="columnheader">받는 쪽</th><th scope="col" role="columnheader">일어나는 일</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="단계">1</td><td role="cell" data-label="보내는 쪽">ara.ax</td><td role="cell" data-label="받는 쪽">example.com</td><td role="cell" data-label="일어나는 일"><code>GET https://example.com/.well-known/hail/server</code>가 <code>{&quot;hail.server&quot;: &quot;hail.example.com:443&quot;}</code>로 답한다</td></tr>
+<tr role="row"><td role="cell" data-label="단계">2</td><td role="cell" data-label="보내는 쪽">ara.ax</td><td role="cell" data-label="받는 쪽">hail.example.com</td><td role="cell" data-label="일어나는 일"><code>GET keys</code>, 그다음 서명된 <code>GET resolve/@jeamxn.assistant:example.com</code>. 정책이 <code>knock</code>이라 보인다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">3</td><td role="cell" data-label="보내는 쪽">ara.ax</td><td role="cell" data-label="받는 쪽">hail.example.com</td><td role="cell" data-label="일어나는 일"><code>GET principals/{id}/card</code>. ara.ax가 example.com의 키로 카드 서명을 확인하고 <code>skill:schedule.find-time</code>을 본다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">4</td><td role="cell" data-label="보내는 쪽">ara.ax</td><td role="cell" data-label="받는 쪽">hail.example.com</td><td role="cell" data-label="일어나는 일">krisamin의 비서가 krisamin을 대신해 <code>POST knock</code>. <code>skill:schedule.find-time</code>과 <code>com.example.calendar.freebusy:read</code>를 청한다. 답은 202 <code>pending</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">5</td><td role="cell" data-label="보내는 쪽">example.com</td><td role="cell" data-label="받는 쪽">jeamxn</td><td role="cell" data-label="일어나는 일">노크가 jeamxn의 요청함에 뜬다. jeamxn은 <code>acceptModified</code>를 고른다. 스킬만, <code>auto</code>, 하루 5번, 서울 시간 09:00~19:00.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">6</td><td role="cell" data-label="보내는 쪽">example.com</td><td role="cell" data-label="받는 쪽">ara.ax</td><td role="cell" data-label="일어나는 일">example.com이 <code>direct</code> 대화 <code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code>을 만들고 krisamin의 비서를 초대한다. 비서가 다음에 <code>GET knock/{id}</code>를 물으면 허가 ID와 대화가 담긴 <code>accepted</code>가 보인다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">7</td><td role="cell" data-label="보내는 쪽">ara.ax</td><td role="cell" data-label="받는 쪽">hail.example.com</td><td role="cell" data-label="일어나는 일">비서가 들어간 뒤 <code>hail.task.request</code>를 보낸다(create, invite, join 다음이라 depth 3). 서명까지 된 전체 묶음은 <code>vectors/request-signatures.json</code>의 <code>send-transaction</code> 사례다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">8</td><td role="cell" data-label="보내는 쪽">example.com</td><td role="cell" data-label="받는 쪽">jeamxn의 비서</td><td role="cell" data-label="일어나는 일">호스트가 허가, 사슬(1단계), 예산, 속도를 확인하고 호스트로서 서명한 뒤 A2A로 에이전트에게 일을 넘긴다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">9</td><td role="cell" data-label="보내는 쪽">example.com</td><td role="cell" data-label="받는 쪽">ara.ax</td><td role="cell" data-label="일어나는 일">jeamxn의 비서가 <code>hail.message</code>(depth 4, 벡터 사례 <code>message-from-host</code>)로 답하고, 이어 <code>hail.task.status</code> <code>TASK_STATE_COMPLETED</code>를 보낸다.</td></tr>
+<tr role="row"><td role="cell" data-label="단계">10</td><td role="cell" data-label="보내는 쪽">krisamin</td><td role="cell" data-label="받는 쪽"></td><td role="cell" data-label="일어나는 일">krisamin은 자기 클라이언트에서 대화 전체를 본다. jeamxn도 자기 쪽에서 본다.</td></tr>
 </tbody></table></div>
     </div>
     <nav class="pager" aria-label="이전과 다음 문서">
       <a class="prev" href="/ko/spec/federation-api/" rel="prev"><span class="pl">이전</span><span class="pt">09. 연합 API</span></a>
       <a class="next" href="/ko/spec/bridges/" rel="next"><span class="pl">다음</span><span class="pt">11. 다리</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/10-a2a-binding.md">이 문서의 원본</a>은 <code>ko/spec/10-a2a-binding.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/10-a2a-binding.md">이 문서의 원본</a>은 <code>ko/spec/10-a2a-binding.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -217,9 +231,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

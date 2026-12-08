@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -110,23 +112,23 @@
 </ol>
 <h2 id="2-states"><span class="secno">2</span><span class="ht">States</span><a class="anchor" href="#2-states" aria-label="Link to this section">#</a></h2>
 <p>The value of <code>state</code> in <code>hail.task.status</code> is an A2A v1.0 <code>TaskState</code> name, copied verbatim from the A2A specification Section 4.1.3:</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"><code>state</code></th><th scope="col">Terminal</th><th scope="col">Meaning in A2A v1.0</th></tr></thead><tbody>
-<tr><td><code>TASK_STATE_SUBMITTED</code></td><td>No</td><td>Submitted and acknowledged</td></tr>
-<tr><td><code>TASK_STATE_WORKING</code></td><td>No</td><td>Being processed</td></tr>
-<tr><td><code>TASK_STATE_INPUT_REQUIRED</code></td><td>No (interrupted)</td><td>The agent needs more input from the requester</td></tr>
-<tr><td><code>TASK_STATE_AUTH_REQUIRED</code></td><td>No (interrupted)</td><td>Authentication or approval is needed</td></tr>
-<tr><td><code>TASK_STATE_COMPLETED</code></td><td>Yes</td><td>Finished successfully</td></tr>
-<tr><td><code>TASK_STATE_FAILED</code></td><td>Yes</td><td>Finished with an error</td></tr>
-<tr><td><code>TASK_STATE_CANCELED</code></td><td>Yes</td><td>Canceled before completion</td></tr>
-<tr><td><code>TASK_STATE_REJECTED</code></td><td>Yes</td><td>The agent declined to perform the task</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>state</code></th><th scope="col" role="columnheader">Terminal</th><th scope="col" role="columnheader">Meaning in A2A v1.0</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_SUBMITTED</code></td><td role="cell" data-label="Terminal">No</td><td role="cell" data-label="Meaning in A2A v1.0">Submitted and acknowledged</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_WORKING</code></td><td role="cell" data-label="Terminal">No</td><td role="cell" data-label="Meaning in A2A v1.0">Being processed</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_INPUT_REQUIRED</code></td><td role="cell" data-label="Terminal">No (interrupted)</td><td role="cell" data-label="Meaning in A2A v1.0">The agent needs more input from the requester</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_AUTH_REQUIRED</code></td><td role="cell" data-label="Terminal">No (interrupted)</td><td role="cell" data-label="Meaning in A2A v1.0">Authentication or approval is needed</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_COMPLETED</code></td><td role="cell" data-label="Terminal">Yes</td><td role="cell" data-label="Meaning in A2A v1.0">Finished successfully</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_FAILED</code></td><td role="cell" data-label="Terminal">Yes</td><td role="cell" data-label="Meaning in A2A v1.0">Finished with an error</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_CANCELED</code></td><td role="cell" data-label="Terminal">Yes</td><td role="cell" data-label="Meaning in A2A v1.0">Canceled before completion</td></tr>
+<tr role="row"><td role="cell" data-label="state"><code>TASK_STATE_REJECTED</code></td><td role="cell" data-label="Terminal">Yes</td><td role="cell" data-label="Meaning in A2A v1.0">The agent declined to perform the task</td></tr>
 </tbody></table></div>
 <p><code>TASK_STATE_UNSPECIFIED</code> exists in A2A as a protobuf default and <span class="kw">MUST NOT</span> appear in Hail events. Older lower case names from A2A 0.3 (<code>working</code>, <code>input-required</code> and so on) are not valid in Hail.</p>
 <h3 id="21-why-authorization-is-required"><span class="secno">2.1</span><span class="ht">Why authorization is required</span><a class="anchor" href="#21-why-authorization-is-required" aria-label="Link to this section">#</a></h3>
 <p>When the state is <code>TASK_STATE_AUTH_REQUIRED</code>, <code>reason</code> is <span class="kw">REQUIRED</span> and is one of:</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"><code>reason</code></th><th scope="col">Meaning</th><th scope="col">What unblocks it</th></tr></thead><tbody>
-<tr><td><code>ownerApproval</code></td><td>The grant scope has <code>approval: ask</code>, and the owner has not answered yet</td><td>The owner approves in the inbox; the performer then sends <code>TASK_STATE_WORKING</code></td></tr>
-<tr><td><code>grantMissing</code></td><td>No grant covers the skill or resource the task needs</td><td>A knock and a new grant</td></tr>
-<tr><td><code>budget</code></td><td>The task would go past its budget or the grant constraints</td><td>The requester raises the budget or the owner raises the limit</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>reason</code></th><th scope="col" role="columnheader">Meaning</th><th scope="col" role="columnheader">What unblocks it</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="reason"><code>ownerApproval</code></td><td role="cell" data-label="Meaning">The grant scope has <code>approval: ask</code>, and the owner has not answered yet</td><td role="cell" data-label="What unblocks it">The owner approves in the inbox; the performer then sends <code>TASK_STATE_WORKING</code>. The wait is bounded (Section 4, rule 6)</td></tr>
+<tr role="row"><td role="cell" data-label="reason"><code>grantMissing</code></td><td role="cell" data-label="Meaning">No grant covers the skill or resource the task needs</td><td role="cell" data-label="What unblocks it">A knock and a new grant</td></tr>
+<tr role="row"><td role="cell" data-label="reason"><code>budget</code></td><td role="cell" data-label="Meaning">The task would go past its budget or the grant constraints</td><td role="cell" data-label="What unblocks it">The requester raises the budget or the owner raises the limit</td></tr>
 </tbody></table></div>
 <p>For every other state <code>reason</code> <span class="kw">MUST</span> be absent.</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
@@ -136,7 +138,7 @@
   <span class="k">&quot;message&quot;</span>: <span class="p">[</span>
     <span class="p">{</span> <span class="k">&quot;text&quot;</span>: <span class="s">&quot;The owner needs to approve holding a calendar slot.&quot;</span><span class="p">,</span> <span class="k">&quot;mediaType&quot;</span>: <span class="s">&quot;text/plain&quot;</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/content/hail.task.status.json"><code>schemas/v1/content/hail.task.status.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/content/hail.task.status.json"><code>schemas/v1/content/hail.task.status.json</code></a></figcaption></figure>
 <h2 id="3-budget"><span class="secno">3</span><span class="ht">Budget</span><a class="anchor" href="#3-budget" aria-label="Link to this section">#</a></h2>
 <p><code>budget</code> in <code>hail.task.request</code> is the requester&#39;s limit:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -152,6 +154,7 @@
 <li>After a terminal state, further status or artifact events for the same task <span class="kw">MUST</span> be rejected with <code>HAIL_BAD_EVENT</code>.</li>
 <li>When a grant is revoked, the performer&#39;s server <span class="kw">MUST</span> cancel every running task that relied on it and send <code>TASK_STATE_CANCELED</code>.</li>
 <li>Large results <span class="kw">SHOULD</span> be files (<a href="/spec/conversations/#8-files">06</a>), not inline Parts.</li>
+<li>A task that waits in <code>TASK_STATE_AUTH_REQUIRED</code> with <code>reason: ownerApproval</code> ends when the owner answers or when the wait runs out. If the owner declines, the performer sends <code>TASK_STATE_REJECTED</code>. If the owner has not answered by the request&#39;s <code>budget.deadlineTs</code>, or 7 days after the task started waiting when the request sets no deadline, the performer&#39;s server <span class="kw">MUST</span> end the task with <code>TASK_STATE_FAILED</code>. The requester <span class="kw">MAY</span> cancel earlier with <code>hail.task.cancel</code>.</li>
 </ol>
 <h2 id="5-performer"><span class="secno">5</span><span class="ht">Performer</span><a class="anchor" href="#5-performer" aria-label="Link to this section">#</a></h2>
 <p><code>performer</code> in <code>hail.task.request</code> is the principal ID of the agent asked to do the task.</p>
@@ -166,7 +169,7 @@
       <a class="prev" href="/spec/conversations/" rel="prev"><span class="pl">Previous</span><span class="pt">06. Conversations and events</span></a>
       <a class="next" href="/spec/access-control/" rel="next"><span class="pl">Next</span><span class="pt">08. Access control</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/07-tasks.md"><code>spec/07-tasks.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/07-tasks.md"><code>spec/07-tasks.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -177,9 +180,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

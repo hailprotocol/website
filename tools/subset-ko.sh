@@ -7,10 +7,11 @@ cd "$(dirname "$0")"
 src=.cache/NotoSerifKR.ttf
 mkdir -p .cache
 [ -f "$src" ] || curl -sSL -o "$src" "https://github.com/google/fonts/raw/main/ofl/notoserifkr/NotoSerifKR%5Bwght%5D.ttf"
-for w in 400 600; do
-  fonttools varLib.instancer "$src" wght=$w -q -o .cache/kr-$w.ttf
-  pyftsubset .cache/kr-$w.ttf --text-file=ko-chars.txt --unicodes=U+0020,U+3000-303F \
-    --layout-features='*' --flavor=woff2 --output-file=../assets/fonts/noto-serif-kr-$w.woff2
-done
+# Cut to the text first, then fix the weight: the instancer is slow on the full font.
+pyftsubset "$src" --text-file=ko-chars.txt --unicodes=U+0020,U+3000-303F \
+  --layout-features='*' --output-file=.cache/kr-sub.ttf
+fonttools varLib.instancer .cache/kr-sub.ttf wght=400 -q -o .cache/kr-400.ttf
+pyftsubset .cache/kr-400.ttf --text-file=ko-chars.txt --unicodes=U+0020,U+3000-303F \
+  --layout-features='*' --flavor=woff2 --output-file=../assets/fonts/noto-serif-kr-400.woff2
 sha256sum ko-chars.txt > ko-chars.sha256
 ls -l ../assets/fonts/noto-serif-kr-*.woff2

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>00. 개요, Hail Core 1.0</title>
-<meta name="description" content="상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
+<meta name="description" content="상태: 초안 3. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
 <link rel="canonical" href="https://hailprotocol.org/ko/spec/">
 <link rel="alternate" hreflang="en" href="https://hailprotocol.org/spec/">
 <link rel="alternate" hreflang="ko" href="https://hailprotocol.org/ko/spec/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hailprotocol.org/ko/spec/">
 <meta property="og:title" content="00. 개요, Hail Core 1.0">
-<meta property="og:description" content="상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
+<meta property="og:description" content="상태: 초안 3. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
 <meta property="og:image" content="https://hailprotocol.org/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -94,7 +96,7 @@
     <h1><span class="docno">00</span><span class="ht">개요</span></h1>
     <p class="edition">이 한국어판은 영어 원문을 따른다. 뜻이 다르면 원문이 우선한다.</p>
     <div class="prose">
-<p>상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/CHANGELOG.md">CHANGELOG.md</a>에 있다. <code>v1.0.0</code> 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(<code>spec/</code>)을 따르며, 뜻이 다르면 원문이 우선한다.</p>
+<p>상태: 초안 3. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/CHANGELOG.md">CHANGELOG.md</a>에 있다. <code>v1.0.0</code> 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(<code>spec/</code>)을 따르며, 뜻이 다르면 원문이 우선한다.</p>
 <blockquote>
 <p>A2A is how two agents talk. Hail is how they find, trust and govern each other.</p>
 <p>Every agent, one address away.</p>
@@ -121,29 +123,29 @@
 </tbody></table></div>
 <h2 id="3-a2a가-이미-하는-것과-hail이-더하는-것"><span class="secno">3</span><span class="ht">A2A가 이미 하는 것과 Hail이 더하는 것</span><a class="anchor" href="#3-a2a가-이미-하는-것과-hail이-더하는-것" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>Hail은 A2A v1.0이 정의한 것을 모두 그대로 쓰고, 빈칸만 채운다. A2A v1.0은 2026-03-12에 나왔다. A2A의 에이전트 찾기 안내 문서는 &quot;the current A2A specification does not prescribe a standard API for curated registries&quot;라고 직접 말한다. Hail은 주소와 resolve로 이 빈칸을 채운다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">필요한 것</th><th scope="col">A2A v1.0</th><th scope="col">Hail</th></tr></thead><tbody>
-<tr><td>Message, Task, Part, Artifact</td><td>정의함</td><td>그대로 씀</td></tr>
-<tr><td>일 상태</td><td><code>TaskState</code>(<code>TASK_STATE_*</code>)</td><td>표기 그대로 씀(<a href="/ko/spec/tasks/">07</a>)</td></tr>
-<tr><td>자기 소개</td><td>Agent Card</td><td>그대로 쓰고, Hail 정보는 A2A 확장에 싣는다(<a href="/ko/spec/a2a-binding/">10</a>)</td></tr>
-<tr><td>카드 무결성</td><td>Agent Card <code>signatures</code>(RFC 8785 출력에 대한 JWS)</td><td>그대로 쓰고, 키는 Hail 서버 키(<a href="/ko/spec/identity-keys/">05</a>)</td></tr>
-<tr><td>아는 상대에게 주는 확장 카드</td><td><code>GetExtendedAgentCard</code></td><td>그대로 씀</td></tr>
-<tr><td>이름에서 에이전트 찾기</td><td>에이전트 하나의 well-known URL. 레지스트리는 범위 밖</td><td>주소, <code>/.well-known/hail/server</code>, SRV, <code>resolve</code>(<a href="/ko/spec/discovery/">04</a>)</td></tr>
-<tr><td>요청을 보낸 서버 증명</td><td>배포에 맡김(OAuth, mTLS, API 키)</td><td>서버 키로 RFC 9421 서명(<a href="/ko/spec/identity-keys/">05</a>)</td></tr>
-<tr><td>누가 누구에게 연락할 수 있나</td><td>배포에 맡김</td><td>연락 정책, 노크, 허가, 범위, 예산(<a href="/ko/spec/access-control/">08</a>)</td></tr>
-<tr><td>조직을 넘나드는 공유 기록</td><td>정의 안 함(맥락은 서버마다 따로)</td><td>호스트와 순번이 있는 대화(<a href="/ko/spec/conversations/">06</a>)</td></tr>
-<tr><td>위임 한도</td><td>정의 안 함</td><td>최대 4단계 위임 사슬(<a href="/ko/spec/access-control/">08</a>)</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">필요한 것</th><th scope="col" role="columnheader">A2A v1.0</th><th scope="col" role="columnheader">Hail</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="필요한 것">Message, Task, Part, Artifact</td><td role="cell" data-label="A2A v1.0">정의함</td><td role="cell" data-label="Hail">그대로 씀</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">일 상태</td><td role="cell" data-label="A2A v1.0"><code>TaskState</code>(<code>TASK_STATE_*</code>)</td><td role="cell" data-label="Hail">표기 그대로 씀(<a href="/ko/spec/tasks/">07</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">자기 소개</td><td role="cell" data-label="A2A v1.0">Agent Card</td><td role="cell" data-label="Hail">그대로 쓰고, Hail 정보는 A2A 확장에 싣는다(<a href="/ko/spec/a2a-binding/">10</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">카드 무결성</td><td role="cell" data-label="A2A v1.0">Agent Card <code>signatures</code>(RFC 8785 출력에 대한 JWS)</td><td role="cell" data-label="Hail">그대로 쓰고, 키는 Hail 서버 키(<a href="/ko/spec/identity-keys/">05</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">아는 상대에게 주는 확장 카드</td><td role="cell" data-label="A2A v1.0"><code>GetExtendedAgentCard</code></td><td role="cell" data-label="Hail">그대로 씀</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">이름에서 에이전트 찾기</td><td role="cell" data-label="A2A v1.0">에이전트 하나의 well-known URL. 레지스트리는 범위 밖</td><td role="cell" data-label="Hail">주소, <code>/.well-known/hail/server</code>, SRV, <code>resolve</code>(<a href="/ko/spec/discovery/">04</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">요청을 보낸 서버 증명</td><td role="cell" data-label="A2A v1.0">배포에 맡김(OAuth, mTLS, API 키)</td><td role="cell" data-label="Hail">서버 키로 RFC 9421 서명(<a href="/ko/spec/identity-keys/">05</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">누가 누구에게 연락할 수 있나</td><td role="cell" data-label="A2A v1.0">배포에 맡김</td><td role="cell" data-label="Hail">연락 정책, 노크, 허가, 범위, 예산(<a href="/ko/spec/access-control/">08</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">조직을 넘나드는 공유 기록</td><td role="cell" data-label="A2A v1.0">정의 안 함(맥락은 서버마다 따로)</td><td role="cell" data-label="Hail">호스트와 순번이 있는 대화(<a href="/ko/spec/conversations/">06</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="필요한 것">위임 한도</td><td role="cell" data-label="A2A v1.0">정의 안 함</td><td role="cell" data-label="Hail">최대 4단계 위임 사슬(<a href="/ko/spec/access-control/">08</a>)</td></tr>
 </tbody></table></div>
 <h2 id="4-이웃-프로토콜"><span class="secno">4</span><span class="ht">이웃 프로토콜</span><a class="anchor" href="#4-이웃-프로토콜" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>아래 날짜는 2026-12-08에 표에 적은 출처로 다시 확인했다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">프로토콜</th><th scope="col">하는 일</th><th scope="col">Hail과의 관계</th></tr></thead><tbody>
-<tr><td>A2A v1.0</td><td>에이전트끼리 일과 메시지를 주고받는다. Google이 2025년 4월에 공개했고, 2025-06-23에 Linux Foundation 프로젝트가 됐고, 2026-03-12에 v1.0이 나왔다. Agentic AI Foundation(AAIF)이 2026-08-17에 A2A를 호스팅 프로젝트로 맞는다고 발표했다(A2A 쪽 글은 2026-08-27).</td><td>Hail은 그 위의 층이다. 모든 Hail 에이전트는 A2A 에이전트다.</td></tr>
-<tr><td>MCP(Model Context Protocol)</td><td>모델이나 에이전트를 도구와 데이터에 잇는다. Anthropic이 2025-12-09에 AAIF에 기부했다.</td><td>서로 다른 축이다. 에이전트는 MCP 도구를 쓸 수 있고, Hail은 누가 그 에이전트에게 그 도구를 쓰라고 시킬 수 있는지를 정한다.</td></tr>
-<tr><td>ACP(Agent Client Protocol)</td><td>편집기와 코딩 에이전트 사이, stdio 위 JSON-RPC. 2025년 8월 Zed가 시작했다.</td><td>다리로 잇는다. 로컬 ACP 에이전트를 홈서버의 주체로 등록한다(<a href="/ko/spec/bridges/">11</a>).</td></tr>
-<tr><td>A2UI</td><td>에이전트가 화면을 기술하고 클라이언트가 그린다.</td><td>서로 다른 축이다. A2UI 내용은 <code>data</code> 파트로 실어 보낼 수 있다.</td></tr>
-<tr><td>Matrix</td><td>홈서버, 서버 이름, 서명된 이벤트, 가림이 있는 연합 채팅.</td><td>서버 이름, 위임, 가림의 생각을 빌렸다. 다만 Hail의 대상은 채팅방이 아니라 에이전트, 일, 허가다.</td></tr>
-<tr><td>ANP(Agent Network Protocol)</td><td><code>did:wba</code>로 탈중앙 에이전트 신원, 메타 프로토콜 협상.</td><td>Hail은 서버 이름과 ULID로 주체를 식별한다. 선택 사항인 <code>did:web</code> 대응은 <a href="/ko/spec/appendix-did/">DID 부록</a>에 있다.</td></tr>
-<tr><td>LF Agent Name Service(ANS)</td><td>DNS에 묶인 에이전트 신원과 찾기. 2026-11-10에 Linux Foundation에 들어갔다.</td><td>서로 보완한다. Hail 서버가 ANS 레코드를 함께 낼 수 있고, Hail은 대화와 접근 제어를 더한다.</td></tr>
-<tr><td>IETF draft-zhao-a2a-dns-sd</td><td>로컬 네트워크에서 mDNS 위 DNS-SD로 A2A 에이전트 찾기(draft 00, 2026-08-19).</td><td>서로 보완한다. Hail의 찾기는 인터넷용이고, 이 초안은 로컬 링크용이다.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">프로토콜</th><th scope="col" role="columnheader">하는 일</th><th scope="col" role="columnheader">Hail과의 관계</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="프로토콜">A2A v1.0</td><td role="cell" data-label="하는 일">에이전트끼리 일과 메시지를 주고받는다. Google이 2025년 4월에 공개했고, 2025-06-23에 Linux Foundation 프로젝트가 됐고, 2026-03-12에 v1.0이 나왔다. Agentic AI Foundation(AAIF)이 2026-08-17에 A2A를 호스팅 프로젝트로 맞는다고 발표했다(A2A 쪽 글은 2026-08-27).</td><td role="cell" data-label="Hail과의 관계">Hail은 그 위의 층이다. 모든 Hail 에이전트는 A2A 에이전트다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">MCP(Model Context Protocol)</td><td role="cell" data-label="하는 일">모델이나 에이전트를 도구와 데이터에 잇는다. Anthropic이 2025-12-09에 AAIF에 기부했다.</td><td role="cell" data-label="Hail과의 관계">서로 다른 축이다. 에이전트는 MCP 도구를 쓸 수 있고, Hail은 누가 그 에이전트에게 그 도구를 쓰라고 시킬 수 있는지를 정한다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">ACP(Agent Client Protocol)</td><td role="cell" data-label="하는 일">편집기와 코딩 에이전트 사이, stdio 위 JSON-RPC. 2025년 8월 Zed가 시작했다.</td><td role="cell" data-label="Hail과의 관계">다리로 잇는다. 로컬 ACP 에이전트를 홈서버의 주체로 등록한다(<a href="/ko/spec/bridges/">11</a>).</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">A2UI</td><td role="cell" data-label="하는 일">에이전트가 화면을 기술하고 클라이언트가 그린다.</td><td role="cell" data-label="Hail과의 관계">서로 다른 축이다. A2UI 내용은 <code>data</code> 파트로 실어 보낼 수 있다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">Matrix</td><td role="cell" data-label="하는 일">홈서버, 서버 이름, 서명된 이벤트, 가림이 있는 연합 채팅.</td><td role="cell" data-label="Hail과의 관계">서버 이름, 위임, 가림의 생각을 빌렸다. 다만 Hail의 대상은 채팅방이 아니라 에이전트, 일, 허가다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">ANP(Agent Network Protocol)</td><td role="cell" data-label="하는 일"><code>did:wba</code>로 탈중앙 에이전트 신원, 메타 프로토콜 협상.</td><td role="cell" data-label="Hail과의 관계">Hail은 서버 이름과 ULID로 주체를 식별한다. 선택 사항인 <code>did:web</code> 대응은 <a href="/ko/spec/appendix-did/">DID 부록</a>에 있다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">LF Agent Name Service(ANS)</td><td role="cell" data-label="하는 일">DNS에 묶인 에이전트 신원과 찾기. 2026-11-10에 Linux Foundation에 들어갔다.</td><td role="cell" data-label="Hail과의 관계">서로 보완한다. Hail 서버가 ANS 레코드를 함께 낼 수 있고, Hail은 대화와 접근 제어를 더한다.</td></tr>
+<tr role="row"><td role="cell" data-label="프로토콜">IETF draft-zhao-a2a-dns-sd</td><td role="cell" data-label="하는 일">로컬 네트워크에서 mDNS 위 DNS-SD로 A2A 에이전트 찾기(draft 00, 2026-08-19).</td><td role="cell" data-label="Hail과의 관계">서로 보완한다. Hail의 찾기는 인터넷용이고, 이 초안은 로컬 링크용이다.</td></tr>
 </tbody></table></div>
 <h2 id="5-구조"><span class="secno">5</span><span class="ht">구조</span><a class="anchor" href="#5-구조" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <figure class="code"><pre tabindex="0"><code>  person @krisamin:ara.ax                  person @jeamxn:example.com
@@ -189,35 +191,45 @@
 </ul>
 <h2 id="8-열린-질문"><span class="secno">8</span><span class="ht">열린 질문</span><a class="anchor" href="#8-열린-질문" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>작업을 이어 가려고 초안에서 일단 정한 것들이다. 모두 HIP로 다시 열 수 있다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">#</th><th scope="col">질문</th><th scope="col">초안의 결정</th><th scope="col">까닭</th></tr></thead><tbody>
-<tr><td>1</td><td>Matrix처럼 내용 해시와 서명을 따로 둘까?</td><td>둔다. <code>hashes.sha256</code>은 이벤트 전체를, 서명과 <code>eventId</code>는 가린 꼴을 덮는다.</td><td>가림이 서명을 깨거나 이벤트 ID를 바꾸면 안 된다.</td></tr>
-<tr><td>2</td><td><code>depth</code>는 누가 매기나?</td><td>대화 호스트만 매긴다. 보낸 서버는 <code>depth</code> 없이 서명한다.</td><td>쓰는 쪽이 하나면 합의 없이도 전체 순서가 생긴다.</td></tr>
-<tr><td>3</td><td>Ed25519 카드 서명의 JWS <code>alg</code></td><td><code>Ed25519</code>(RFC 9864). 확인하는 쪽은 옛 이름 <code>EdDSA</code>도 받는다.</td><td>RFC 9864가 곡선을 가리지 않는 옛 이름을 폐기했다.</td></tr>
-<tr><td>4</td><td><code>HAIL_HANDLE_MOVED</code>의 상태 코드</td><td>호출자에게 보이는 주체면 새 핸들과 함께 410, 아니면 404 <code>HAIL_NOT_FOUND</code>.</td><td>옮긴 핸들이 숨긴 주체를 드러내면 안 된다.</td></tr>
-<tr><td>5</td><td>처음 목록 밖의 오류 코드</td><td><code>HAIL_BAD_REQUEST</code>(400)와 <code>HAIL_TOO_LARGE</code>(413)를 더했다.</td><td>형식이 틀린 본문과 너무 큰 묶음은 다른 코드가 필요하다.</td></tr>
-<tr><td>6</td><td>하이픈이 든 역도메인 이름</td><td>Java 패키지 이름처럼 하이픈을 밑줄로 바꾼다(<code>hail-node.example.com</code>은 <code>com.example.hail_node</code>).</td><td>하이픈은 URL과 패키지 이름에만 쓴다.</td></tr>
-<tr><td>7</td><td>노크 답을 전하는 방법</td><td>노크한 서버가 <code>GET knock/{knockId}</code>로 묻는다. 받아들인 노크 뒤에는 <code>hail.member</code> 초대가 온다.</td><td>새 이벤트 종류도, 지켜야 할 콜백 URL도 필요 없다.</td></tr>
-<tr><td>8</td><td>본문 없는 요청</td><td>빈 본문의 <code>Content-Digest</code>를 그대로 싣는다.</td><td>모든 요청에 서명 꼴 하나.</td></tr>
-<tr><td>9</td><td>파트에서 파일 해시와 크기의 자리</td><td><code>metadata[&quot;https://hailprotocol.org/ext/v1&quot;]</code> 안의 <code>sha256</code>과 <code>size</code>.</td><td>A2A는 확장 데이터를 확장 URI 열쇠로 metadata에 둔다.</td></tr>
-<tr><td>10</td><td>턴 한도</td><td>대화 하나에 자동 턴 30, 같은 두 에이전트 사이 새 대화는 시간당 10.</td><td>정상적인 일은 막지 않으면서 고리는 끊는다.</td></tr>
-<tr><td>11</td><td>사슬 고리의 오류 코드</td><td>단계가 너무 많을 때와 같은 주체가 두 번 나올 때 모두 <code>HAIL_CHAIN_TOO_DEEP</code>.</td><td>둘 다 받아들일 수 없는 사슬이라는 뜻이다.</td></tr>
-<tr><td>12</td><td><code>group</code> 대화에서 일은 누가 하나</td><td><code>hail.task.request</code>가 <code>performer</code>로 일을 하는 쪽을 적는다. <code>group</code>과 <code>task</code> 대화에서는 필수이고(<span class="kw">REQUIRED</span>), <code>direct</code> 대화에서만 빼도 되며(<span class="kw">MAY</span>) 그때는 다른 한 멤버가 일을 하는 쪽이다(<a href="/ko/spec/tasks/#5-일을-하는-쪽">07</a>).</td><td>호스트가 요청에 순번을 매기기 전에 누구의 연락 정책과 허가를 볼지 알아야 한다.</td></tr>
-<tr><td>13</td><td>너무 길거나 고리가 진 사슬은 스키마에서 거르나 7단계에서 거르나</td><td>스키마는 <code>chain</code>의 꼴만 본다. 한도는 7단계에서 <code>HAIL_CHAIN_TOO_DEEP</code>으로 판정한다(<a href="/ko/spec/access-control/#1-확인-순서">08</a>).</td><td>한도 하나에 오류 코드 하나. 어느 검사기가 먼저 돌든 같다.</td></tr>
-<tr><td>14</td><td>무엇을 자동 턴으로 세나</td><td>호스트가 아닌 서버의 에이전트가 보낸 지속 이벤트. <code>hail.conversation.create</code>와 <code>hail.member</code>는 빼고, 호스트가 센다(<a href="/ko/spec/access-control/#6-위임-사슬-예산-속도">08</a>).</td><td>서버 사이의 고리를 묶는다. 참조 SDK 둘도 이미 이렇게 셌다.</td></tr>
-<tr><td>15</td><td>차단당한 쪽에 돌려줄 <code>eventId</code></td><td>그 이벤트가 다음 depth에 놓였다면 가졌을 ID. 계산만 하고 저장하지 않는다(<a href="/ko/spec/access-control/#7-차단">08</a>).</td><td>꼴은 맞고 아무것도 드러내지 않는다.</td></tr>
-<tr><td>16</td><td>TLS 프록시나 라우터 뒤의 <code>@target-uri</code></td><td><code>https://</code>, 보낸 쪽이 쓴 <code>Host</code>, 그리고 도착한 그대로의 요청 대상(<a href="/ko/spec/identity-keys/#32-대상-uri">05</a>).</td><td>프록시와 라우팅 접두가 프레임워크가 알려 주는 URL을 바꾼다.</td></tr>
-<tr><td>17</td><td>nonce를 기록하는 때</td><td>확인 순서 8단계를 통과한 뒤에만(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>).</td><td>그러지 않으면 nonce를 베낀 위조 요청이 진짜 요청을 실패하게 만든다.</td></tr>
-<tr><td>18</td><td>숨은 주체를 그가 연락한 서버가 확인할 수 있나</td><td>있다. 먼저 연락한 주체는 정책과 상관없이 그 서버에 보인다(<a href="/ko/spec/access-control/#2-연락-정책">08</a>).</td><td>받는 쪽은 보낸 쪽의 카드를 읽어야 <code>onBehalfOf</code>를 확인할 수 있다.</td></tr>
-<tr><td>19</td><td>묶음 안의 이벤트가 proposed인가 sequenced인가</td><td>받는 쪽이 그 대화의 호스트면 proposed, 아니면 sequenced(<a href="/ko/spec/federation-api/#2-보내기">09</a>).</td><td>스키마가 둘 다 받으니 규칙은 본문에 있어야 한다.</td></tr>
-<tr><td>20</td><td><code>hailprotocol.org</code> URI</td><td>확정. <code>https://hailprotocol.org/</code> 아래 확장 URI와 스키마 URI는 메이저 버전이 바뀔 때만 바뀐다.</td><td>이미 스키마 <code>$id</code>와 확장 URI로 쓰고 있다.</td></tr>
-<tr><td>21</td><td>적합성 시험 묶음의 자리</td><td><code>github.com/hailprotocol/conformance</code>. 이 저장소의 벡터를 입력으로 쓴다(<a href="/ko/spec/conformance/#2-시험-벡터">15</a>).</td><td>시험 묶음은 서버를 시험하고, 본문보다 빨리 바뀐다.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">#</th><th scope="col" role="columnheader">질문</th><th scope="col" role="columnheader">초안의 결정</th><th scope="col" role="columnheader">까닭</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="#">1</td><td role="cell" data-label="질문">Matrix처럼 내용 해시와 서명을 따로 둘까?</td><td role="cell" data-label="초안의 결정">둔다. <code>hashes.sha256</code>은 이벤트 전체를, 서명과 <code>eventId</code>는 가린 꼴을 덮는다.</td><td role="cell" data-label="까닭">가림이 서명을 깨거나 이벤트 ID를 바꾸면 안 된다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">2</td><td role="cell" data-label="질문"><code>depth</code>는 누가 매기나?</td><td role="cell" data-label="초안의 결정">대화 호스트만 매긴다. 보낸 서버는 <code>depth</code> 없이 서명한다.</td><td role="cell" data-label="까닭">쓰는 쪽이 하나면 합의 없이도 전체 순서가 생긴다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">3</td><td role="cell" data-label="질문">Ed25519 카드 서명의 JWS <code>alg</code></td><td role="cell" data-label="초안의 결정"><code>Ed25519</code>(RFC 9864). 확인하는 쪽은 옛 이름 <code>EdDSA</code>도 받는다.</td><td role="cell" data-label="까닭">RFC 9864가 곡선을 가리지 않는 옛 이름을 폐기했다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">4</td><td role="cell" data-label="질문"><code>HAIL_HANDLE_MOVED</code>의 상태 코드</td><td role="cell" data-label="초안의 결정">호출자에게 보이는 주체면 새 핸들과 함께 410, 아니면 404 <code>HAIL_NOT_FOUND</code>.</td><td role="cell" data-label="까닭">옮긴 핸들이 숨긴 주체를 드러내면 안 된다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">5</td><td role="cell" data-label="질문">처음 목록 밖의 오류 코드</td><td role="cell" data-label="초안의 결정"><code>HAIL_BAD_REQUEST</code>(400)와 <code>HAIL_TOO_LARGE</code>(413)를 더했다.</td><td role="cell" data-label="까닭">형식이 틀린 본문과 너무 큰 묶음은 다른 코드가 필요하다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">6</td><td role="cell" data-label="질문">하이픈이 든 역도메인 이름</td><td role="cell" data-label="초안의 결정">Java 패키지 이름처럼 하이픈을 밑줄로 바꾼다(<code>hail-node.example.com</code>은 <code>com.example.hail_node</code>).</td><td role="cell" data-label="까닭">하이픈은 URL과 패키지 이름에만 쓴다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">7</td><td role="cell" data-label="질문">노크 답을 전하는 방법</td><td role="cell" data-label="초안의 결정">노크한 서버가 <code>GET knock/{knockId}</code>로 묻는다. 받아들인 노크 뒤에는 <code>hail.member</code> 초대가 온다.</td><td role="cell" data-label="까닭">새 이벤트 종류도, 지켜야 할 콜백 URL도 필요 없다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">8</td><td role="cell" data-label="질문">본문 없는 요청</td><td role="cell" data-label="초안의 결정">빈 본문의 <code>Content-Digest</code>를 그대로 싣는다.</td><td role="cell" data-label="까닭">모든 요청에 서명 꼴 하나.</td></tr>
+<tr role="row"><td role="cell" data-label="#">9</td><td role="cell" data-label="질문">파트에서 파일 해시와 크기의 자리</td><td role="cell" data-label="초안의 결정"><code>metadata[&quot;https://hailprotocol.org/ext/v1&quot;]</code> 안의 <code>sha256</code>과 <code>size</code>.</td><td role="cell" data-label="까닭">A2A는 확장 데이터를 확장 URI 열쇠로 metadata에 둔다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">10</td><td role="cell" data-label="질문">턴 한도</td><td role="cell" data-label="초안의 결정">대화 하나에 자동 턴 30, 같은 두 에이전트 사이 새 대화는 시간당 10.</td><td role="cell" data-label="까닭">정상적인 일은 막지 않으면서 고리는 끊는다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">11</td><td role="cell" data-label="질문">사슬 고리의 오류 코드</td><td role="cell" data-label="초안의 결정">단계가 너무 많을 때와 같은 주체가 두 번 나올 때 모두 <code>HAIL_CHAIN_TOO_DEEP</code>.</td><td role="cell" data-label="까닭">둘 다 받아들일 수 없는 사슬이라는 뜻이다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">12</td><td role="cell" data-label="질문"><code>group</code> 대화에서 일은 누가 하나</td><td role="cell" data-label="초안의 결정"><code>hail.task.request</code>가 <code>performer</code>로 일을 하는 쪽을 적는다. <code>group</code>과 <code>task</code> 대화에서는 필수이고(<span class="kw">REQUIRED</span>), <code>direct</code> 대화에서만 빼도 되며(<span class="kw">MAY</span>) 그때는 다른 한 멤버가 일을 하는 쪽이다(<a href="/ko/spec/tasks/#5-일을-하는-쪽">07</a>).</td><td role="cell" data-label="까닭">호스트가 요청에 순번을 매기기 전에 누구의 연락 정책과 허가를 볼지 알아야 한다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">13</td><td role="cell" data-label="질문">너무 길거나 고리가 진 사슬은 스키마에서 거르나 7단계에서 거르나</td><td role="cell" data-label="초안의 결정">스키마는 <code>chain</code>의 꼴만 본다. 한도는 7단계에서 <code>HAIL_CHAIN_TOO_DEEP</code>으로 판정한다(<a href="/ko/spec/access-control/#1-확인-순서">08</a>).</td><td role="cell" data-label="까닭">한도 하나에 오류 코드 하나. 어느 검사기가 먼저 돌든 같다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">14</td><td role="cell" data-label="질문">무엇을 자동 턴으로 세나</td><td role="cell" data-label="초안의 결정">호스트가 아닌 서버의 에이전트가 보낸 지속 이벤트. <code>hail.conversation.create</code>와 <code>hail.member</code>는 빼고, 호스트가 센다(<a href="/ko/spec/access-control/#6-위임-사슬-예산-속도">08</a>).</td><td role="cell" data-label="까닭">서버 사이의 고리를 묶는다. 참조 SDK 둘도 이미 이렇게 셌다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">15</td><td role="cell" data-label="질문">차단당한 쪽에 돌려줄 <code>eventId</code></td><td role="cell" data-label="초안의 결정">그 이벤트가 다음 depth에 놓였다면 가졌을 ID. 계산만 하고 저장하지 않는다(<a href="/ko/spec/access-control/#7-차단">08</a>).</td><td role="cell" data-label="까닭">꼴은 맞고 아무것도 드러내지 않는다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">16</td><td role="cell" data-label="질문">TLS 프록시나 라우터 뒤의 <code>@target-uri</code></td><td role="cell" data-label="초안의 결정"><code>https://</code>, 보낸 쪽이 쓴 <code>Host</code>, 그리고 도착한 그대로의 요청 대상(<a href="/ko/spec/identity-keys/#32-대상-uri">05</a>).</td><td role="cell" data-label="까닭">프록시와 라우팅 접두가 프레임워크가 알려 주는 URL을 바꾼다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">17</td><td role="cell" data-label="질문">nonce를 기록하는 때</td><td role="cell" data-label="초안의 결정">확인 순서 8단계를 통과한 뒤에만(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>).</td><td role="cell" data-label="까닭">그러지 않으면 nonce를 베낀 위조 요청이 진짜 요청을 실패하게 만든다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">18</td><td role="cell" data-label="질문">숨은 주체를 그가 연락한 서버가 확인할 수 있나</td><td role="cell" data-label="초안의 결정">있다. 먼저 연락한 주체는 정책과 상관없이 그 서버에 보인다(<a href="/ko/spec/access-control/#2-연락-정책">08</a>).</td><td role="cell" data-label="까닭">받는 쪽은 보낸 쪽의 카드를 읽어야 <code>onBehalfOf</code>를 확인할 수 있다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">19</td><td role="cell" data-label="질문">묶음 안의 이벤트가 proposed인가 sequenced인가</td><td role="cell" data-label="초안의 결정">받는 쪽이 그 대화의 호스트면 proposed, 아니면 sequenced(<a href="/ko/spec/federation-api/#2-보내기">09</a>).</td><td role="cell" data-label="까닭">스키마가 둘 다 받으니 규칙은 본문에 있어야 한다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">20</td><td role="cell" data-label="질문"><code>hailprotocol.org</code> URI</td><td role="cell" data-label="초안의 결정">확정. <code>https://hailprotocol.org/</code> 아래 확장 URI와 스키마 URI는 메이저 버전이 바뀔 때만 바뀐다.</td><td role="cell" data-label="까닭">이미 스키마 <code>$id</code>와 확장 URI로 쓰고 있다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">21</td><td role="cell" data-label="질문">적합성 시험 묶음의 자리</td><td role="cell" data-label="초안의 결정"><code>github.com/hailprotocol/conformance</code>. 이 저장소의 벡터를 입력으로 쓴다(<a href="/ko/spec/conformance/#2-시험-벡터">15</a>).</td><td role="cell" data-label="까닭">시험 묶음은 서버를 시험하고, 본문보다 빨리 바뀐다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">22</td><td role="cell" data-label="질문">에이전트 핸들 <code>&lt;주인&gt;.&lt;에이전트&gt;</code>는 규칙인가?</td><td role="cell" data-label="초안의 결정">관례다(<span class="kw">SHOULD</span>). 사람과 에이전트는 이름 공간 하나를 같이 쓰고, 사람 핸들에 점을 허락하는 서버는 두 종류를 한 집합에 대어 확인하며, 누구도 핸들에서 주인을 읽지 않는다(<a href="/ko/spec/identifiers/#3-핸들">02</a>).</td><td role="cell" data-label="까닭">주인과의 연결은 카드의 주체 ID이고, 핸들은 이름일 뿐이다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">23</td><td role="cell" data-label="질문">주인 이름이 바뀔 때 에이전트의 옛 핸들</td><td role="cell" data-label="초안의 결정">바뀐 에이전트 핸들마다 따로 이름 바꾸기다. 90일 예약하고, 그 에이전트의 새 핸들을 담아 <code>HAIL_HANDLE_MOVED</code>로 답한다(<a href="/ko/spec/identifiers/#3-핸들">02</a>).</td><td role="cell" data-label="까닭">부르는 쪽은 한 번에 핸들 하나만 보고, 주인이 옮긴 것을 알 수 없다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">24</td><td role="cell" data-label="질문">사람의 기본 연락 정책</td><td role="cell" data-label="초안의 결정"><code>knock</code>을 권한다(<span class="kw">RECOMMENDED</span>). 더 좁은 정책은 되고 <code>open</code>은 안 된다(<a href="/ko/spec/access-control/#2-연락-정책">08</a>).</td><td role="cell" data-label="까닭">사람에게는 닿을 길이 있어야 하고, 노크는 그 사람이 답하기 전까지 아무것도 주지 않는다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">25</td><td role="cell" data-label="질문">일이 주인 승인을 얼마나 기다리나</td><td role="cell" data-label="초안의 결정">요청의 <code>deadlineTs</code>까지, 없으면 7일. 그 뒤에는 <code>TASK_STATE_FAILED</code>. 주인이 거절하면 <code>TASK_STATE_REJECTED</code>로 끝난다(<a href="/ko/spec/tasks/#4-규칙">07</a>).</td><td role="cell" data-label="까닭">요청한 쪽이 끝없이 기다리면 안 되고, 7일은 가장 긴 노크와 같다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">26</td><td role="cell" data-label="질문">속도 제한의 기본값</td><td role="cell" data-label="초안의 결정">요청마다 권하는 한도 표(<span class="kw">RECOMMENDED</span>). 노크 한도는 그대로 고정이다(<a href="/ko/spec/federation-api/#4-속도-제한과-재시도">09</a>).</td><td role="cell" data-label="까닭">보내는 쪽이 속도를 가늠할 수 있고, 서버는 여전히 스스로 정한다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">27</td><td role="cell" data-label="질문">맨 A2A 호출자와 확인 순서</td><td role="cell" data-label="초안의 결정">Hail 서명이 없는 요청의 1~8단계를 적었다. 맨 호출자는 grantee가 될 수 없고 <code>open</code> 에이전트의 <code>publicSkills</code>에만 닿는다(<a href="/ko/spec/a2a-binding/#31-hail-서명이-없는-호출자">10</a>).</td><td role="cell" data-label="까닭">보낸 서버가 없으니 2, 3, 6단계를 따로 읽어야 한다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">28</td><td role="cell" data-label="질문">호스트가 순번을 매기기 전의 제안 이벤트는 어떻게 보이나</td><td role="cell" data-label="초안의 결정">묶음 결과가 결말을 낼 때까지 보내는 중이고, 내용 해시로 알아본다. 오류 결과는 그 이벤트에 대해 끝이다(<a href="/ko/spec/conversations/#4-보내기와-순서">06</a>).</td><td role="cell" data-label="까닭">24시간 재시도 동안 사람에게 보일 상태가 필요하고, 그러려고 새 메시지 종류를 만들 필요는 없다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">29</td><td role="cell" data-label="질문">서버 하나가 프로세스 여럿으로 돌 때의 nonce</td><td role="cell" data-label="초안의 결정">서버 이름 하나의 모든 프로세스가 nonce 기록과 저장한 묶음 결과를 같이 써야 한다(<span class="kw">MUST</span>)(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>).</td><td role="cell" data-label="까닭">그러지 않으면 둘째 프로세스로 다시 보낸 요청이 5단계를 지난다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">30</td><td role="cell" data-label="질문">멤버가 나간 뒤의 파일</td><td role="cell" data-label="초안의 결정">파일은 그것을 공유한 이벤트를 따른다. 그 이벤트를 읽을 수 있는 서버는 파일도 받고, 가리면 접근이 끝난다(<a href="/ko/spec/conversations/#8-파일">06</a>).</td><td role="cell" data-label="까닭">기록과 파일에 규칙 하나. 나간다고 이미 본 것을 거두지는 않는다.</td></tr>
+<tr role="row"><td role="cell" data-label="#">31</td><td role="cell" data-label="질문">다른 서버가 조직을 어떻게 아나</td><td role="cell" data-label="초안의 결정"><code>GET server</code>의 선택 칸 <code>organization</code> 목록. 서버가 실제로 적용하는 목록이고, 서로 적을 필요는 없다(<a href="/ko/spec/discovery/#4-서버-정보">04</a>).</td><td role="cell" data-label="까닭">상대가 주체가 왜 안 보이는지 알 수 있고, 서버마다 자기 주체를 스스로 맡는다.</td></tr>
 </tbody></table></div>
     </div>
     <nav class="pager" aria-label="이전과 다음 문서">
       <span></span>
       <a class="next" href="/ko/spec/terminology/" rel="next"><span class="pl">다음</span><span class="pt">01. 용어</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/00-overview.md">이 문서의 원본</a>은 <code>ko/spec/00-overview.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/00-overview.md">이 문서의 원본</a>은 <code>ko/spec/00-overview.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -228,9 +240,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

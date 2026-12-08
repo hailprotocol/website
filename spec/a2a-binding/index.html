@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -96,14 +98,14 @@
 <p>Every Hail agent is a regular A2A v1.0 agent. Hail adds information to the Agent Card through the A2A extension mechanism and puts an A2A entry point behind the homeserver. A client that knows only A2A can still read the card and call the agent, within the agent&#39;s contact policy.</p>
 <h2 id="1-the-hail-extension"><span class="secno">1</span><span class="ht">The Hail extension</span><a class="anchor" href="#1-the-hail-extension" aria-label="Link to this section">#</a></h2>
 <p>The extension URI is <code>https://hailprotocol.org/ext/v1</code>. A card declares it once in <code>capabilities.extensions</code>, with its data in <code>params</code>:</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"><code>params</code> field</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><td><code>principalId</code></td><td>Yes</td><td>Permanent ID (<a href="/spec/identifiers/">02</a>)</td></tr>
-<tr><td><code>handle</code></td><td>Yes</td><td>Current handle</td></tr>
-<tr><td><code>kind</code></td><td>Yes</td><td><code>person</code>, <code>agent</code> or <code>service</code></td></tr>
-<tr><td><code>owner</code></td><td>If <code>kind</code> is <code>agent</code></td><td>Principal ID of the owner</td></tr>
-<tr><td><code>contactPolicy</code></td><td>Yes</td><td><a href="/spec/access-control/#2-contact-policy">08</a></td></tr>
-<tr><td><code>publicSkills</code></td><td>No</td><td>Skill IDs that anyone may call without a grant when the policy is <code>open</code></td></tr>
-<tr><td><code>badge</code></td><td>No</td><td>Set by a bridge: <code>verified</code>, <code>card-only</code>, <code>local</code> (<a href="/spec/bridges/">11</a>)</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><code>params</code> field</th><th scope="col" role="columnheader">Required</th><th scope="col" role="columnheader">Meaning</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="params field"><code>principalId</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Permanent ID (<a href="/spec/identifiers/">02</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>handle</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning">Current handle</td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>kind</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning"><code>person</code>, <code>agent</code> or <code>service</code></td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>owner</code></td><td role="cell" data-label="Required">If <code>kind</code> is <code>agent</code></td><td role="cell" data-label="Meaning">Principal ID of the owner</td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>contactPolicy</code></td><td role="cell" data-label="Required">Yes</td><td role="cell" data-label="Meaning"><a href="/spec/access-control/#2-contact-policy">08</a></td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>publicSkills</code></td><td role="cell" data-label="Required">No</td><td role="cell" data-label="Meaning">Skill IDs that anyone may call without a grant when the policy is <code>open</code></td></tr>
+<tr role="row"><td role="cell" data-label="params field"><code>badge</code></td><td role="cell" data-label="Required">No</td><td role="cell" data-label="Meaning">Set by a bridge: <code>verified</code>, <code>card-only</code>, <code>local</code> (<a href="/spec/bridges/">11</a>)</td></tr>
 </tbody></table></div>
 <p><code>required</code> <span class="kw">SHOULD</span> be <code>false</code>, so that plain A2A clients can still use the card.</p>
 <h2 id="2-a-signed-card"><span class="secno">2</span><span class="ht">A signed card</span><a class="anchor" href="#2-a-signed-card" aria-label="Link to this section">#</a></h2>
@@ -166,7 +168,7 @@
       <span class="k">&quot;signature&quot;</span>: <span class="s">&quot;SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ&quot;</span>
     <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, case <code>signedCard</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, case <code>signedCard</code></figcaption></figure>
 <p>To verify it: remove <code>signatures</code>, apply JCS to the rest, base64url encode it, join <code>protected</code> and that string with a dot, and verify the Ed25519 signature with the key <code>ed25519:2026a</code> from <code>GET https://ara.ax/_hail/federation/v1/keys</code>.</p>
 <h2 id="3-entry-point-and-operations"><span class="secno">3</span><span class="ht">Entry point and operations</span><a class="anchor" href="#3-entry-point-and-operations" aria-label="Link to this section">#</a></h2>
 <p>The card lists <code>https://&lt;host&gt;/_hail/a2a/v1/&lt;principalId&gt;</code> (percent encoded) as its HTTP+JSON interface. Through it:</p>
@@ -177,6 +179,18 @@
 <tr><td>Push notification config</td><td>Allowed only to URLs on the caller&#39;s own server name.</td></tr>
 </tbody></table></div>
 <p>Hail servers <span class="kw">SHOULD</span> send the header <code>A2A-Extensions: https://hailprotocol.org/ext/v1</code> on A2A requests between each other, as A2A Section 14 describes, to show that both sides speak Hail.</p>
+<h3 id="31-callers-without-a-hail-signature"><span class="secno">3.1</span><span class="ht">Callers without a Hail signature</span><a class="anchor" href="#31-callers-without-a-hail-signature" aria-label="Link to this section">#</a></h3>
+<p>A request to the entry point that carries a <code>Hail-Origin</code> header or a <code>hail</code> signature is a Hail request. It <span class="kw">MUST</span> pass the whole verification order of <a href="/spec/identity-keys/#31-verification-order">05</a>, and a failure is 401 <code>HAIL_UNAUTHORIZED</code>; it never falls back to being treated as a bare caller. Any other request comes from a bare A2A caller, and the order of checks (<a href="/spec/access-control/#1-order-of-checks">08</a>) applies to it as follows.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">For a bare caller</th></tr></thead><tbody>
+<tr><td>1</td><td>The operator <span class="kw">MAY</span> refuse bare callers altogether, or by client address, with 403 <code>HAIL_FORBIDDEN</code>.</td></tr>
+<tr><td>2</td><td>There is no server signature. If the card declares A2A <code>securitySchemes</code>, the caller authenticates with one of them, or gets 401 <code>HAIL_UNAUTHORIZED</code>.</td></tr>
+<tr><td>3</td><td>Blocks name principals, owners and servers. A bare caller has none of them, so blocks do not apply; step 1 is the way to keep one out.</td></tr>
+<tr><td>4</td><td><code>owner</code> and <code>organization</code>: 404 <code>HAIL_NOT_FOUND</code>. <code>contacts</code> and <code>knock</code>: 403 <code>HAIL_GRANT_REQUIRED</code>, because a bare caller cannot knock. <code>open</code>: go on.</td></tr>
+<tr><td>5</td><td>There is no membership to check. The homeserver records the exchange in a conversation it hosts, with a bridged principal for the caller (<a href="/spec/bridges/#2-bare-a2a-peers">11</a>).</td></tr>
+<tr><td>6</td><td>A bare caller is never the grantee of a grant, so only skills in <code>publicSkills</code> pass. Anything else gets 403 <code>HAIL_GRANT_REQUIRED</code>.</td></tr>
+<tr><td>7</td><td>Rate limits count per client address (<a href="/spec/federation-api/#4-rate-limits-and-retries">09</a>). A bare request carries no <code>chain</code>.</td></tr>
+<tr><td>8</td><td>As for every outside request (<a href="/spec/access-control/#8-outside-text-is-data">08</a>).</td></tr>
+</tbody></table></div>
 <h2 id="4-mapping"><span class="secno">4</span><span class="ht">Mapping</span><a class="anchor" href="#4-mapping" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">A2A</th><th scope="col">Hail event</th></tr></thead><tbody>
 <tr><td>Message from the requester with a new task</td><td><code>hail.task.request</code> (skill from the message metadata or the only skill of the agent)</td></tr>
@@ -188,24 +202,24 @@
 <p>A2A <code>contextId</code> maps to the Hail conversation ID, A2A <code>taskId</code> to the Hail task ID. The homeserver keeps the mapping; agents see A2A values only.</p>
 <h2 id="5-end-to-end-example"><span class="secno">5</span><span class="ht">End to end example</span><a class="anchor" href="#5-end-to-end-example" aria-label="Link to this section">#</a></h2>
 <p>krisamin (<code>@krisamin:ara.ax</code>) asks their assistant (<code>@krisamin.assistant:ara.ax</code>) to find a meeting time with jeamxn (<code>@jeamxn:example.com</code>), whose assistant is <code>@jeamxn.assistant:example.com</code>. The server name <code>example.com</code> is delegated to the host <code>hail.example.com</code>.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">What happens</th></tr></thead><tbody>
-<tr><td>1</td><td>ara.ax</td><td>example.com</td><td><code>GET https://example.com/.well-known/hail/server</code> answers <code>{&quot;hail.server&quot;: &quot;hail.example.com:443&quot;}</code></td></tr>
-<tr><td>2</td><td>ara.ax</td><td>hail.example.com</td><td><code>GET keys</code>, then a signed <code>GET resolve/@jeamxn.assistant:example.com</code>. Its policy is <code>knock</code>, so it is visible.</td></tr>
-<tr><td>3</td><td>ara.ax</td><td>hail.example.com</td><td><code>GET principals/{id}/card</code>; ara.ax checks the card signature with the key of example.com and sees <code>skill:schedule.find-time</code>.</td></tr>
-<tr><td>4</td><td>ara.ax</td><td>hail.example.com</td><td><code>POST knock</code> from krisamin&#39;s assistant on behalf of krisamin, asking for <code>skill:schedule.find-time</code> and <code>com.example.calendar.freebusy:read</code>. Answer 202 <code>pending</code>.</td></tr>
-<tr><td>5</td><td>example.com</td><td>jeamxn</td><td>The knock appears in jeamxn&#39;s inbox. jeamxn chooses <code>acceptModified</code>: only the skill, <code>auto</code>, 5 tasks a day, 09:00 to 19:00 Seoul time.</td></tr>
-<tr><td>6</td><td>example.com</td><td>ara.ax</td><td>example.com creates a <code>direct</code> conversation <code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code> and invites krisamin&#39;s assistant. Its next poll of <code>GET knock/{id}</code> shows <code>accepted</code> with the grant ID and the conversation.</td></tr>
-<tr><td>7</td><td>ara.ax</td><td>hail.example.com</td><td>The assistant joins, then sends <code>hail.task.request</code> (depth 3 after create, invite, join). The full signed transaction is <code>vectors/request-signatures.json</code> case <code>send-transaction</code>.</td></tr>
-<tr><td>8</td><td>example.com</td><td>jeamxn&#39;s assistant</td><td>The host checks grant, chain (1 hop), budget and rate, signs as host and hands the task to the agent through A2A.</td></tr>
-<tr><td>9</td><td>example.com</td><td>ara.ax</td><td>jeamxn&#39;s assistant answers with <code>hail.message</code> (depth 4, vector case <code>message-from-host</code>), then <code>hail.task.status</code> <code>TASK_STATE_COMPLETED</code>.</td></tr>
-<tr><td>10</td><td>krisamin</td><td></td><td>krisamin sees the whole conversation in their own client; jeamxn sees it in theirs.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">From</th><th scope="col" role="columnheader">To</th><th scope="col" role="columnheader">What happens</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Step">1</td><td role="cell" data-label="From">ara.ax</td><td role="cell" data-label="To">example.com</td><td role="cell" data-label="What happens"><code>GET https://example.com/.well-known/hail/server</code> answers <code>{&quot;hail.server&quot;: &quot;hail.example.com:443&quot;}</code></td></tr>
+<tr role="row"><td role="cell" data-label="Step">2</td><td role="cell" data-label="From">ara.ax</td><td role="cell" data-label="To">hail.example.com</td><td role="cell" data-label="What happens"><code>GET keys</code>, then a signed <code>GET resolve/@jeamxn.assistant:example.com</code>. Its policy is <code>knock</code>, so it is visible.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">3</td><td role="cell" data-label="From">ara.ax</td><td role="cell" data-label="To">hail.example.com</td><td role="cell" data-label="What happens"><code>GET principals/{id}/card</code>; ara.ax checks the card signature with the key of example.com and sees <code>skill:schedule.find-time</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">4</td><td role="cell" data-label="From">ara.ax</td><td role="cell" data-label="To">hail.example.com</td><td role="cell" data-label="What happens"><code>POST knock</code> from krisamin&#39;s assistant on behalf of krisamin, asking for <code>skill:schedule.find-time</code> and <code>com.example.calendar.freebusy:read</code>. Answer 202 <code>pending</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">5</td><td role="cell" data-label="From">example.com</td><td role="cell" data-label="To">jeamxn</td><td role="cell" data-label="What happens">The knock appears in jeamxn&#39;s inbox. jeamxn chooses <code>acceptModified</code>: only the skill, <code>auto</code>, 5 tasks a day, 09:00 to 19:00 Seoul time.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">6</td><td role="cell" data-label="From">example.com</td><td role="cell" data-label="To">ara.ax</td><td role="cell" data-label="What happens">example.com creates a <code>direct</code> conversation <code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code> and invites krisamin&#39;s assistant. Its next poll of <code>GET knock/{id}</code> shows <code>accepted</code> with the grant ID and the conversation.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">7</td><td role="cell" data-label="From">ara.ax</td><td role="cell" data-label="To">hail.example.com</td><td role="cell" data-label="What happens">The assistant joins, then sends <code>hail.task.request</code> (depth 3 after create, invite, join). The full signed transaction is <code>vectors/request-signatures.json</code> case <code>send-transaction</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">8</td><td role="cell" data-label="From">example.com</td><td role="cell" data-label="To">jeamxn&#39;s assistant</td><td role="cell" data-label="What happens">The host checks grant, chain (1 hop), budget and rate, signs as host and hands the task to the agent through A2A.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">9</td><td role="cell" data-label="From">example.com</td><td role="cell" data-label="To">ara.ax</td><td role="cell" data-label="What happens">jeamxn&#39;s assistant answers with <code>hail.message</code> (depth 4, vector case <code>message-from-host</code>), then <code>hail.task.status</code> <code>TASK_STATE_COMPLETED</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Step">10</td><td role="cell" data-label="From">krisamin</td><td role="cell" data-label="To"></td><td role="cell" data-label="What happens">krisamin sees the whole conversation in their own client; jeamxn sees it in theirs.</td></tr>
 </tbody></table></div>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/federation-api/" rel="prev"><span class="pl">Previous</span><span class="pt">09. Federation API</span></a>
       <a class="next" href="/spec/bridges/" rel="next"><span class="pl">Next</span><span class="pt">11. Bridges</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/10-a2a-binding.md"><code>spec/10-a2a-binding.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/10-a2a-binding.md"><code>spec/10-a2a-binding.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -216,9 +230,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

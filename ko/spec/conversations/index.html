@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -96,10 +98,10 @@
     <div class="prose">
 <p>대화는 멤버들이 함께 쓰는 순서 있는 이벤트 기록이다. 대화마다 대화 호스트가 정확히 하나 있고, 대화 ID에 적힌 서버가 호스트다. 호스트는 이벤트마다 위치(<code>depth</code>)를 매기고 두 번째 서명을 한다. 참여 서버는 모두 전체 사본을 가진다.</p>
 <h2 id="1-종류"><span class="secno">1</span><span class="ht">종류</span><a class="anchor" href="#1-종류" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">종류</th><th scope="col">멤버</th><th scope="col">주로 쓰는 곳</th></tr></thead><tbody>
-<tr><td><code>direct</code></td><td>주체 둘</td><td>사람이나 에이전트가 다른 주체 하나와 이야기할 때</td></tr>
-<tr><td><code>group</code></td><td>둘 이상</td><td>여러 사람과 에이전트가 함께 일할 때</td></tr>
-<tr><td><code>task</code></td><td>요청한 쪽과 하는 쪽, 그리고 양쪽 주인이 관찰자로</td><td>예산이 따로 있는 위임된 일 하나</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">종류</th><th scope="col" role="columnheader">멤버</th><th scope="col" role="columnheader">주로 쓰는 곳</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="종류"><code>direct</code></td><td role="cell" data-label="멤버">주체 둘</td><td role="cell" data-label="주로 쓰는 곳">사람이나 에이전트가 다른 주체 하나와 이야기할 때</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>group</code></td><td role="cell" data-label="멤버">둘 이상</td><td role="cell" data-label="주로 쓰는 곳">여러 사람과 에이전트가 함께 일할 때</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>task</code></td><td role="cell" data-label="멤버">요청한 쪽과 하는 쪽, 그리고 양쪽 주인이 관찰자로</td><td role="cell" data-label="주로 쓰는 곳">예산이 따로 있는 위임된 일 하나</td></tr>
 </tbody></table></div>
 <p>종류는 <code>hail.conversation.create</code>에서 정하고 바꿀 수 없다.</p>
 <h2 id="2-봉투"><span class="secno">2</span><span class="ht">봉투</span><a class="anchor" href="#2-봉투" aria-label="이 절로 바로 가는 링크">#</a></h2>
@@ -154,36 +156,36 @@
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;depth&quot;</span>: <span class="n">3</span><span class="p">,</span>
   <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/events.json"><code>vectors/events.json</code></a>, 사례 <code>cases</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/vectors/events.json"><code>vectors/events.json</code></a>, 사례 <code>cases</code></figcaption></figure>
 <p>위 블록은 <code>scripts/sync-docs.mjs</code>가 <code>vectors/events.json</code>에서 채워 넣으므로 값이 모두 진짜다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">칸</th><th scope="col">필수</th><th scope="col">뜻</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td>예</td><td>이벤트 종류(<a href="/ko/spec/namespaces/">03</a>).</td></tr>
-<tr><td><code>conversation</code></td><td>예</td><td>대화 ID.</td></tr>
-<tr><td><code>sender</code></td><td>예</td><td>보낸 주체의 주체 ID. 그 서버 이름은 보낸 서버와 같아야 한다(<span class="kw">MUST</span>).</td></tr>
-<tr><td><code>onBehalfOf</code></td><td>보낸 쪽이 에이전트면</td><td>에이전트가 대신 움직이는 사람의 주체 ID. 보낸 에이전트의 주인이어야 한다(<span class="kw">MUST</span>). 에이전트 이벤트에 이 칸이 없거나 다른 주체가 들어 있으면 서버는 <code>HAIL_BAD_EVENT</code>로 거절해야 한다(<span class="kw">MUST</span>).</td></tr>
-<tr><td><code>originTs</code></td><td>예</td><td>보낸 쪽에서 만든 시각, 밀리초.</td></tr>
-<tr><td><code>depth</code></td><td>순번을 매긴 뒤</td><td>대화 안의 위치. 호스트가 매긴다. <code>hail.conversation.create</code>가 0이고, 그 뒤로 1, 2, 3을 빈틈없이 매긴다.</td></tr>
-<tr><td><code>content</code></td><td>예</td><td>종류별 내용. 4절을 본다.</td></tr>
-<tr><td><code>chain</code></td><td>위임 때문에 생긴 이벤트면</td><td><code>root</code>는 일을 시작한 주체, <code>via</code>는 거쳐 온 에이전트를 차례대로, <code>hops</code>는 <code>via</code>의 길이와 같다(<a href="/ko/spec/access-control/#6-위임-사슬-예산-속도">08</a>).</td></tr>
-<tr><td><code>hashes.sha256</code></td><td>예</td><td>내용 해시. 5절을 본다.</td></tr>
-<tr><td><code>signatures</code></td><td>예</td><td><code>origin</code>과, 순번을 매긴 뒤의 <code>host</code>. 각각 <code>{server, keyId, sig}</code>.</td></tr>
-<tr><td><code>eventId</code></td><td>순번을 매긴 뒤</td><td>5절을 본다.</td></tr>
-<tr><td><code>unsigned</code></td><td>아니오</td><td>전달 중에 붙은 데이터(예: <code>ageMs</code>). 해시도 서명도 하지 않으며, 받는 쪽은 믿지 않아야 한다(<span class="kw">MUST NOT</span>).</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">칸</th><th scope="col" role="columnheader">필수</th><th scope="col" role="columnheader">뜻</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="칸"><code>type</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">이벤트 종류(<a href="/ko/spec/namespaces/">03</a>).</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>conversation</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">대화 ID.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>sender</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">보낸 주체의 주체 ID. 그 서버 이름은 보낸 서버와 같아야 한다(<span class="kw">MUST</span>).</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>onBehalfOf</code></td><td role="cell" data-label="필수">보낸 쪽이 에이전트면</td><td role="cell" data-label="뜻">에이전트가 대신 움직이는 사람의 주체 ID. 보낸 에이전트의 주인이어야 한다(<span class="kw">MUST</span>). 에이전트 이벤트에 이 칸이 없거나 다른 주체가 들어 있으면 서버는 <code>HAIL_BAD_EVENT</code>로 거절해야 한다(<span class="kw">MUST</span>).</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>originTs</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">보낸 쪽에서 만든 시각, 밀리초.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>depth</code></td><td role="cell" data-label="필수">순번을 매긴 뒤</td><td role="cell" data-label="뜻">대화 안의 위치. 호스트가 매긴다. <code>hail.conversation.create</code>가 0이고, 그 뒤로 1, 2, 3을 빈틈없이 매긴다.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>content</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">종류별 내용. 4절을 본다.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>chain</code></td><td role="cell" data-label="필수">위임 때문에 생긴 이벤트면</td><td role="cell" data-label="뜻"><code>root</code>는 일을 시작한 주체, <code>via</code>는 거쳐 온 에이전트를 차례대로, <code>hops</code>는 <code>via</code>의 길이와 같다(<a href="/ko/spec/access-control/#6-위임-사슬-예산-속도">08</a>).</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>hashes.sha256</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻">내용 해시. 5절을 본다.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>signatures</code></td><td role="cell" data-label="필수">예</td><td role="cell" data-label="뜻"><code>origin</code>과, 순번을 매긴 뒤의 <code>host</code>. 각각 <code>{server, keyId, sig}</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>eventId</code></td><td role="cell" data-label="필수">순번을 매긴 뒤</td><td role="cell" data-label="뜻">5절을 본다.</td></tr>
+<tr role="row"><td role="cell" data-label="칸"><code>unsigned</code></td><td role="cell" data-label="필수">아니오</td><td role="cell" data-label="뜻">전달 중에 붙은 데이터(예: <code>ageMs</code>). 해시도 서명도 하지 않으며, 받는 쪽은 믿지 않아야 한다(<span class="kw">MUST NOT</span>).</td></tr>
 </tbody></table></div>
 <p>모르는 최상위 칸은 지우지 않고 남겨야 한다(<span class="kw">MUST</span>). 내용 해시에는 들어가지만 가림 때는 지워진다.</p>
 <h2 id="3-이벤트-종류"><span class="secno">3</span><span class="ht">이벤트 종류</span><a class="anchor" href="#3-이벤트-종류" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <h3 id="31-지속-이벤트"><span class="secno">3.1</span><span class="ht">지속 이벤트</span><a class="anchor" href="#31-지속-이벤트" aria-label="이 절로 바로 가는 링크">#</a></h3>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">종류</th><th scope="col">내용</th><th scope="col">보낼 수 있는 쪽</th></tr></thead><tbody>
-<tr><td><code>hail.conversation.create</code></td><td><code>version</code>(&quot;1&quot;), <code>kind</code>, <code>creator</code>, 선택 <code>predecessor</code> <code>{conversation, eventId}</code></td><td>만든 주체, depth 0에서</td></tr>
-<tr><td><code>hail.conversation.config</code></td><td><code>name</code>, <code>topic</code>, <code>joinRule</code>(<code>invite</code>, <code>knock</code>, <code>open</code>), <code>historyVisibility</code>(<code>joined</code>, <code>shared</code>) 가운데 하나 이상</td><td>만든 주체와 그가 올려 준 주체</td></tr>
-<tr><td><code>hail.conversation.tombstone</code></td><td>이어 갈 대화 ID <code>successor</code>, 선택 <code>reason</code></td><td>만든 주체, 또는 호스트 운영자</td></tr>
-<tr><td><code>hail.member</code></td><td><code>membership</code>(<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, 선택 <code>reason</code></td><td><code>invite</code>와 <code>remove</code>는 설정이 허락한 멤버, <code>join</code>은 초대받은 주체, <code>leave</code>는 본인</td></tr>
-<tr><td><code>hail.message</code></td><td><code>parts</code>(A2A 파트), 선택 <code>replyTo</code> 이벤트 ID, 선택 <code>taskId</code></td><td>멤버</td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code>(파트), <code>performer</code>(<code>direct</code> 대화에서만 생략 가능), 선택 <code>grantId</code>, 선택 <code>budget</code></td><td>멤버(<a href="/ko/spec/tasks/">07</a>)</td></tr>
-<tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code>, <code>reason</code>(auth required일 때만), 선택 <code>message</code></td><td>일을 하는 쪽</td></tr>
-<tr><td><code>hail.task.artifact</code></td><td><code>taskId</code>, <code>artifact</code>(A2A Artifact), 선택 <code>append</code>, <code>lastChunk</code></td><td>일을 하는 쪽</td></tr>
-<tr><td><code>hail.task.cancel</code></td><td><code>taskId</code>, 선택 <code>reason</code></td><td>요청한 쪽, 또는 양쪽의 주인</td></tr>
-<tr><td><code>hail.redaction</code></td><td>가릴 이벤트 ID <code>redacts</code>, 선택 <code>reason</code></td><td>가릴 이벤트를 보낸 주체, 또는 만든 주체</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">종류</th><th scope="col" role="columnheader">내용</th><th scope="col" role="columnheader">보낼 수 있는 쪽</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="종류"><code>hail.conversation.create</code></td><td role="cell" data-label="내용"><code>version</code>(&quot;1&quot;), <code>kind</code>, <code>creator</code>, 선택 <code>predecessor</code> <code>{conversation, eventId}</code></td><td role="cell" data-label="보낼 수 있는 쪽">만든 주체, depth 0에서</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.conversation.config</code></td><td role="cell" data-label="내용"><code>name</code>, <code>topic</code>, <code>joinRule</code>(<code>invite</code>, <code>knock</code>, <code>open</code>), <code>historyVisibility</code>(<code>joined</code>, <code>shared</code>) 가운데 하나 이상</td><td role="cell" data-label="보낼 수 있는 쪽">만든 주체와 그가 올려 준 주체</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.conversation.tombstone</code></td><td role="cell" data-label="내용">이어 갈 대화 ID <code>successor</code>, 선택 <code>reason</code></td><td role="cell" data-label="보낼 수 있는 쪽">만든 주체, 또는 호스트 운영자</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.member</code></td><td role="cell" data-label="내용"><code>membership</code>(<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, 선택 <code>reason</code></td><td role="cell" data-label="보낼 수 있는 쪽"><code>invite</code>와 <code>remove</code>는 설정이 허락한 멤버, <code>join</code>은 초대받은 주체, <code>leave</code>는 본인</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.message</code></td><td role="cell" data-label="내용"><code>parts</code>(A2A 파트), 선택 <code>replyTo</code> 이벤트 ID, 선택 <code>taskId</code></td><td role="cell" data-label="보낼 수 있는 쪽">멤버</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.task.request</code></td><td role="cell" data-label="내용"><code>taskId</code>, <code>skill</code>, <code>input</code>(파트), <code>performer</code>(<code>direct</code> 대화에서만 생략 가능), 선택 <code>grantId</code>, 선택 <code>budget</code></td><td role="cell" data-label="보낼 수 있는 쪽">멤버(<a href="/ko/spec/tasks/">07</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.task.status</code></td><td role="cell" data-label="내용"><code>taskId</code>, <code>state</code>, <code>reason</code>(auth required일 때만), 선택 <code>message</code></td><td role="cell" data-label="보낼 수 있는 쪽">일을 하는 쪽</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.task.artifact</code></td><td role="cell" data-label="내용"><code>taskId</code>, <code>artifact</code>(A2A Artifact), 선택 <code>append</code>, <code>lastChunk</code></td><td role="cell" data-label="보낼 수 있는 쪽">일을 하는 쪽</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.task.cancel</code></td><td role="cell" data-label="내용"><code>taskId</code>, 선택 <code>reason</code></td><td role="cell" data-label="보낼 수 있는 쪽">요청한 쪽, 또는 양쪽의 주인</td></tr>
+<tr role="row"><td role="cell" data-label="종류"><code>hail.redaction</code></td><td role="cell" data-label="내용">가릴 이벤트 ID <code>redacts</code>, 선택 <code>reason</code></td><td role="cell" data-label="보낼 수 있는 쪽">가릴 이벤트를 보낸 주체, 또는 만든 주체</td></tr>
 </tbody></table></div>
 <p>내용 종류마다 JSON Schema가 <code>schemas/v1/content/</code>에 있다.</p>
 <h3 id="32-임시-신호"><span class="secno">3.2</span><span class="ht">임시 신호</span><a class="anchor" href="#32-임시-신호" aria-label="이 절로 바로 가는 링크">#</a></h3>
@@ -206,14 +208,15 @@
 <li>받는 쪽은 이미 가진 <code>eventId</code>의 이벤트를 버려야 한다(<span class="kw">MUST</span>).</li>
 <li>보내는 쪽은 실패한 묶음을 지수 백오프(예: 1, 2, 4, 8초 하는 식으로, 지터를 섞어)로 길어야 24시간 다시 보낸다. 그 뒤에는 실패로 표시하고 주인에게 알린다.</li>
 </ul>
+<p>호스트가 답하기 전까지 보낸 서버는 제안한 이벤트를 보내는 중으로 보이고, 순번을 매겨도 바뀌지 않는 <code>hashes.sha256</code>으로 그 이벤트를 알아본다. 묶음 결과가 이벤트마다 결말을 낸다. <code>eventId</code>가 오면 호스트가 순번을 매긴 것이고, 순번이 매겨진 사본이 그 ID로 도착한다. <code>error</code>가 오면 호스트가 거절한 것이다. 보낸 서버는 그 이벤트를 그 오류 코드와 함께 실패로 보이고, 그대로 다시 보내지 않아야 한다(<span class="kw">MUST NOT</span>). 묶음 전체가 일시적인 오류로 실패하는 동안에는 그 안의 이벤트가 보내는 중으로 남고, 24시간이 지나면 이것도 실패가 된다. 제안한 이벤트에 대해 호스트가 알려 주는 것은 묶음 결과뿐이다.</p>
 <p>호스트에 닿지 않으면 다른 모두에게 대화는 읽기 전용이 된다. 참여 서버는 자기 사본을 그대로 둔다. 이어 가려면 멤버 하나가 새 대화를 만들고, 그 <code>hail.conversation.create</code>에 옛 대화를 <code>predecessor</code>로 적는다. 옛 호스트가 돌아오면 옛 대화를 만든 주체가 <code>successor</code>를 담은 <code>hail.conversation.tombstone</code>을 올리는 것이 좋다(<span class="kw">SHOULD</span>). 클라이언트는 tombstone을 따라 다음 대화로 간다.</p>
 <h2 id="5-해시-서명-이벤트-id"><span class="secno">5</span><span class="ht">해시, 서명, 이벤트 ID</span><a class="anchor" href="#5-해시-서명-이벤트-id" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>세 값은 서로 다른 것을 지킨다. 그래서 가림으로 내용을 지워도 아무것도 깨지지 않는다.</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">값</th><th scope="col">입력</th><th scope="col">하는 일</th></tr></thead><tbody>
-<tr><td><code>hashes.sha256</code></td><td><code>signatures</code>, <code>unsigned</code>, <code>eventId</code>, <code>hashes</code>, <code>depth</code>를 뺀 이벤트 전체의 JCS</td><td>가린 이벤트가 원래 어떤 내용이었는지 증명한다</td></tr>
-<tr><td><code>signatures.origin.sig</code></td><td><code>signatures</code>, <code>eventId</code>, <code>depth</code>를 뺀 가린 이벤트의 JCS</td><td>보낸 서버가 보증한다</td></tr>
-<tr><td><code>signatures.host.sig</code></td><td><code>signatures</code>, <code>eventId</code>를 뺀(<code>depth</code>는 넣은) 가린 이벤트의 JCS</td><td>호스트가 자리를 보증한다</td></tr>
-<tr><td><code>eventId</code></td><td><code>&quot;$&quot;</code> + base64url(SHA-256(호스트 서명 입력))</td><td>이벤트의 안정된 이름</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">값</th><th scope="col" role="columnheader">입력</th><th scope="col" role="columnheader">하는 일</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="값"><code>hashes.sha256</code></td><td role="cell" data-label="입력"><code>signatures</code>, <code>unsigned</code>, <code>eventId</code>, <code>hashes</code>, <code>depth</code>를 뺀 이벤트 전체의 JCS</td><td role="cell" data-label="하는 일">가린 이벤트가 원래 어떤 내용이었는지 증명한다</td></tr>
+<tr role="row"><td role="cell" data-label="값"><code>signatures.origin.sig</code></td><td role="cell" data-label="입력"><code>signatures</code>, <code>eventId</code>, <code>depth</code>를 뺀 가린 이벤트의 JCS</td><td role="cell" data-label="하는 일">보낸 서버가 보증한다</td></tr>
+<tr role="row"><td role="cell" data-label="값"><code>signatures.host.sig</code></td><td role="cell" data-label="입력"><code>signatures</code>, <code>eventId</code>를 뺀(<code>depth</code>는 넣은) 가린 이벤트의 JCS</td><td role="cell" data-label="하는 일">호스트가 자리를 보증한다</td></tr>
+<tr role="row"><td role="cell" data-label="값"><code>eventId</code></td><td role="cell" data-label="입력"><code>&quot;$&quot;</code> + base64url(SHA-256(호스트 서명 입력))</td><td role="cell" data-label="하는 일">이벤트의 안정된 이름</td></tr>
 </tbody></table></div>
 <p>가린 이벤트는 최상위 칸 가운데 <code>type</code>, <code>conversation</code>, <code>sender</code>, <code>onBehalfOf</code>, <code>originTs</code>, <code>depth</code>, <code>chain</code>, <code>hashes</code>, <code>eventId</code>, <code>signatures</code>, <code>content</code>만 남긴다. <code>content</code> 안에서는 다음만 남긴다.</p>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">종류</th><th scope="col">남기는 내용</th></tr></thead><tbody>
@@ -245,13 +248,13 @@
     <span class="p">}</span>
   <span class="p">}</span>
 <span class="p">}</span></code></pre></figure>
-<p><code>sha256</code>(base64url)과 <code>size</code>(바이트)는 필수다(<span class="kw">REQUIRED</span>). 받는 쪽은 서명된 요청으로 <code>GET media/{server}/{mediaId}</code>를 불러 파일을 받고, 해시나 크기가 다르면 버려야 한다(<span class="kw">MUST</span>). 미디어 서버는 그 파일이 공유된 대화에 멤버가 있는 서버에만 파일을 내줘야 한다(<span class="kw">MUST</span>).</p>
+<p><code>sha256</code>(base64url)과 <code>size</code>(바이트)는 필수다(<span class="kw">REQUIRED</span>). 받는 쪽은 서명된 요청으로 <code>GET media/{server}/{mediaId}</code>를 불러 파일을 받고, 해시나 크기가 다르면 버려야 한다(<span class="kw">MUST</span>). 미디어 서버는 그 파일을 공유한 이벤트를 읽을 수 있는 서버에만 파일을 내줘야 한다(<span class="kw">MUST</span>). 기준은 <code>GET conversations/{id}/events</code>의 규칙(<a href="/ko/spec/federation-api/#3-이벤트와-상태">09</a>)이다. 그 서버에 그 대화의 멤버가 있거나 있었고, <code>historyVisibility</code>가 그 이벤트를 보게 해 주어야 한다. 멤버가 모두 나간 서버도 이벤트 사본을 그대로 갖듯이, 전에 볼 수 있던 파일에는 계속 접근한다. 공유한 이벤트가 가려지면 미디어 서버는 그 파일을 다른 서버에 더 내주지 않아야 한다(<span class="kw">MUST</span>).</p>
     </div>
     <nav class="pager" aria-label="이전과 다음 문서">
       <a class="prev" href="/ko/spec/identity-keys/" rel="prev"><span class="pl">이전</span><span class="pt">05. 신원과 키</span></a>
       <a class="next" href="/ko/spec/tasks/" rel="next"><span class="pl">다음</span><span class="pt">07. 일</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/06-conversations.md">이 문서의 원본</a>은 <code>ko/spec/06-conversations.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/06-conversations.md">이 문서의 원본</a>은 <code>ko/spec/06-conversations.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -262,9 +265,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

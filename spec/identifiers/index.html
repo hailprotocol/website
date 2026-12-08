@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -130,15 +132,15 @@ hail-uri      = %s&quot;hail:&quot; ( handle / principal-id / conv-id / conv-ali
 <li>Localparts are ASCII only. Display names can be in any script; they live in the Agent Card <code>name</code>, not in the handle.</li>
 </ol>
 <h2 id="2-sigils"><span class="secno">2</span><span class="ht">Sigils</span><a class="anchor" href="#2-sigils" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Sigil</th><th scope="col">Identifier</th><th scope="col">Example</th><th scope="col">Minted by</th></tr></thead><tbody>
-<tr><td><code>@</code> + localpart</td><td>Handle</td><td><code>@krisamin.assistant:ara.ax</code></td><td>Homeserver, on request of the owner</td></tr>
-<tr><td><code>@~</code></td><td>Principal ID</td><td><code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code></td><td>Homeserver, once, at registration</td></tr>
-<tr><td><code>!~</code></td><td>Conversation ID</td><td><code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code></td><td>Conversation host</td></tr>
-<tr><td><code>#</code></td><td>Conversation alias</td><td><code>#team.design:ara.ax</code></td><td>Homeserver of the alias</td></tr>
-<tr><td><code>$</code></td><td>Event ID</td><td><code>$</code> + 43 base64url characters</td><td>Computed from the event (<a href="/spec/conversations/">06</a>)</td></tr>
-<tr><td><code>^~</code></td><td>Task ID</td><td><code>^~01M92E30D471SPZKEVYG9RTJK3:ara.ax</code></td><td>Homeserver of the requester</td></tr>
-<tr><td><code>%~</code></td><td>Grant ID</td><td><code>%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com</code></td><td>Homeserver of the issuer</td></tr>
-<tr><td><code>~</code></td><td>Knock ID, media ID</td><td><code>~01M92P5CF1PPT56BVXYE6SZ3SR</code></td><td>Receiving homeserver</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Sigil</th><th scope="col" role="columnheader">Identifier</th><th scope="col" role="columnheader">Example</th><th scope="col" role="columnheader">Minted by</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Sigil"><code>@</code> + localpart</td><td role="cell" data-label="Identifier">Handle</td><td role="cell" data-label="Example"><code>@krisamin.assistant:ara.ax</code></td><td role="cell" data-label="Minted by">Homeserver, on request of the owner</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>@~</code></td><td role="cell" data-label="Identifier">Principal ID</td><td role="cell" data-label="Example"><code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code></td><td role="cell" data-label="Minted by">Homeserver, once, at registration</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>!~</code></td><td role="cell" data-label="Identifier">Conversation ID</td><td role="cell" data-label="Example"><code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code></td><td role="cell" data-label="Minted by">Conversation host</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>#</code></td><td role="cell" data-label="Identifier">Conversation alias</td><td role="cell" data-label="Example"><code>#team.design:ara.ax</code></td><td role="cell" data-label="Minted by">Homeserver of the alias</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>$</code></td><td role="cell" data-label="Identifier">Event ID</td><td role="cell" data-label="Example"><code>$</code> + 43 base64url characters</td><td role="cell" data-label="Minted by">Computed from the event (<a href="/spec/conversations/">06</a>)</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>^~</code></td><td role="cell" data-label="Identifier">Task ID</td><td role="cell" data-label="Example"><code>^~01M92E30D471SPZKEVYG9RTJK3:ara.ax</code></td><td role="cell" data-label="Minted by">Homeserver of the requester</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>%~</code></td><td role="cell" data-label="Identifier">Grant ID</td><td role="cell" data-label="Example"><code>%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com</code></td><td role="cell" data-label="Minted by">Homeserver of the issuer</td></tr>
+<tr role="row"><td role="cell" data-label="Sigil"><code>~</code></td><td role="cell" data-label="Identifier">Knock ID, media ID</td><td role="cell" data-label="Example"><code>~01M92P5CF1PPT56BVXYE6SZ3SR</code></td><td role="cell" data-label="Minted by">Receiving homeserver</td></tr>
 </tbody></table></div>
 <p>The tilde marks a server generated opaque value. Because <code>~</code> is not allowed in a localpart, a handle can never look like a principal ID.</p>
 <h2 id="3-handles"><span class="secno">3</span><span class="ht">Handles</span><a class="anchor" href="#3-handles" aria-label="Link to this section">#</a></h2>
@@ -147,6 +149,8 @@ hail-uri      = %s&quot;hail:&quot; ( handle / principal-id / conv-id / conv-ali
 <li>A homeserver <span class="kw">MAY</span> let an owner rename a handle. The old handle <span class="kw">MUST</span> stay reserved for 90 days and <span class="kw">MUST NOT</span> be given to another principal during that time. During those 90 days <code>resolve</code> on the old handle answers <code>HAIL_HANDLE_MOVED</code> (<a href="/spec/discovery/">04</a>).</li>
 <li>The localpart <code>_</code> is reserved for bridged bare A2A peers (<a href="/spec/bridges/">11</a>). Localparts that start with <code>hail</code> are reserved for future use by this specification.</li>
 <li>Servers <span class="kw">MUST</span> store principal IDs, not handles, in grants, events, memberships, audit records and caches. A handle is resolved at the edge and then dropped.</li>
+<li>Persons and agents share one localpart namespace on a server. Agent handles <span class="kw">SHOULD</span> follow the convention <code>&lt;owner localpart&gt;.&lt;agent name&gt;</code>, as in <code>@krisamin.assistant:ara.ax</code>; agents on a device use <code>&lt;device&gt;.&lt;agent&gt;</code> (<a href="/spec/bridges/#3-local-agents-acp">11</a>). This is a convention, not a rule. A server that lets person localparts contain a dot <span class="kw">MUST</span> check every new or renamed handle, of either kind, against the same set. Receivers <span class="kw">MUST NOT</span> infer the owner from the shape of a handle; the owner is <code>owner</code> in the card (<a href="/spec/a2a-binding/#1-the-hail-extension">10</a>).</li>
+<li>When an owner&#39;s handle changes and the server renames the owner&#39;s agents to match, each changed agent handle is a rename of its own under rule 2: the old agent handle stays reserved for 90 days, and <code>resolve</code> on it answers <code>HAIL_HANDLE_MOVED</code> with that agent&#39;s new handle.</li>
 </ol>
 <h2 id="4-uris"><span class="secno">4</span><span class="ht">URIs</span><a class="anchor" href="#4-uris" aria-label="Link to this section">#</a></h2>
 <p><code>hail:@krisamin.assistant:ara.ax</code> names a principal by handle; <code>hail:@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code> names it permanently. Clients <span class="kw">SHOULD</span> accept both and <span class="kw">SHOULD</span> show the handle.</p>
@@ -159,7 +163,7 @@ hail-uri      = %s&quot;hail:&quot; ( handle / principal-id / conv-id / conv-ali
       <a class="prev" href="/spec/terminology/" rel="prev"><span class="pl">Previous</span><span class="pt">01. Terminology</span></a>
       <a class="next" href="/spec/namespaces/" rel="next"><span class="pl">Next</span><span class="pt">03. Spelling and namespaces</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/02-identifiers.md"><code>spec/02-identifiers.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/02-identifiers.md"><code>spec/02-identifiers.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -170,9 +174,10 @@ hail-uri      = %s&quot;hail:&quot; ( handle / principal-id / conv-id / conv-ali
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -96,29 +98,29 @@
     <div class="prose">
 <p>Hail의 이름은 모두 몇 가지 표기 규칙 가운데 하나를 따른다. 그래서 문자열의 생김새만 보고도 어디에 속하는 이름인지 알 수 있다.</p>
 <h2 id="1-표기-규칙"><span class="secno">1</span><span class="ht">표기 규칙</span><a class="anchor" href="#1-표기-규칙" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">규칙</th><th scope="col">적용 대상</th><th scope="col">예</th></tr></thead><tbody>
-<tr><td><code>hailprotocol</code>은 한 단어이고 절대 쪼개지 않는다</td><td>도메인, GitHub 조직, 패키지 이름</td><td><code>hailprotocol.org</code>, <code>github.com/hailprotocol</code>, crate <code>hailprotocol</code></td></tr>
-<tr><td>소문자 <code>hail</code></td><td>와이어 이름: 이벤트 종류, 범위, URI 스킴</td><td><code>hail.message</code>, <code>hail:</code></td></tr>
-<tr><td>대문자와 밑줄의 <code>HAIL_</code></td><td>오류 코드</td><td><code>HAIL_NOT_FOUND</code></td></tr>
-<tr><td>HTTP 헤더 꼴의 <code>Hail-</code></td><td>HTTP 헤더 이름</td><td><code>Hail-Origin</code>, <code>Hail-Destination</code></td></tr>
-<tr><td><code>/_hail/</code></td><td>연합 API의 HTTP 경로 접두</td><td><code>/_hail/federation/v1/keys</code></td></tr>
-<tr><td>camelCase</td><td>A2A와 같은 JSON 칸 이름</td><td><code>onBehalfOf</code>, <code>originTs</code></td></tr>
-<tr><td>하이픈</td><td>URL과 패키지 이름 안에서만</td><td><code>/.well-known/hail/server</code>, <code>rust-sdk</code>, <code>hailprotocol-core</code></td></tr>
-<tr><td>밑줄</td><td>식별자의 한 마디 안에서만</td><td><code>hail.task.status</code>는 점으로 나누고, <code>HAIL_BAD_EVENT</code>는 밑줄로 낱말을 잇는다</td></tr>
-<tr><td>점</td><td>계층에만</td><td><code>com.example.calendar</code></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">규칙</th><th scope="col" role="columnheader">적용 대상</th><th scope="col" role="columnheader">예</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="규칙"><code>hailprotocol</code>은 한 단어이고 절대 쪼개지 않는다</td><td role="cell" data-label="적용 대상">도메인, GitHub 조직, 패키지 이름</td><td role="cell" data-label="예"><code>hailprotocol.org</code>, <code>github.com/hailprotocol</code>, crate <code>hailprotocol</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">소문자 <code>hail</code></td><td role="cell" data-label="적용 대상">와이어 이름: 이벤트 종류, 범위, URI 스킴</td><td role="cell" data-label="예"><code>hail.message</code>, <code>hail:</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">대문자와 밑줄의 <code>HAIL_</code></td><td role="cell" data-label="적용 대상">오류 코드</td><td role="cell" data-label="예"><code>HAIL_NOT_FOUND</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">HTTP 헤더 꼴의 <code>Hail-</code></td><td role="cell" data-label="적용 대상">HTTP 헤더 이름</td><td role="cell" data-label="예"><code>Hail-Origin</code>, <code>Hail-Destination</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙"><code>/_hail/</code></td><td role="cell" data-label="적용 대상">연합 API의 HTTP 경로 접두</td><td role="cell" data-label="예"><code>/_hail/federation/v1/keys</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">camelCase</td><td role="cell" data-label="적용 대상">A2A와 같은 JSON 칸 이름</td><td role="cell" data-label="예"><code>onBehalfOf</code>, <code>originTs</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">하이픈</td><td role="cell" data-label="적용 대상">URL과 패키지 이름 안에서만</td><td role="cell" data-label="예"><code>/.well-known/hail/server</code>, <code>rust-sdk</code>, <code>hailprotocol-core</code></td></tr>
+<tr role="row"><td role="cell" data-label="규칙">밑줄</td><td role="cell" data-label="적용 대상">식별자의 한 마디 안에서만</td><td role="cell" data-label="예"><code>hail.task.status</code>는 점으로 나누고, <code>HAIL_BAD_EVENT</code>는 밑줄로 낱말을 잇는다</td></tr>
+<tr role="row"><td role="cell" data-label="규칙">점</td><td role="cell" data-label="적용 대상">계층에만</td><td role="cell" data-label="예"><code>com.example.calendar</code></td></tr>
 </tbody></table></div>
 <p><code>hailprotocol</code> 조직 안의 저장소 이름에는 접두를 붙이지 않는다. <code>specification</code>, <code>rust-sdk</code>, <code>typescript-sdk</code>, <code>conformance</code>, <code>demo</code>, <code>website</code>다. 패키지는 crates.io에서 <code>hailprotocol</code>과 <code>hailprotocol-&lt;부품&gt;</code>, npm에서 <code>@hailprotocol/&lt;부품&gt;</code>으로 쓴다.</p>
 <h2 id="2-이름의-주인"><span class="secno">2</span><span class="ht">이름의 주인</span><a class="anchor" href="#2-이름의-주인" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">이름 종류</th><th scope="col">코어(이 스펙)</th><th scope="col">제안 단계(예: HIP 42)</th><th scope="col">회사나 제품 확장</th></tr></thead><tbody>
-<tr><td>지속 이벤트 종류</td><td><code>hail.message</code>, <code>hail.task.request</code></td><td><code>hail.hip42.reaction</code></td><td><code>ax.ara.calendar.proposal</code>, <code>com.example.note</code></td></tr>
-<tr><td>임시 신호 종류</td><td><code>hail.typing</code>, <code>hail.receipt</code></td><td><code>hail.hip42.presence</code></td><td><code>ax.ara.cursor</code></td></tr>
-<tr><td>Agent Card 확장</td><td><code>https://hailprotocol.org/ext/v1</code></td><td><code>https://hailprotocol.org/ext/hip42</code></td><td><code>https://ara.ax/ext/hail-calendar/v1</code></td></tr>
-<tr><td>범위</td><td><code>skill:&lt;id&gt;</code>(어떤 A2A 스킬 ID든)</td><td><code>hail.hip42.thing:read</code></td><td><code>ax.ara.calendar.freebusy:read</code></td></tr>
-<tr><td>오류 코드</td><td><code>HAIL_NOT_FOUND</code></td><td><code>HAIL_HIP42_NO_REACTIONS</code></td><td><code>AX_ARA_QUOTA</code></td></tr>
-<tr><td>HTTP 경로</td><td><code>/_hail/federation/v1/...</code>, <code>/_hail/a2a/v1/...</code></td><td><code>/_hail/hip42/v1/...</code></td><td><code>/_hail/</code> 아래가 아닌 곳</td></tr>
-<tr><td>Well-known</td><td><code>/.well-known/hail/server</code></td><td>허용 안 함</td><td>허용 안 함</td></tr>
-<tr><td>JSON Schema</td><td><code>https://hailprotocol.org/schema/v1/&lt;이름&gt;.json</code></td><td><code>https://hailprotocol.org/schema/hip42/&lt;이름&gt;.json</code></td><td>주인의 도메인</td></tr>
-<tr><td>파트 metadata 열쇠</td><td><code>https://hailprotocol.org/ext/v1</code></td><td><code>https://hailprotocol.org/ext/hip42</code></td><td>주인의 확장 URI</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">이름 종류</th><th scope="col" role="columnheader">코어(이 스펙)</th><th scope="col" role="columnheader">제안 단계(예: HIP 42)</th><th scope="col" role="columnheader">회사나 제품 확장</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="이름 종류">지속 이벤트 종류</td><td role="cell" data-label="코어(이 스펙)"><code>hail.message</code>, <code>hail.task.request</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>hail.hip42.reaction</code></td><td role="cell" data-label="회사나 제품 확장"><code>ax.ara.calendar.proposal</code>, <code>com.example.note</code></td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">임시 신호 종류</td><td role="cell" data-label="코어(이 스펙)"><code>hail.typing</code>, <code>hail.receipt</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>hail.hip42.presence</code></td><td role="cell" data-label="회사나 제품 확장"><code>ax.ara.cursor</code></td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">Agent Card 확장</td><td role="cell" data-label="코어(이 스펙)"><code>https://hailprotocol.org/ext/v1</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>https://hailprotocol.org/ext/hip42</code></td><td role="cell" data-label="회사나 제품 확장"><code>https://ara.ax/ext/hail-calendar/v1</code></td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">범위</td><td role="cell" data-label="코어(이 스펙)"><code>skill:&lt;id&gt;</code>(어떤 A2A 스킬 ID든)</td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>hail.hip42.thing:read</code></td><td role="cell" data-label="회사나 제품 확장"><code>ax.ara.calendar.freebusy:read</code></td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">오류 코드</td><td role="cell" data-label="코어(이 스펙)"><code>HAIL_NOT_FOUND</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>HAIL_HIP42_NO_REACTIONS</code></td><td role="cell" data-label="회사나 제품 확장"><code>AX_ARA_QUOTA</code></td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">HTTP 경로</td><td role="cell" data-label="코어(이 스펙)"><code>/_hail/federation/v1/...</code>, <code>/_hail/a2a/v1/...</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>/_hail/hip42/v1/...</code></td><td role="cell" data-label="회사나 제품 확장"><code>/_hail/</code> 아래가 아닌 곳</td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">Well-known</td><td role="cell" data-label="코어(이 스펙)"><code>/.well-known/hail/server</code></td><td role="cell" data-label="제안 단계(예: HIP 42)">허용 안 함</td><td role="cell" data-label="회사나 제품 확장">허용 안 함</td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">JSON Schema</td><td role="cell" data-label="코어(이 스펙)"><code>https://hailprotocol.org/schema/v1/&lt;이름&gt;.json</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>https://hailprotocol.org/schema/hip42/&lt;이름&gt;.json</code></td><td role="cell" data-label="회사나 제품 확장">주인의 도메인</td></tr>
+<tr role="row"><td role="cell" data-label="이름 종류">파트 metadata 열쇠</td><td role="cell" data-label="코어(이 스펙)"><code>https://hailprotocol.org/ext/v1</code></td><td role="cell" data-label="제안 단계(예: HIP 42)"><code>https://hailprotocol.org/ext/hip42</code></td><td role="cell" data-label="회사나 제품 확장">주인의 확장 URI</td></tr>
 </tbody></table></div>
 <p>규칙:</p>
 <ol>
@@ -128,11 +130,11 @@
 <li>받는 쪽은 모르는 이벤트 종류, 내용 칸, 임시 신호 종류를 버리지 않고 저장하고 전달해야 하며, 해시에도 넣어야 한다(<span class="kw">MUST</span>). 화면에 보여 주지 않는 것은 괜찮다(<span class="kw">MAY</span>).</li>
 </ol>
 <h2 id="3-이름-속의-버전"><span class="secno">3</span><span class="ht">이름 속의 버전</span><a class="anchor" href="#3-이름-속의-버전" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">자리</th><th scope="col">꼴</th><th scope="col">예</th></tr></thead><tbody>
-<tr><td>스펙</td><td><code>major.minor</code></td><td><code>1.0</code></td></tr>
-<tr><td>HTTP API</td><td>경로의 <code>/v&lt;major&gt;</code></td><td><code>/_hail/federation/v1/</code></td></tr>
-<tr><td>대화 규칙</td><td><code>hail.conversation.create</code> 안의 정수 문자열</td><td><code>&quot;version&quot;: &quot;1&quot;</code></td></tr>
-<tr><td>확장 URI와 스키마</td><td>끝의 <code>/v&lt;major&gt;</code></td><td><code>https://hailprotocol.org/ext/v1</code></td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">자리</th><th scope="col" role="columnheader">꼴</th><th scope="col" role="columnheader">예</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="자리">스펙</td><td role="cell" data-label="꼴"><code>major.minor</code></td><td role="cell" data-label="예"><code>1.0</code></td></tr>
+<tr role="row"><td role="cell" data-label="자리">HTTP API</td><td role="cell" data-label="꼴">경로의 <code>/v&lt;major&gt;</code></td><td role="cell" data-label="예"><code>/_hail/federation/v1/</code></td></tr>
+<tr role="row"><td role="cell" data-label="자리">대화 규칙</td><td role="cell" data-label="꼴"><code>hail.conversation.create</code> 안의 정수 문자열</td><td role="cell" data-label="예"><code>&quot;version&quot;: &quot;1&quot;</code></td></tr>
+<tr role="row"><td role="cell" data-label="자리">확장 URI와 스키마</td><td role="cell" data-label="꼴">끝의 <code>/v&lt;major&gt;</code></td><td role="cell" data-label="예"><code>https://hailprotocol.org/ext/v1</code></td></tr>
 </tbody></table></div>
 <p>버전을 어떻게 맞추는지는 <a href="/ko/spec/conformance/">15</a>에 있다.</p>
     </div>
@@ -140,7 +142,7 @@
       <a class="prev" href="/ko/spec/identifiers/" rel="prev"><span class="pl">이전</span><span class="pt">02. 식별자</span></a>
       <a class="next" href="/ko/spec/discovery/" rel="next"><span class="pl">다음</span><span class="pt">04. 찾기</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/03-namespaces.md">이 문서의 원본</a>은 <code>ko/spec/03-namespaces.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/03-namespaces.md">이 문서의 원본</a>은 <code>ko/spec/03-namespaces.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -151,9 +153,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

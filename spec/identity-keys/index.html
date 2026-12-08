@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -125,7 +127,7 @@
   <span class="k">&quot;signatures&quot;</span>: <span class="p">{</span>
     <span class="k">&quot;ed25519:2026a&quot;</span>: <span class="s">&quot;BmDfr9YnKpJCo9Z5_aIuDEYTy-CYsparmW3nKAuUU_pLmrDSEP6WOftbMiQ8GlNiVYjAVDBlh-69HpulHB3oAg&quot;</span>
   <span class="p">}</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/keys.json"><code>schemas/v1/keys.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, case <code>document</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/keys.json"><code>schemas/v1/keys.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, case <code>document</code></figcaption></figure>
 <p>This document is copied from <code>vectors/server-keys.json</code>, so the signature is real.</p>
 <p>A server learns another server&#39;s keys by fetching them directly over HTTPS. It <span class="kw">SHOULD</span> cache them until <code>validUntilTs</code> and <span class="kw">MUST NOT</span> accept a key document whose <code>serverName</code> differs from the host it asked.</p>
 <h2 id="3-request-signatures"><span class="secno">3</span><span class="ht">Request signatures</span><a class="anchor" href="#3-request-signatures" aria-label="Link to this section">#</a></h2>
@@ -162,6 +164,7 @@
 </ol>
 <p>Only after all eight checks does the request reach access control (<a href="/spec/access-control/">08</a>).</p>
 <p>The receiver <span class="kw">MUST</span> record the nonce only after step 8 has passed. Recording it earlier would let a forged request that copies a real nonce make the real request fail.</p>
+<p>Every process that answers for one server name <span class="kw">MUST</span> share the nonce record, so that a request replayed to another process of the same server fails step 5. The same holds for the stored results of transactions (<a href="/spec/conversations/#4-sending-and-ordering">06</a>): a repeated <code>txnId</code> gets the stored answer whichever process receives it.</p>
 <h3 id="32-target-uri"><span class="secno">3.2</span><span class="ht">Target URI</span><a class="anchor" href="#32-target-uri" aria-label="Link to this section">#</a></h3>
 <p><code>@target-uri</code> is the absolute URI the sender requested: <code>https://</code>, the authority, then the path and query exactly as sent.</p>
 <ol>
@@ -190,7 +193,7 @@
       <a class="prev" href="/spec/discovery/" rel="prev"><span class="pl">Previous</span><span class="pt">04. Discovery</span></a>
       <a class="next" href="/spec/conversations/" rel="next"><span class="pl">Next</span><span class="pt">06. Conversations and events</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/05-identity-keys.md"><code>spec/05-identity-keys.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/05-identity-keys.md"><code>spec/05-identity-keys.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -201,9 +204,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

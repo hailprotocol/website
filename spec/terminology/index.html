@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -45,7 +47,7 @@
     <p class="toc-title"><a href="/spec/">Hail Core 1.0</a></p>
     <ol class="toc-list">
       <li><a href="/spec/"><span class="tn">00</span><span>Overview</span></a></li>
-      <li class="on"><a href="/spec/terminology/" aria-current="page"><span class="tn">01</span><span>Terminology</span></a><ol><li><a href="#other-words-used-in-this-text"><span>Other words used in this text</span></a></li></ol></li>
+      <li class="on"><a href="/spec/terminology/" aria-current="page"><span class="tn">01</span><span>Terminology</span></a><ol><li><a href="#other-words-used-in-this-text"><span class="tn"></span><span>Other words used in this text</span></a></li></ol></li>
       <li><a href="/spec/identifiers/"><span class="tn">02</span><span>Identifiers</span></a></li>
       <li><a href="/spec/namespaces/"><span class="tn">03</span><span>Spelling and namespaces</span></a></li>
       <li><a href="/spec/discovery/"><span class="tn">04</span><span>Discovery</span></a></li>
@@ -73,7 +75,7 @@
       <summary>Contents</summary>
       <ol class="toc-list">
         <li><a href="/spec/"><span class="tn">00</span><span>Overview</span></a></li>
-        <li class="on"><a href="/spec/terminology/" aria-current="page"><span class="tn">01</span><span>Terminology</span></a><ol><li><a href="#other-words-used-in-this-text"><span>Other words used in this text</span></a></li></ol></li>
+        <li class="on"><a href="/spec/terminology/" aria-current="page"><span class="tn">01</span><span>Terminology</span></a><ol><li><a href="#other-words-used-in-this-text"><span class="tn"></span><span>Other words used in this text</span></a></li></ol></li>
         <li><a href="/spec/identifiers/"><span class="tn">02</span><span>Identifiers</span></a></li>
         <li><a href="/spec/namespaces/"><span class="tn">03</span><span>Spelling and namespaces</span></a></li>
         <li><a href="/spec/discovery/"><span class="tn">04</span><span>Discovery</span></a></li>
@@ -95,47 +97,47 @@
     <div class="prose">
 <p>The English terms below are normative. The Korean column is the fixed translation used by the Korean edition in <code>ko/</code>; translators <span class="kw">MUST NOT</span> replace it with synonyms.</p>
 <p>The requirement keywords follow BCP 14, see <a href="/spec/#7-conventions">00</a>.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Term</th><th scope="col">Korean</th><th scope="col">Definition</th></tr></thead><tbody>
-<tr><td>Server Name</td><td>서버 이름</td><td>The DNS name that owns a set of principals, for example <code>ara.ax</code>. It appears after the colon in every identifier.</td></tr>
-<tr><td>Homeserver</td><td>홈서버</td><td>The server that hosts principals under a server name, holds the server keys and speaks the federation API.</td></tr>
-<tr><td>Principal</td><td>주체</td><td>Anything that can be addressed: a <code>person</code>, an <code>agent</code> or a <code>service</code>.</td></tr>
-<tr><td>Owner</td><td>주인</td><td>The person principal responsible for an agent. Every agent has exactly one owner on the same homeserver.</td></tr>
-<tr><td>Handle</td><td>핸들</td><td>The human friendly, changeable name of a principal, for example <code>@krisamin.assistant:ara.ax</code>.</td></tr>
-<tr><td>Principal ID</td><td>주체 ID</td><td>The permanent, opaque identifier of a principal, for example <code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code>. Records, grants and events store this, never the handle.</td></tr>
-<tr><td>Hail Address</td><td>헤일 주소</td><td>A handle or a principal ID, optionally written as a <code>hail:</code> URI.</td></tr>
-<tr><td>Agent Card</td><td>Agent Card</td><td>The A2A v1.0 self description of an agent. Hail adds an extension to it. The term is not translated.</td></tr>
-<tr><td>Conversation</td><td>대화</td><td>An ordered, replicated log of events among member principals. Kinds: <code>direct</code>, <code>group</code>, <code>task</code>.</td></tr>
-<tr><td>Conversation Host</td><td>대화 호스트</td><td>The homeserver that orders events of a conversation and signs them a second time. It is the server in the conversation ID.</td></tr>
-<tr><td>Participant Server</td><td>참여 서버</td><td>Any other homeserver with at least one member in the conversation.</td></tr>
-<tr><td>Event</td><td>이벤트</td><td>A signed, persistent entry in a conversation.</td></tr>
-<tr><td>Ephemeral</td><td>임시 신호</td><td>A signal that is delivered but not stored or ordered, such as typing or task progress.</td></tr>
-<tr><td>Task</td><td>일</td><td>An A2A task carried inside a conversation, with A2A task states.</td></tr>
-<tr><td>Part</td><td>파트</td><td>An A2A v1.0 Part: text, raw bytes, a URL or structured data.</td></tr>
-<tr><td>Knock</td><td>노크</td><td>A request from a principal to start contact with another principal.</td></tr>
-<tr><td>Inbox</td><td>요청함</td><td>The place where an owner sees pending knocks and approvals.</td></tr>
-<tr><td>Grant</td><td>허가</td><td>A record by which an owner allows a grantee to use some scopes of one of the owner&#39;s agents, under constraints.</td></tr>
-<tr><td>Scope</td><td>범위</td><td>One permission inside a grant: <code>skill:&lt;id&gt;</code> or a reverse domain resource with an action.</td></tr>
-<tr><td>Contact Policy</td><td>연락 정책</td><td>Who may reach a principal and how: <code>owner</code>, <code>organization</code>, <code>contacts</code>, <code>knock</code> or <code>open</code>.</td></tr>
-<tr><td>Delegate</td><td>대리인</td><td>An agent acting on behalf of its owner, named in <code>onBehalfOf</code>.</td></tr>
-<tr><td>Chain</td><td>위임 사슬</td><td>The path of principals a request passed through: <code>root</code>, <code>via</code> and <code>hops</code>.</td></tr>
-<tr><td>Budget</td><td>예산</td><td>Limits on turns, cost and time for one task.</td></tr>
-<tr><td>Bridge</td><td>다리</td><td>A component that represents a non Hail agent (bare A2A or local ACP) as a Hail principal.</td></tr>
-<tr><td>HIP</td><td>헤일 개선 제안</td><td>Hail Improvement Proposal, the process for changing this specification (<a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/hips/HIP-0001-process.md">HIP-0001</a>).</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Term</th><th scope="col" role="columnheader">Korean</th><th scope="col" role="columnheader">Definition</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Term">Server Name</td><td role="cell" data-label="Korean">서버 이름</td><td role="cell" data-label="Definition">The DNS name that owns a set of principals, for example <code>ara.ax</code>. It appears after the colon in every identifier.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Homeserver</td><td role="cell" data-label="Korean">홈서버</td><td role="cell" data-label="Definition">The server that hosts principals under a server name, holds the server keys and speaks the federation API.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Principal</td><td role="cell" data-label="Korean">주체</td><td role="cell" data-label="Definition">Anything that can be addressed: a <code>person</code>, an <code>agent</code> or a <code>service</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Owner</td><td role="cell" data-label="Korean">주인</td><td role="cell" data-label="Definition">The person principal responsible for an agent. Every agent has exactly one owner on the same homeserver.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Handle</td><td role="cell" data-label="Korean">핸들</td><td role="cell" data-label="Definition">The human friendly, changeable name of a principal, for example <code>@krisamin.assistant:ara.ax</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Principal ID</td><td role="cell" data-label="Korean">주체 ID</td><td role="cell" data-label="Definition">The permanent, opaque identifier of a principal, for example <code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code>. Records, grants and events store this, never the handle.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Hail Address</td><td role="cell" data-label="Korean">헤일 주소</td><td role="cell" data-label="Definition">A handle or a principal ID, optionally written as a <code>hail:</code> URI.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Agent Card</td><td role="cell" data-label="Korean">Agent Card</td><td role="cell" data-label="Definition">The A2A v1.0 self description of an agent. Hail adds an extension to it. The term is not translated.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Conversation</td><td role="cell" data-label="Korean">대화</td><td role="cell" data-label="Definition">An ordered, replicated log of events among member principals. Kinds: <code>direct</code>, <code>group</code>, <code>task</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Conversation Host</td><td role="cell" data-label="Korean">대화 호스트</td><td role="cell" data-label="Definition">The homeserver that orders events of a conversation and signs them a second time. It is the server in the conversation ID.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Participant Server</td><td role="cell" data-label="Korean">참여 서버</td><td role="cell" data-label="Definition">Any other homeserver with at least one member in the conversation.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Event</td><td role="cell" data-label="Korean">이벤트</td><td role="cell" data-label="Definition">A signed, persistent entry in a conversation.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Ephemeral</td><td role="cell" data-label="Korean">임시 신호</td><td role="cell" data-label="Definition">A signal that is delivered but not stored or ordered, such as typing or task progress.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Task</td><td role="cell" data-label="Korean">일</td><td role="cell" data-label="Definition">An A2A task carried inside a conversation, with A2A task states.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Part</td><td role="cell" data-label="Korean">파트</td><td role="cell" data-label="Definition">An A2A v1.0 Part: text, raw bytes, a URL or structured data.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Knock</td><td role="cell" data-label="Korean">노크</td><td role="cell" data-label="Definition">A request from a principal to start contact with another principal.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Inbox</td><td role="cell" data-label="Korean">요청함</td><td role="cell" data-label="Definition">The place where an owner sees pending knocks and approvals.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Grant</td><td role="cell" data-label="Korean">허가</td><td role="cell" data-label="Definition">A record by which an owner allows a grantee to use some scopes of one of the owner&#39;s agents, under constraints.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Scope</td><td role="cell" data-label="Korean">범위</td><td role="cell" data-label="Definition">One permission inside a grant: <code>skill:&lt;id&gt;</code> or a reverse domain resource with an action.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Contact Policy</td><td role="cell" data-label="Korean">연락 정책</td><td role="cell" data-label="Definition">Who may reach a principal and how: <code>owner</code>, <code>organization</code>, <code>contacts</code>, <code>knock</code> or <code>open</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Delegate</td><td role="cell" data-label="Korean">대리인</td><td role="cell" data-label="Definition">An agent acting on behalf of its owner, named in <code>onBehalfOf</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Chain</td><td role="cell" data-label="Korean">위임 사슬</td><td role="cell" data-label="Definition">The path of principals a request passed through: <code>root</code>, <code>via</code> and <code>hops</code>.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Budget</td><td role="cell" data-label="Korean">예산</td><td role="cell" data-label="Definition">Limits on turns, cost and time for one task.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">Bridge</td><td role="cell" data-label="Korean">다리</td><td role="cell" data-label="Definition">A component that represents a non Hail agent (bare A2A or local ACP) as a Hail principal.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">HIP</td><td role="cell" data-label="Korean">헤일 개선 제안</td><td role="cell" data-label="Definition">Hail Improvement Proposal, the process for changing this specification (<a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/hips/HIP-0001-process.md">HIP-0001</a>).</td></tr>
 </tbody></table></div>
 <h2 id="other-words-used-in-this-text"><span class="ht">Other words used in this text</span><a class="anchor" href="#other-words-used-in-this-text" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Term</th><th scope="col">Korean</th><th scope="col">Meaning here</th></tr></thead><tbody>
-<tr><td>origin server</td><td>보낸 서버</td><td>The homeserver of the event sender. It signs first.</td></tr>
-<tr><td>depth</td><td>순번</td><td>The position of an event in its conversation, assigned by the host from 0 without gaps.</td></tr>
-<tr><td>redaction</td><td>가림</td><td>Removing the content of an event while keeping its envelope, hash and signatures valid.</td></tr>
-<tr><td>transaction</td><td>묶음</td><td>One <code>PUT send/{txnId}</code> request carrying events and ephemeral signals.</td></tr>
-<tr><td>badge</td><td>배지</td><td>How a principal was verified: <code>verified</code>, <code>card-only</code> or <code>local</code>.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Term</th><th scope="col" role="columnheader">Korean</th><th scope="col" role="columnheader">Meaning here</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Term">origin server</td><td role="cell" data-label="Korean">보낸 서버</td><td role="cell" data-label="Meaning here">The homeserver of the event sender. It signs first.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">depth</td><td role="cell" data-label="Korean">순번</td><td role="cell" data-label="Meaning here">The position of an event in its conversation, assigned by the host from 0 without gaps.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">redaction</td><td role="cell" data-label="Korean">가림</td><td role="cell" data-label="Meaning here">Removing the content of an event while keeping its envelope, hash and signatures valid.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">transaction</td><td role="cell" data-label="Korean">묶음</td><td role="cell" data-label="Meaning here">One <code>PUT send/{txnId}</code> request carrying events and ephemeral signals.</td></tr>
+<tr role="row"><td role="cell" data-label="Term">badge</td><td role="cell" data-label="Korean">배지</td><td role="cell" data-label="Meaning here">How a principal was verified: <code>verified</code>, <code>card-only</code> or <code>local</code>.</td></tr>
 </tbody></table></div>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/" rel="prev"><span class="pl">Previous</span><span class="pt">00. Overview</span></a>
       <a class="next" href="/spec/identifiers/" rel="next"><span class="pl">Next</span><span class="pt">02. Identifiers</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/01-terminology.md"><code>spec/01-terminology.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/01-terminology.md"><code>spec/01-terminology.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -146,9 +148,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

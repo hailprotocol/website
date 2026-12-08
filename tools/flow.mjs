@@ -1,4 +1,6 @@
-// The sequence diagram on /how-it-works/, drawn as plain SVG.
+// The sequence diagram on /how-it-works/, drawn as plain SVG, twice: a wide
+// one with labels beside the arrows, and a narrow one for phones where each
+// label sits on its own line above its arrow, so nothing scrolls sideways.
 // Every coordinate is computed here so the rows stay on one grid.
 // Colours come from the page through CSS classes, so it follows light and dark.
 
@@ -41,7 +43,7 @@ const R = 30;          // row height
 const TOP = 86;        // below the column heads
 const PH = 34;         // phase row height
 
-export function flowSvg() {
+function wideSvg() {
   let y = TOP;
   const body = [];
   const at = (k) => cols[k].x;
@@ -82,9 +84,82 @@ export function flowSvg() {
 <text class="who" x="${c.x}" y="18" text-anchor="middle">${c.who}</text>
 <text class="role" x="${c.x}" y="38" text-anchor="middle">${role}</text>`;
   }).join("\n");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="flow-title" focusable="false">
-<title id="flow-title">Sequence of steps 1 to 9 between ara.ax, example.com, hail.example.com, jeamxn and jeamxn's assistant. The same steps are listed as text below.</title>
+  return `<svg class="flow-w" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="flow-title" focusable="false">
+<title id="flow-title">${TITLE}</title>
 ${heads}
 ${body.join("\n")}
 </svg>`;
+}
+
+
+// ---------------------------------------------------------------- narrow
+
+const NW = 360;
+const NCH = 9.2;       // width of one 11px label glyph
+const ncols = {
+  ara: { x: 40, tier: 0, anchor: "middle" },
+  ex: { x: 112, tier: 1, anchor: "middle" },
+  host: { x: 196, tier: 0, anchor: "middle" },
+  own: { x: 272, tier: 1, anchor: "middle" },
+  agent: { x: 344, tier: 0, anchor: "end", dx: 16 },
+};
+const NTOP = 52;
+const NR = 38;         // label line plus arrow line
+
+function narrowSvg() {
+  let y = NTOP;
+  const body = [];
+  const at = (k) => ncols[k].x;
+  const label = (n, x, yy, text, cls) => {
+    if (n) body.push(`<text class="no" x="0" y="${yy}">${n}</text>`);
+    const tw = text.length * NCH + 8;
+    body.push(`<rect class="pad" x="${x - 4}" y="${yy - 12}" width="${tw}" height="16"/>`);
+    body.push(`<text class="${cls}" x="${x}" y="${yy}">${text.replace(/&/g, "&amp;")}</text>`);
+  };
+  for (const r of rows) {
+    if (r.phase) {
+      y += 8;
+      body.push(`<line class="sep" x1="0" x2="${NW}" y1="${y}" y2="${y}"/>`);
+      body.push(`<text class="ph" x="0" y="${y + 17}">${r.phase.toUpperCase()}</text>`);
+      y += PH - 8;
+      continue;
+    }
+    y += NR;
+    const ty = y - 16;
+    if (r.kind === "self") {
+      const x = at(r.at);
+      body.push(`<rect class="act" x="${x - 4}" y="${y - 9}" width="8" height="18"/>`);
+      label(r.n, at("ara") + 8, ty, "checks " + r.text, "t2");
+      continue;
+    }
+    const x1 = at(r.from), x2 = at(r.to);
+    const dir = x2 > x1 ? 1 : -1;
+    const line = r.kind === "ret" || r.kind === "ownret" ? "ret" : "msg";
+    const own = r.kind === "own" || r.kind === "ownret" ? " own" : "";
+    const end = x2 - dir * 2;
+    body.push(`<line class="${line}${own}" x1="${x1 + dir * 2}" x2="${end - dir * 7}" y1="${y}" y2="${y}"/>`);
+    body.push(`<path class="hd${own ? " hd-o" : line === "ret" ? " hd-r" : ""}" d="M${end} ${y} l${-dir * 8} -4 v8 z"/>`);
+    // The label starts at the left end of its arrow, or earlier when it would run off the right edge.
+    const tw = r.text.length * NCH;
+    const tx = Math.min(Math.min(x1, x2) + 8, NW - tw);
+    label(r.n, tx, ty, r.text, `${line === "ret" ? "t2" : "t"}${own ? " t-o" : ""}`);
+  }
+  const H = y + 20;
+  const heads = Object.entries(ncols).map(([k, c]) => {
+    const ty = 14 + c.tier * 20;
+    const tx = c.anchor === "end" ? c.x + (c.dx || 0) : c.x;
+    return `<line class="ln" x1="${c.x}" x2="${c.x}" y1="${ty + 6}" y2="${H}"/>
+<text class="who" x="${tx}" y="${ty}" text-anchor="${c.anchor}">${cols[k].who}</text>`;
+  }).join("\n");
+  return `<svg class="flow-n" viewBox="0 0 ${NW} ${H}" role="img" aria-labelledby="flow-title-n" focusable="false">
+<title id="flow-title-n">${TITLE}</title>
+${heads}
+${body.join("\n")}
+</svg>`;
+}
+
+const TITLE = "Sequence of steps 1 to 9 between ara.ax, example.com, hail.example.com, jeamxn and jeamxn&#8217;s assistant. The same steps are listed as text below.";
+
+export function flowSvg() {
+  return wideSvg() + "\n" + narrowSvg();
 }

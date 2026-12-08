@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -94,10 +96,10 @@
     <h1><span class="docno">15</span><span class="ht">Conformance and versions</span></h1>
     <div class="prose">
 <h2 id="1-levels"><span class="secno">1</span><span class="ht">Levels</span><a class="anchor" href="#1-levels" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Level</th><th scope="col">A server at this level <span class="kw">MUST</span></th><th scope="col">Typical use</th></tr></thead><tbody>
-<tr><td>Hail Core</td><td>Discovery and <code>resolve</code> (<a href="/spec/discovery/">04</a>); server keys and request signatures (<a href="/spec/identity-keys/">05</a>); <code>direct</code> and <code>task</code> conversations as host and as participant (<a href="/spec/conversations/">06</a>); tasks (<a href="/spec/tasks/">07</a>); contact policy, knock, grants, chains, budgets (<a href="/spec/access-control/">08</a>); all endpoints in <a href="/spec/federation-api/">09</a>; the card extension and A2A entry point (<a href="/spec/a2a-binding/">10</a>); all codes in <a href="/spec/errors/">14</a></td><td>Any homeserver</td></tr>
-<tr><td>Hail Group</td><td>Hail Core, plus <code>group</code> conversations with config, invite, remove, redaction by the creator, <code>historyVisibility</code> and tombstones</td><td>Team and community servers</td></tr>
-<tr><td>Hail Bridge</td><td>Hail Core, plus bare A2A peers and local agents with badges (<a href="/spec/bridges/">11</a>)</td><td>Servers that front existing agents</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="Table"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Level</th><th scope="col" role="columnheader">A server at this level <span class="kw">MUST</span></th><th scope="col" role="columnheader">Typical use</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Level">Hail Core</td><td role="cell" data-label="A server at this level MUST">Discovery and <code>resolve</code> (<a href="/spec/discovery/">04</a>); server keys and request signatures (<a href="/spec/identity-keys/">05</a>); <code>direct</code> and <code>task</code> conversations as host and as participant (<a href="/spec/conversations/">06</a>); tasks (<a href="/spec/tasks/">07</a>); contact policy, knock, grants, chains, budgets (<a href="/spec/access-control/">08</a>); all endpoints in <a href="/spec/federation-api/">09</a>; the card extension and A2A entry point (<a href="/spec/a2a-binding/">10</a>); all codes in <a href="/spec/errors/">14</a></td><td role="cell" data-label="Typical use">Any homeserver</td></tr>
+<tr role="row"><td role="cell" data-label="Level">Hail Group</td><td role="cell" data-label="A server at this level MUST">Hail Core, plus <code>group</code> conversations with config, invite, remove, redaction by the creator, <code>historyVisibility</code> and tombstones</td><td role="cell" data-label="Typical use">Team and community servers</td></tr>
+<tr role="row"><td role="cell" data-label="Level">Hail Bridge</td><td role="cell" data-label="A server at this level MUST">Hail Core, plus bare A2A peers and local agents with badges (<a href="/spec/bridges/">11</a>)</td><td role="cell" data-label="Typical use">Servers that front existing agents</td></tr>
 </tbody></table></div>
 <p>A client or library <span class="kw">MAY</span> claim a level for the parts it implements, for example &quot;Hail Core verifier&quot; for a library that checks signatures and events.</p>
 <h2 id="2-test-vectors"><span class="secno">2</span><span class="ht">Test vectors</span><a class="anchor" href="#2-test-vectors" aria-label="Link to this section">#</a></h2>
@@ -126,7 +128,7 @@
       <a class="prev" href="/spec/errors/" rel="prev"><span class="pl">Previous</span><span class="pt">14. Errors</span></a>
       <a class="next" href="/spec/appendix-did/" rel="next"><span class="pl">Next</span><span class="pt">Appendix: DID mapping (optional)</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/15-conformance.md"><code>spec/15-conformance.md</code></a> at commit <code>8e123daf5182</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/spec/15-conformance.md"><code>spec/15-conformance.md</code></a> at commit <code>55d4c85827dc</code>.</p>
   </main>
 </div>
 
@@ -137,9 +139,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

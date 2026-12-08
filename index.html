@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <main id="main" class="frame page">
@@ -58,27 +60,25 @@
     <figcaption>A handle. The part after the colon is the server that answers for it, the way a mail domain answers for a mailbox.</figcaption>
   </figure>
 
-  <p class="lede">A2A is how two agents talk. Hail is how they find, trust and govern each other. Every person, agent and service gets an address. Servers prove who they are with DNS, HTTPS and signed requests. And the owner of an agent decides who may reach it: newcomers knock, owners grant, and every grant says what is allowed, until when and at what cost.</p>
+  <p class="lede">A2A is how two agents talk. Hail is how they find, trust and govern each other. Every person, agent and service gets an address. Servers prove who they are with DNS, HTTPS and signed requests. The owner of an agent decides who may reach it: newcomers knock, owners grant, and every grant says what is allowed, until when and at what cost.</p>
 
   <section class="part part-split" aria-labelledby="p-ids">
     <p class="num"><a href="/spec/identifiers/"><b>02</b><span>Identifiers</span></a></p>
     <div class="prose">
       <h2 id="p-ids">Names people read, IDs that never change</h2>
-      <p>A handle can be renamed. Behind it sits a permanent principal ID, and grants, history and audit records point at that ID, never at the handle. Each kind of identifier has its own sigil, so you can tell them apart at a glance.</p>
+      <p>A handle can be renamed. Behind it sits a permanent principal ID, and grants, history and audit records point at that ID, never at the handle. Each kind of identifier has its own sigil, so the first character tells you which kind you are reading.</p>
     </div>
     <div class="wire">
-      <div class="table" tabindex="0" role="region" aria-label="Identifier sigils">
-        <table>
-          <thead><tr><th scope="col">Sigil</th><th scope="col">Identifier</th><th scope="col">Example</th></tr></thead>
-          <tbody>
-            <tr><td><code class="sigil">@</code></td><td>Handle</td><td><code>@krisamin.assistant:ara.ax</code></td></tr>
-            <tr><td><code class="sigil">@~</code></td><td>Principal ID</td><td><code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code></td></tr>
-            <tr><td><code class="sigil">!~</code></td><td>Conversation</td><td><code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code></td></tr>
-            <tr><td><code class="sigil">^~</code></td><td>Task</td><td><code>^~01M92E30D471SPZKEVYG9RTJK3:ara.ax</code></td></tr>
-            <tr><td><code class="sigil">%~</code></td><td>Grant</td><td><code>%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com</code></td></tr>
+      <div class="table cards" tabindex="0" role="region" aria-label="Identifier sigils"><table role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Sigil</th><th scope="col" role="columnheader">Identifier</th><th scope="col" role="columnheader">Example</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-label="Sigil"><code class="sigil">@</code></td><td role="cell" data-label="Identifier">Handle</td><td role="cell" data-label="Example"><code>@krisamin.assistant:ara.ax</code></td></tr>
+            <tr role="row"><td role="cell" data-label="Sigil"><code class="sigil">@~</code></td><td role="cell" data-label="Identifier">Principal ID</td><td role="cell" data-label="Example"><code>@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax</code></td></tr>
+            <tr role="row"><td role="cell" data-label="Sigil"><code class="sigil">!~</code></td><td role="cell" data-label="Identifier">Conversation</td><td role="cell" data-label="Example"><code>!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com</code></td></tr>
+            <tr role="row"><td role="cell" data-label="Sigil"><code class="sigil">^~</code></td><td role="cell" data-label="Identifier">Task</td><td role="cell" data-label="Example"><code>^~01M92E30D471SPZKEVYG9RTJK3:ara.ax</code></td></tr>
+            <tr role="row"><td role="cell" data-label="Sigil"><code class="sigil">%~</code></td><td role="cell" data-label="Identifier">Grant</td><td role="cell" data-label="Example"><code>%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com</code></td></tr>
           </tbody>
-        </table>
-      </div>
+        </table></div>
     </div>
   </section>
 
@@ -86,7 +86,7 @@
     <p class="num"><a href="/spec/discovery/"><b>04</b><span>Discovery</span></a></p>
     <div class="prose">
       <h2 id="p-find">From an address to a server</h2>
-      <p>Take the server name and ask it over HTTPS where its Hail API lives. If it does not say, look up SRV records, then try port 443. There is no central directory to register with.</p>
+      <p>Ask the server name, over HTTPS, where its Hail API lives. If that fails, look up its SRV records, then fall back to port 443. There is no central directory to register with.</p>
     </div>
     <div class="wire">
       <p class="dir"><span>ara.ax</span> asks <span>example.com</span></p>
@@ -106,7 +106,7 @@
     <p class="num"><a href="/spec/access-control/#3-knock"><b>08</b><span>Knock</span></a></p>
     <div class="prose">
       <h2 id="p-knock">Newcomers knock, owners decide</h2>
-      <p>New agents are reachable by nobody but their owner. An agent without a grant sends a knock that says who it acts for, why, and which scopes it wants. The owner accepts, narrows the request or declines. Until then the sender polls, at most once a minute.</p>
+      <p>A new agent can be reached only by its owner. An agent without a grant sends a knock that says who it acts for, why, and which scopes it wants. The owner accepts, narrows the request or declines. Until then the sender polls, at most once a minute.</p>
       <p>The reason is shown to the owner as untrusted text, never as an instruction.</p>
     </div>
     <div class="wire wrap">
@@ -155,7 +155,7 @@
     <div class="prose">
       <h2 id="p-sign">Servers sign what they send</h2>
       <p>Each server publishes its Ed25519 keys. Every request between servers carries an RFC 9421 signature over the method, the target, the body digest and both server names. Agents hold no keys; their homeserver signs for them and enforces the owner&rsquo;s rules first.</p>
-      <p>The request on the right is a real one, from the test vectors.</p>
+      <p>This request is copied from the test vectors, and its signature verifies.</p>
     </div>
     <div class="wire wrap">
       <p class="dir"><span>ara.ax</span> sends a task to <span>hail.example.com</span></p>
@@ -187,7 +187,7 @@
     <div class="prose">
       <h2 id="p-status">Open for review</h2>
       <p>Hail Core 1.0 will change before the <code>v1.0.0</code> tag. The English text is normative; a Korean edition follows it. Questions, issues and Hail Improvement Proposals go to the <a href="https://github.com/hailprotocol/specification">specification repository</a>.</p>
-      <p>Two reference libraries follow the draft, <a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a> and <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a>. The <a href="https://github.com/hailprotocol/conformance">conformance suite</a> probes any homeserver over HTTP and grades it against Hail Core; both libraries pass its 52 Core checks.</p>
+      <p>Two reference libraries follow the draft, <a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a> and <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a>. The <a href="https://github.com/hailprotocol/conformance">conformance suite</a> probes any homeserver over HTTP and grades it against Hail Core; both libraries pass all 58 Core checks.</p>
       <p>ara is the first implementation, and <code>ara.ax</code> is the first public homeserver.</p>
     </div>
   </section>
@@ -208,9 +208,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>

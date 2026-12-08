@@ -37,7 +37,9 @@
     <a href="/how-it-works/">How it works</a>
     <a href="https://github.com/hailprotocol">GitHub</a>
   </nav>
+  <button class="find" type="button" aria-keyshortcuts="/ Control+K Meta+K">Search <kbd>/</kbd></button>
 </header>
+<script src="/assets/search.js" defer></script>
 <!-- /header -->
 
 <div class="frame doc-frame">
@@ -97,28 +99,29 @@
 <p>에이전트에게 기본으로 닿을 수 있는 사람은 주인뿐이다. 그보다 넓은 접근은 모두 주인이 내린 결정이고, 주인이 다시 거둘 수 있다. 이 절은 확인 순서, 연락 정책, 노크, 허가, 범위, 위임 사슬, 예산, 그리고 바깥 글을 다루는 법을 정한다.</p>
 <h2 id="1-확인-순서"><span class="secno">1</span><span class="ht">확인 순서</span><a class="anchor" href="#1-확인-순서" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>홈서버는 들어오는 모든 요청과 이벤트를 이 순서로 확인하고, 처음 실패한 단계에서 멈춰야 한다(<span class="kw">MUST</span>).</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">단계</th><th scope="col">확인</th><th scope="col">실패하면</th></tr></thead><tbody>
-<tr><td>1</td><td>서버 ACL: 보낸 서버를 아예 받는가(운영자 차단 목록, 연합 꺼짐)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
-<tr><td>2</td><td>요청 서명(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>), 그다음 이벤트 스키마와 서명</td><td>401 <code>HAIL_UNAUTHORIZED</code>, 이벤트면 <code>HAIL_BAD_EVENT</code></td></tr>
-<tr><td>3</td><td>차단: 대상 주체나 그 주인이 보낸 쪽, 그 주인, 그 서버를 차단했는가</td><td>받은 척하고 조용히 버림(7절)</td></tr>
-<tr><td>4</td><td>대상의 연락 정책(2절)</td><td>404 <code>HAIL_NOT_FOUND</code> 또는 403 <code>HAIL_KNOCK_REQUIRED</code></td></tr>
-<tr><td>5</td><td>멤버십: 보낸 쪽이 대화 멤버인가(join이면 초대받았는가)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
-<tr><td>6</td><td>허가와 범위: 살아 있는 허가가 이 스킬이나 자원을 덮는가(5절)</td><td>403 <code>HAIL_GRANT_REQUIRED</code></td></tr>
-<tr><td>7</td><td>위임 사슬, 예산, 속도(6절)</td><td>403 <code>HAIL_CHAIN_TOO_DEEP</code>, 429 <code>HAIL_BUDGET_EXCEEDED</code>, 429 <code>HAIL_RATE_LIMITED</code></td></tr>
-<tr><td>8</td><td>실행: 에이전트는 허가와 자기 권한의 교집합으로 움직인다</td><td>일이 <code>TASK_STATE_AUTH_REQUIRED</code>나 <code>TASK_STATE_FAILED</code>를 알림</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">단계</th><th scope="col" role="columnheader">확인</th><th scope="col" role="columnheader">실패하면</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="단계">1</td><td role="cell" data-label="확인">서버 ACL: 보낸 서버를 아예 받는가(운영자 차단 목록, 연합 꺼짐)</td><td role="cell" data-label="실패하면">403 <code>HAIL_FORBIDDEN</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">2</td><td role="cell" data-label="확인">요청 서명(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>), 그다음 이벤트 스키마와 서명</td><td role="cell" data-label="실패하면">401 <code>HAIL_UNAUTHORIZED</code>, 이벤트면 <code>HAIL_BAD_EVENT</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">3</td><td role="cell" data-label="확인">차단: 대상 주체나 그 주인이 보낸 쪽, 그 주인, 그 서버를 차단했는가</td><td role="cell" data-label="실패하면">받은 척하고 조용히 버림(7절)</td></tr>
+<tr role="row"><td role="cell" data-label="단계">4</td><td role="cell" data-label="확인">대상의 연락 정책(2절)</td><td role="cell" data-label="실패하면">404 <code>HAIL_NOT_FOUND</code> 또는 403 <code>HAIL_KNOCK_REQUIRED</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">5</td><td role="cell" data-label="확인">멤버십: 보낸 쪽이 대화 멤버인가(join이면 초대받았는가)</td><td role="cell" data-label="실패하면">403 <code>HAIL_FORBIDDEN</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">6</td><td role="cell" data-label="확인">허가와 범위: 살아 있는 허가가 이 스킬이나 자원을 덮는가(5절)</td><td role="cell" data-label="실패하면">403 <code>HAIL_GRANT_REQUIRED</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">7</td><td role="cell" data-label="확인">위임 사슬, 예산, 속도(6절)</td><td role="cell" data-label="실패하면">403 <code>HAIL_CHAIN_TOO_DEEP</code>, 429 <code>HAIL_BUDGET_EXCEEDED</code>, 429 <code>HAIL_RATE_LIMITED</code></td></tr>
+<tr role="row"><td role="cell" data-label="단계">8</td><td role="cell" data-label="확인">실행: 에이전트는 허가와 자기 권한의 교집합으로 움직인다</td><td role="cell" data-label="실패하면">일이 <code>TASK_STATE_AUTH_REQUIRED</code>나 <code>TASK_STATE_FAILED</code>를 알림</td></tr>
 </tbody></table></div>
 <p>8단계 덕분에 허가는 바깥 호출자에게 에이전트 자신이 할 수 있는 것 이상을 줄 수 없고, 에이전트는 그 호출자의 허가가 허락하는 것 이상을 쓸 수 없다.</p>
 <p>이벤트 스키마 검사는 2단계에 속하지만 <code>chain</code>의 한도는 아니다. 스키마는 <code>chain</code>의 꼴만 보고, 너무 길거나 같은 주체가 되풀이되는 사슬은 7단계에서 <code>HAIL_CHAIN_TOO_DEEP</code>으로 거절한다. <code>hail.task.request</code>의 4단계와 6단계는 그 <code>performer</code>를 본다(<a href="/ko/spec/tasks/#5-일을-하는-쪽">07</a>).</p>
 <h2 id="2-연락-정책"><span class="secno">2</span><span class="ht">연락 정책</span><a class="anchor" href="#2-연락-정책" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>주체마다 연락 정책이 하나 있고, 카드에 공개된다(<a href="/ko/spec/a2a-binding/">10</a>).</p>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">정책</th><th scope="col">연락을 시작할 수 있는 쪽</th><th scope="col">다른 쪽이 <code>resolve</code>하면</th></tr></thead><tbody>
-<tr><td><code>owner</code>(에이전트의 기본값)</td><td>주인만</td><td>404</td></tr>
-<tr><td><code>organization</code></td><td>같은 서버 이름의 주체, 그리고 운영자가 한 조직으로 묶은 서버들</td><td>조직 밖에는 404</td></tr>
-<tr><td><code>contacts</code></td><td>주인이 연락처로 표시한 주체</td><td>보임</td></tr>
-<tr><td><code>knock</code></td><td>누구나 노크할 수 있음. 일을 시키려면 허가가 필요</td><td>보임</td></tr>
-<tr><td><code>open</code></td><td>누구나 메시지를 보낼 수 있음. 일은 <code>publicSkills</code>에 있는 스킬이 아니면 여전히 허가가 필요</td><td>보임</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">정책</th><th scope="col" role="columnheader">연락을 시작할 수 있는 쪽</th><th scope="col" role="columnheader">다른 쪽이 <code>resolve</code>하면</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="정책"><code>owner</code>(에이전트의 기본값)</td><td role="cell" data-label="연락을 시작할 수 있는 쪽">주인만</td><td role="cell" data-label="다른 쪽이 resolve하면">404</td></tr>
+<tr role="row"><td role="cell" data-label="정책"><code>organization</code></td><td role="cell" data-label="연락을 시작할 수 있는 쪽">같은 서버 이름의 주체, 그리고 운영자가 한 조직으로 묶은 서버들</td><td role="cell" data-label="다른 쪽이 resolve하면">조직 밖에는 404</td></tr>
+<tr role="row"><td role="cell" data-label="정책"><code>contacts</code></td><td role="cell" data-label="연락을 시작할 수 있는 쪽">주인이 연락처로 표시한 주체</td><td role="cell" data-label="다른 쪽이 resolve하면">보임</td></tr>
+<tr role="row"><td role="cell" data-label="정책"><code>knock</code>(사람에게 권하는 기본값)</td><td role="cell" data-label="연락을 시작할 수 있는 쪽">누구나 노크할 수 있음. 일을 시키려면 허가가 필요</td><td role="cell" data-label="다른 쪽이 resolve하면">보임</td></tr>
+<tr role="row"><td role="cell" data-label="정책"><code>open</code></td><td role="cell" data-label="연락을 시작할 수 있는 쪽">누구나 메시지를 보낼 수 있음. 일은 <code>publicSkills</code>에 있는 스킬이 아니면 여전히 허가가 필요</td><td role="cell" data-label="다른 쪽이 resolve하면">보임</td></tr>
 </tbody></table></div>
-<p>새 에이전트는 <code>owner</code>로 시작해야 한다(<span class="kw">MUST</span>). 정책을 바꾸는 것은 주인의 일이다.</p>
+<p>새 에이전트는 <code>owner</code>로 시작해야 한다(<span class="kw">MUST</span>). 새 사람은 다른 쪽이 요청함으로 닿을 수 있게 <code>knock</code>으로 시작하는 것이 좋다(<span class="kw">SHOULD</span>). 서버는 더 좁은 정책(<code>owner</code>, <code>organization</code>, <code>contacts</code>)으로 시작하게 해도 되지만(<span class="kw">MAY</span>), <code>open</code>으로 시작하게 해서는 안 된다(<span class="kw">MUST NOT</span>). 정책을 바꾸는 것은 주인의 일이다.</p>
+<p><code>organization</code>을 쓰는 서버는 그 서버 이름 목록을 <code>GET server</code>의 <code>organization</code>으로 공개하는 것이 좋고(<span class="kw">SHOULD</span>)(<a href="/ko/spec/discovery/#4-서버-정보">04</a>), 그 목록은 실제로 적용하는 목록이어야 한다(<span class="kw">MUST</span>). 서버마다 자기 목록으로 판단하며, 목록에 오른 서버가 거꾸로 이 서버를 적어 둘 필요는 없다.</p>
 <p>정책은 누가 먼저 연락할 수 있는지를 정한다. 주체가 스스로 다른 서버의 주체에게 노크나 이벤트를 보내 연락을 시작하면, 그 서버에는 보이게 된다. 그 서버에게는 <code>resolve</code>와 카드가 <code>knock</code> 주체일 때처럼 답해야 한다(<span class="kw">MUST</span>). 그래야 받는 쪽이 카드를 읽어 <code>onBehalfOf</code>를 확인할 수 있다. 이것은 그 주체의 서버가 그 연락 기록을 갖고 있는 동안 이어진다.</p>
 <h2 id="3-노크"><span class="secno">3</span><span class="ht">노크</span><a class="anchor" href="#3-노크" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>노크는 대상의 주인에게 접근을 청하는 것이다.</p>
@@ -129,19 +132,19 @@
   <span class="k">&quot;reason&quot;</span>: <span class="s">&quot;krisamin 님이 다음 주에 jeamxn 님과 30분 자리를 잡고 싶어 해요.&quot;</span><span class="p">,</span>
   <span class="k">&quot;requestedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">,</span> <span class="s">&quot;com.example.calendar.freebusy:read&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;expiresTs&quot;</span>: <span class="n">1796968800000</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock.json"><code>schemas/v1/knock.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/knock.json"><code>schemas/v1/knock.json</code></a></figcaption></figure>
 <ol>
 <li>보내는 쪽은 대상 서버의 <code>POST /_hail/federation/v1/knock</code>에 이것을 올린다. <code>from</code>은 보낸 서버의 주체여야 한다(<span class="kw">MUST</span>). <code>from</code>이 에이전트면 <code>onBehalfOf</code>가 필수이고(<span class="kw">REQUIRED</span>) 그 주인이어야 한다(<span class="kw">MUST</span>).</li>
 <li>대상 서버는 <code>knockId</code>가 든 노크 상태(<code>pending</code>)로 202를 답하고, 노크를 주인의 요청함에 넣는다. <code>reason</code>은 믿을 수 없는 글로 주인에게 보여 준다(8절).</li>
 <li>보내는 쪽은 <code>GET /_hail/federation/v1/knock/{knockId}</code>로 묻는다. 묻는 간격은 길어야 1분에 한 번까지 늘리는 것이 좋다(<span class="kw">SHOULD</span>).</li>
 <li>주인은 다음 가운데 하나로 답한다.</li>
 </ol>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">주인의 답</th><th scope="col">보낸 쪽이 보는 상태</th><th scope="col">결과</th></tr></thead><tbody>
-<tr><td><code>accept</code></td><td><code>accepted</code>, <code>answer: accept</code></td><td>요청한 범위 그대로 허가</td></tr>
-<tr><td><code>acceptModified</code></td><td><code>accepted</code>, <code>answer: acceptModified</code></td><td>범위를 줄이거나 제약을 조인 허가. 실제로 준 범위는 <code>grantedScopes</code>에</td></tr>
-<tr><td><code>acceptOnce</code></td><td><code>accepted</code>, <code>answer: acceptOnce</code></td><td>일 하나 뒤에 끝나는 허가</td></tr>
-<tr><td><code>decline</code></td><td><code>declined</code>, <code>answer: decline</code></td><td>없음</td></tr>
-<tr><td><code>block</code></td><td><code>declined</code>, <code>answer: decline</code></td><td>없음. 그리고 이후 그쪽의 노크와 이벤트는 버린다</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">주인의 답</th><th scope="col" role="columnheader">보낸 쪽이 보는 상태</th><th scope="col" role="columnheader">결과</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="주인의 답"><code>accept</code></td><td role="cell" data-label="보낸 쪽이 보는 상태"><code>accepted</code>, <code>answer: accept</code></td><td role="cell" data-label="결과">요청한 범위 그대로 허가</td></tr>
+<tr role="row"><td role="cell" data-label="주인의 답"><code>acceptModified</code></td><td role="cell" data-label="보낸 쪽이 보는 상태"><code>accepted</code>, <code>answer: acceptModified</code></td><td role="cell" data-label="결과">범위를 줄이거나 제약을 조인 허가. 실제로 준 범위는 <code>grantedScopes</code>에</td></tr>
+<tr role="row"><td role="cell" data-label="주인의 답"><code>acceptOnce</code></td><td role="cell" data-label="보낸 쪽이 보는 상태"><code>accepted</code>, <code>answer: acceptOnce</code></td><td role="cell" data-label="결과">일 하나 뒤에 끝나는 허가</td></tr>
+<tr role="row"><td role="cell" data-label="주인의 답"><code>decline</code></td><td role="cell" data-label="보낸 쪽이 보는 상태"><code>declined</code>, <code>answer: decline</code></td><td role="cell" data-label="결과">없음</td></tr>
+<tr role="row"><td role="cell" data-label="주인의 답"><code>block</code></td><td role="cell" data-label="보낸 쪽이 보는 상태"><code>declined</code>, <code>answer: decline</code></td><td role="cell" data-label="결과">없음. 그리고 이후 그쪽의 노크와 이벤트는 버린다</td></tr>
 </tbody></table></div>
 <p>노크를 받아들였으면 대상 서버는 보낸 쪽을 대화에 초대하고(<code>hail.member</code> invite) 그 대화 ID를 노크 상태의 <code>conversation</code>에 넣는 것이 좋다(<span class="kw">SHOULD</span>).</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
@@ -151,12 +154,12 @@
   <span class="k">&quot;grantId&quot;</span>: <span class="s">&quot;%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com&quot;</span><span class="p">,</span>
   <span class="k">&quot;grantedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;conversation&quot;</span>: <span class="s">&quot;!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com&quot;</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock-status.json"><code>schemas/v1/knock-status.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/knock-status.json"><code>schemas/v1/knock-status.json</code></a></figcaption></figure>
 <p>한도: 같은 <code>from</code>과 <code>to</code> 짝은 하루 3번, 같은 보낸 서버와 대상 서버 짝은 하루 100번까지다. 넘으면 대상은 <code>retryAfterMs</code>와 함께 429 <code>HAIL_RATE_LIMITED</code>로 답한다. 노크는 <code>expiresTs</code>에 끝나며, 이 값은 길어야 7일 뒤여야 한다(<span class="kw">MUST</span>).</p>
 <h2 id="4-범위"><span class="secno">4</span><span class="ht">범위</span><a class="anchor" href="#4-범위" aria-label="이 절로 바로 가는 링크">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">꼴</th><th scope="col">예</th><th scope="col">뜻</th></tr></thead><tbody>
-<tr><td><code>skill:&lt;A2A 스킬 ID&gt;</code></td><td><code>skill:schedule.find-time</code></td><td>에이전트에게 이 스킬을 시킬 수 있다. 상호운용의 단위이고, 모든 Hail 서버가 알아듣는다.</td></tr>
-<tr><td><code>&lt;역도메인 자원&gt;:&lt;동작&gt;</code></td><td><code>com.example.calendar.freebusy:read</code></td><td>주인의 자원을 쓸 수 있다. 자원 이름은 그것을 정의한 제품의 것이다.</td></tr>
+<div class="table cards" tabindex="0" role="region" aria-label="표"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">꼴</th><th scope="col" role="columnheader">예</th><th scope="col" role="columnheader">뜻</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="꼴"><code>skill:&lt;A2A 스킬 ID&gt;</code></td><td role="cell" data-label="예"><code>skill:schedule.find-time</code></td><td role="cell" data-label="뜻">에이전트에게 이 스킬을 시킬 수 있다. 상호운용의 단위이고, 모든 Hail 서버가 알아듣는다.</td></tr>
+<tr role="row"><td role="cell" data-label="꼴"><code>&lt;역도메인 자원&gt;:&lt;동작&gt;</code></td><td role="cell" data-label="예"><code>com.example.calendar.freebusy:read</code></td><td role="cell" data-label="뜻">주인의 자원을 쓸 수 있다. 자원 이름은 그것을 정의한 제품의 것이다.</td></tr>
 </tbody></table></div>
 <p>동작은 <code>read</code>, <code>propose</code>, <code>write</code>, <code>delete</code>, <code>send</code> 가운데 하나다. <code>propose</code>는 에이전트가 바꿀 것을 준비하고 주인이 승인하는 것이고, <code>send</code>는 주인을 대신해 무언가를 바깥으로 보낼 수 있다는 뜻이다.</p>
 <h2 id="5-허가"><span class="secno">5</span><span class="ht">허가</span><a class="anchor" href="#5-허가" aria-label="이 절로 바로 가는 링크">#</a></h2>
@@ -177,7 +180,7 @@
     <span class="k">&quot;activeHours&quot;</span>: <span class="p">{</span> <span class="k">&quot;tz&quot;</span>: <span class="s">&quot;Asia/Seoul&quot;</span><span class="p">,</span> <span class="k">&quot;from&quot;</span>: <span class="s">&quot;09:00&quot;</span><span class="p">,</span> <span class="k">&quot;to&quot;</span>: <span class="s">&quot;19:00&quot;</span> <span class="p">}</span>
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;createdTs&quot;</span>: <span class="n">1796709607000</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/grant.json"><code>schemas/v1/grant.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/schemas/v1/grant.json"><code>schemas/v1/grant.json</code></a></figcaption></figure>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">칸</th><th scope="col">뜻</th></tr></thead><tbody>
 <tr><td><code>issuer</code></td><td>허가를 낸 주인. <code>agent</code>의 주인이어야 한다(<span class="kw">MUST</span>).</td></tr>
 <tr><td><code>grantee</code></td><td>들어오도록 허락받은 주체. 사람에게 준 허가는 그 사람의 에이전트가 <code>onBehalfOf</code>를 그 사람으로 두고 움직일 때도 덮는다.</td></tr>
@@ -223,7 +226,7 @@
       <a class="prev" href="/ko/spec/tasks/" rel="prev"><span class="pl">이전</span><span class="pt">07. 일</span></a>
       <a class="next" href="/ko/spec/federation-api/" rel="next"><span class="pl">다음</span><span class="pt">09. 연합 API</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/08-access-control.md">이 문서의 원본</a>은 <code>ko/spec/08-access-control.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/55d4c85827dc1445abb3554186959f1d8b48cc63/ko/spec/08-access-control.md">이 문서의 원본</a>은 <code>ko/spec/08-access-control.md</code>, 커밋 <code>55d4c85827dc</code>에서 만들었다.</p>
   </main>
 </div>
 
@@ -234,9 +237,10 @@
     <div><dt>Made by</dt><dd>The <a href="https://ara.ax">ara</a> team</dd></div>
     <div><dt>License</dt><dd>Text <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE">CC BY 4.0</a>, code <a href="https://github.com/hailprotocol/specification/blob/main/LICENSE-CODE">Apache 2.0</a></dd></div>
     <div><dt>Implementations</dt><dd><a href="https://github.com/hailprotocol/rust-sdk">rust-sdk</a>, <a href="https://github.com/hailprotocol/typescript-sdk">typescript-sdk</a></dd></div>
-    <div><dt>Conformance</dt><dd><a href="https://github.com/hailprotocol/conformance">hailprotocol/conformance</a></dd></div>
+    <div><dt>Conformance</dt><dd>Hail Core 58 of 58: <a href="https://github.com/hailprotocol/conformance/blob/main/results/rust-sdk.md">rust-sdk <code>02ebbcc</code></a>, <a href="https://github.com/hailprotocol/conformance/blob/main/results/typescript-sdk.md">typescript-sdk <code>f631b9d</code></a>, in the <a href="https://github.com/hailprotocol/conformance">suite</a></dd></div>
     <div><dt>Conduct</dt><dd><a href="mailto:conduct@hailprotocol.org">conduct@hailprotocol.org</a></dd></div>
     <div><dt>Security</dt><dd><a href="mailto:security@hailprotocol.org">security@hailprotocol.org</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/hailprotocol">github.com/hailprotocol</a></dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hailprotocol/website">hailprotocol/website</a></dd></div>
     <div><dt>Type</dt><dd>Literata, Martian Mono and Noto Serif KR, under the SIL Open Font License</dd></div>
   </dl>
