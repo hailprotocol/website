@@ -248,7 +248,7 @@ ${alt.map((a) => `<link rel="alternate" hreflang="${a.lang}" href="https://hailp
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
-${lang === "ko" ? '<link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>\n' : ""}<link rel="stylesheet" href="/assets/site.css">
+${lang === "ko" ? '<link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>\n' : ""}<link rel="stylesheet" href="/assets/site.css">
 </head>`;
 }
 
