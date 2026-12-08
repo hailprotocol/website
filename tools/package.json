@@ -1,0 +1,11 @@
+{
+  "name": "hailprotocol-website-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "spec": "node build-spec.mjs"
+  },
+  "dependencies": {
+    "marked": "15.0.12"
+  }
+}

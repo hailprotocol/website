@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install build tools
+        run: npm ci --prefix tools
+      - name: Pages match the pinned specification
+        run: node tools/build.mjs --check
+      - name: Names, punctuation, links and anchors
+        run: node tools/check.mjs
