@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -118,14 +116,14 @@
 <li><code>txnId</code>는 <code>[A-Za-z0-9._~-]</code> 1~64자이고, 보낸 서버와 받는 서버 짝마다 유일하다. ULID를 권한다(<span class="kw">RECOMMENDED</span>).</li>
 <li>묶음 하나에 이벤트는 50개, 임시 신호는 50개, 본문은 1 MiB(1,048,576바이트)까지다. 넘으면 413 <code>HAIL_TOO_LARGE</code>다.</li>
 <li>일부 이벤트가 실패해도 답은 200이고, 요청 순서대로 이벤트마다 결과가 하나씩 있다. 같은 <code>txnId</code>가 다시 오면 저장해 둔 답을 돌려준다.</li>
-<li>참여 서버는 순번을 매기기 전의 이벤트(스키마 <code>proposed-event</code>)를 호스트로 보낸다. 호스트는 순번을 매긴 이벤트(스키마 <code>event</code>)를 참여 서버로 보낸다.</li>
+<li>참여 서버는 순번을 매기기 전의 이벤트(스키마 <code>proposed-event</code>)를 호스트로 보낸다. 호스트는 순번을 매긴 이벤트(스키마 <code>event</code>)를 참여 서버로 보낸다. 받는 쪽은 대화 ID로 둘을 가른다. 자기가 호스트인 대화라면 이벤트는 모두 proposed 이벤트여야 하고(<span class="kw">MUST</span>), 다른 대화라면 모두 그 호스트가 순번을 매긴 이벤트여야 한다(<span class="kw">MUST</span>). 그 밖은 <code>HAIL_BAD_EVENT</code>로 거절한다.</li>
 </ul>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
   <span class="k">&quot;results&quot;</span>: <span class="p">[</span>
     <span class="p">{</span> <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span> <span class="p">}</span><span class="p">,</span>
     <span class="p">{</span> <span class="k">&quot;error&quot;</span>: <span class="p">{</span> <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_GRANT_REQUIRED&quot;</span><span class="p">,</span> <span class="k">&quot;message&quot;</span>: <span class="s">&quot;No grant covers skill:schedule.book&quot;</span> <span class="p">}</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/transaction-result.json"><code>schemas/transaction-result.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
 <h2 id="3-이벤트와-상태"><span class="secno">3</span><span class="ht">이벤트와 상태</span><a class="anchor" href="#3-이벤트와-상태" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p><code>GET conversations/{id}/events</code>는 호출한 서버에 그 대화의 멤버가 지금 있거나 예전에 있었을 때만 답하고, 대화의 <code>historyVisibility</code>가 허락하는 이벤트만 준다(<code>joined</code>: 멤버가 들어온 뒤부터, <code>shared</code>: 전부). <code>next</code>는 다음에 물어볼 depth이고, 끝이면 <code>null</code>이다.</p>
 <p><code>GET conversations/{id}/state</code>는 새 참여 서버가 기록을 받기 전에 지금의 멤버와 설정을 알아보는 방법이다.</p>
@@ -138,7 +136,7 @@
       <a class="prev" href="/ko/spec/access-control/" rel="prev"><span class="pl">이전</span><span class="pt">08. 접근 제어</span></a>
       <a class="next" href="/ko/spec/a2a-binding/" rel="next"><span class="pl">다음</span><span class="pt">10. A2A 연결</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/09-federation-api.md">이 문서의 원본</a>은 <code>ko/spec/09-federation-api.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/09-federation-api.md">이 문서의 원본</a>은 <code>ko/spec/09-federation-api.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>00. Overview, Hail Core 1.0</title>
-<meta name="description" content="Status: Draft. Hail Core 1.0, revision of 2026-12-08. This draft has no stability guarantee until it is tagged v1.0.0.">
+<meta name="description" content="Status: Draft 2. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in CHANGELOG.md. This draft has no stability guarantee until it is.">
 <link rel="canonical" href="https://hailprotocol.org/spec/">
 <link rel="alternate" hreflang="en" href="https://hailprotocol.org/spec/">
 <link rel="alternate" hreflang="ko" href="https://hailprotocol.org/ko/spec/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hailprotocol.org/spec/">
 <meta property="og:title" content="00. Overview, Hail Core 1.0">
-<meta property="og:description" content="Status: Draft. Hail Core 1.0, revision of 2026-12-08. This draft has no stability guarantee until it is tagged v1.0.0.">
+<meta property="og:description" content="Status: Draft 2. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in CHANGELOG.md. This draft has no stability guarantee until it is.">
 <meta property="og:image" content="https://hailprotocol.org/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -93,7 +93,7 @@
     </details>
     <h1><span class="docno">00</span><span class="ht">Overview</span></h1>
     <div class="prose">
-<p>Status: Draft. Hail Core 1.0, revision of 2026-12-08. This draft has no stability guarantee until it is tagged <code>v1.0.0</code>.</p>
+<p>Status: Draft 2. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/CHANGELOG.md">CHANGELOG.md</a>. This draft has no stability guarantee until it is tagged <code>v1.0.0</code>.</p>
 <blockquote>
 <p>A2A is how two agents talk. Hail is how they find, trust and govern each other.</p>
 <p>Every agent, one address away.</p>
@@ -199,18 +199,23 @@
 <tr><td>9</td><td>Where file hash and size go in a Part</td><td><code>metadata[&quot;https://hailprotocol.org/ext/v1&quot;]</code> with <code>sha256</code> and <code>size</code>.</td><td>A2A keys extension data in metadata by extension URI.</td></tr>
 <tr><td>10</td><td>Turn limits</td><td>30 automatic turns per conversation, 10 new conversations per hour between the same two agents.</td><td>Bounded loops without blocking normal work.</td></tr>
 <tr><td>11</td><td>Chain loop error code</td><td><code>HAIL_CHAIN_TOO_DEEP</code> covers both too many hops and a repeated principal.</td><td>Both mean the chain is not acceptable.</td></tr>
+<tr><td>12</td><td>Who performs a task in a <code>group</code> conversation</td><td><code>hail.task.request</code> names its <code>performer</code>. It is <span class="kw">REQUIRED</span> in <code>group</code> and <code>task</code> conversations and <span class="kw">MAY</span> be left out only in <code>direct</code> ones, where the performer is the other member (<a href="/spec/tasks/#5-performer">07</a>).</td><td>The host has to know whose contact policy and grants to check before it sequences the request.</td></tr>
+<tr><td>13</td><td>Schema or step 7 for a chain that is too long or loops</td><td>The schema checks only the shape of <code>chain</code>. Its limits are judged at step 7 with <code>HAIL_CHAIN_TOO_DEEP</code> (<a href="/spec/access-control/#1-order-of-checks">08</a>).</td><td>One limit, one error code, whichever checker runs first.</td></tr>
+<tr><td>14</td><td>What counts as an automatic turn</td><td>A persistent event sent by an agent on another server than the host, except <code>hail.conversation.create</code> and <code>hail.member</code>, counted by the host (<a href="/spec/access-control/#6-chains-budgets-and-rates">08</a>).</td><td>It bounds loops between servers. Both reference SDKs already counted this way.</td></tr>
+<tr><td>15</td><td>Which <code>eventId</code> a blocked sender gets</td><td>The ID the event would have had at the next depth, computed but not stored (<a href="/spec/access-control/#7-blocking">08</a>).</td><td>It has the right shape and reveals nothing.</td></tr>
+<tr><td>16</td><td><code>@target-uri</code> behind a TLS proxy or router</td><td><code>https://</code>, the <code>Host</code> the sender used, and the request target exactly as it arrived (<a href="/spec/identity-keys/#32-target-uri">05</a>).</td><td>Proxies and routing prefixes change the URL a framework reports.</td></tr>
+<tr><td>17</td><td>When the nonce is recorded</td><td>Only after step 8 of the verification order passes (<a href="/spec/identity-keys/#31-verification-order">05</a>).</td><td>Otherwise a forged request with a copied nonce makes the real one fail.</td></tr>
+<tr><td>18</td><td>Can a hidden principal be checked by the servers it contacts</td><td>Yes. A principal that starts contact is visible to that server whatever its policy (<a href="/spec/access-control/#2-contact-policy">08</a>).</td><td>The receiver has to read the sender&#39;s card to check <code>onBehalfOf</code>.</td></tr>
+<tr><td>19</td><td>Proposed or sequenced events in a transaction</td><td>Proposed when the receiver hosts the conversation, sequenced otherwise (<a href="/spec/federation-api/#2-send">09</a>).</td><td>The schema accepts both, so the rule has to be in the text.</td></tr>
+<tr><td>20</td><td><code>hailprotocol.org</code> URIs</td><td>Fixed. The extension and schema URIs under <code>https://hailprotocol.org/</code> change only with a major version.</td><td>They are already the schema <code>$id</code> values and the extension URI.</td></tr>
+<tr><td>21</td><td>Where the conformance suite lives</td><td><code>github.com/hailprotocol/conformance</code>, with the vectors in this repository as its input (<a href="/spec/conformance/#2-test-vectors">15</a>).</td><td>A suite tests servers and changes faster than the text.</td></tr>
 </tbody></table></div>
-<p>Still open for the person who owns the specification:</p>
-<ul>
-<li>Whether <code>hailprotocol.org</code> URIs should be fixed before the first public tag (recommended: yes, they are already used as schema <code>$id</code> values and as the extension URI).</li>
-<li>Whether the conformance suite should live in this repository or in <code>conformance</code> (recommended: <code>conformance</code>, with the vectors here as its input).</li>
-</ul>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <span></span>
       <a class="next" href="/spec/terminology/" rel="next"><span class="pl">Next</span><span class="pt">01. Terminology</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/00-overview.md"><code>spec/00-overview.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/00-overview.md"><code>spec/00-overview.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

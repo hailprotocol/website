@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -128,7 +126,7 @@
   <span class="k">&quot;signatures&quot;</span>: <span class="p">{</span>
     <span class="k">&quot;ed25519:2026a&quot;</span>: <span class="s">&quot;BmDfr9YnKpJCo9Z5_aIuDEYTy-CYsparmW3nKAuUU_pLmrDSEP6WOftbMiQ8GlNiVYjAVDBlh-69HpulHB3oAg&quot;</span>
   <span class="p">}</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/keys.json"><code>schemas/keys.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, 사례 <code>document</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/keys.json"><code>schemas/v1/keys.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, 사례 <code>document</code></figcaption></figure>
 <p>이 문서는 <code>vectors/server-keys.json</code>에서 그대로 옮겨 왔으므로 서명도 진짜다.</p>
 <p>서버는 다른 서버의 키를 HTTPS로 직접 받아서 알게 된다. <code>validUntilTs</code>까지 캐시하는 것이 좋고(<span class="kw">SHOULD</span>), 물어본 호스트와 <code>serverName</code>이 다른 키 문서는 받지 않아야 한다(<span class="kw">MUST NOT</span>).</p>
 <h2 id="3-요청-서명"><span class="secno">3</span><span class="ht">요청 서명</span><a class="anchor" href="#3-요청-서명" aria-label="이 절로 바로 가는 링크">#</a></h2>
@@ -158,12 +156,21 @@
 <li><code>alg</code>가 <code>ed25519</code>이고, <code>keyid</code>가 <code>Hail-Origin</code>의 서버를 가리킨다.</li>
 <li><code>Hail-Destination</code>이 이 서버의 이름이다.</li>
 <li>지금이 <code>created</code>에서 60초를 뺀 때보다 이르지 않고 <code>expires</code>보다 늦지 않다. <code>expires</code>에서 <code>created</code>를 뺀 값이 300 이하다.</li>
-<li>최근 10분 안에 같은 보낸 서버에서 같은 nonce를 본 적이 없다.</li>
+<li>최근 10분 안에 같은 보낸 서버에서 같은 nonce를 본 적이 없다. 이 단계는 보기만 하고 nonce를 기록하지 않는다.</li>
 <li><code>Content-Digest</code>가 받은 본문과 맞다.</li>
 <li>키가 지금 키이거나, <code>expiredTs</code>가 <code>created</code>보다 뒤인 옛 키이고, 폐기되지 않았다.</li>
 <li>다시 만든 서명 바탕에 대해 서명이 맞는다.</li>
 </ol>
 <p>여덟 가지를 다 통과해야 요청이 접근 제어(<a href="/ko/spec/access-control/">08</a>)로 넘어간다.</p>
+<p>받는 쪽은 8단계를 통과한 뒤에만 nonce를 기록해야 한다(<span class="kw">MUST</span>). 더 일찍 기록하면, 진짜 nonce를 베낀 위조 요청이 진짜 요청을 실패하게 만들 수 있다.</p>
+<h3 id="32-대상-uri"><span class="secno">3.2</span><span class="ht">대상 URI</span><a class="anchor" href="#32-대상-uri" aria-label="이 절로 바로 가는 링크">#</a></h3>
+<p><code>@target-uri</code>는 보낸 쪽이 요청한 절대 URI다. <code>https://</code>, 권한부(authority), 그리고 보낸 그대로의 경로와 쿼리로 이뤄진다.</p>
+<ol>
+<li>권한부는 찾기(<a href="/ko/spec/discovery/">04</a>)로 얻은 연합 호스트를 소문자로 쓰고, 포트는 443이 아닐 때만 붙인다. 서버 이름이 위임됐으면 서버 이름이 아니라 위임받은 호스트(<code>hail.example.com</code>)다.</li>
+<li>보낸 쪽은 같은 권한부를 <code>Host</code> 헤더에 싣는다.</li>
+<li>받는 쪽은 <code>Host</code> 헤더와 도착한 그대로의 요청 대상으로 URI를 다시 만든다. 퍼센트 디코딩, 라우팅 접두 떼기 같은 고쳐 쓰기를 하기 전의 값이다. 쿼리도 들어가므로 <code>GET conversations/{id}/events?from=4</code>는 쿼리까지 서명된다.</li>
+<li>TLS 프록시 뒤의 받는 쪽은 <code>https</code> 스킴과 보낸 쪽이 쓴 <code>Host</code>를 쓴다. 프록시가 <code>Host</code> 헤더나 경로를 바꾸면, 받는 쪽은 자기 공개 권한부와 경로 접두를 설정으로 받아 그것을 써야 한다(<span class="kw">MUST</span>).</li>
+</ol>
 <h2 id="4-이벤트-서명"><span class="secno">4</span><span class="ht">이벤트 서명</span><a class="anchor" href="#4-이벤트-서명" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>이벤트마다 서명이 둘 있다. 자세한 것은 <a href="/ko/spec/conversations/#5-해시-서명-이벤트-id">06</a>에 있다.</p>
 <ul>
@@ -184,7 +191,7 @@
       <a class="prev" href="/ko/spec/discovery/" rel="prev"><span class="pl">이전</span><span class="pt">04. 찾기</span></a>
       <a class="next" href="/ko/spec/conversations/" rel="next"><span class="pl">다음</span><span class="pt">06. 대화와 이벤트</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/05-identity-keys.md">이 문서의 원본</a>은 <code>ko/spec/05-identity-keys.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/05-identity-keys.md">이 문서의 원본</a>은 <code>ko/spec/05-identity-keys.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -156,7 +154,7 @@
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;depth&quot;</span>: <span class="n">3</span><span class="p">,</span>
   <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/event.json"><code>schemas/event.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/events.json"><code>vectors/events.json</code></a>, 사례 <code>cases</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/events.json"><code>vectors/events.json</code></a>, 사례 <code>cases</code></figcaption></figure>
 <p>위 블록은 <code>scripts/sync-docs.mjs</code>가 <code>vectors/events.json</code>에서 채워 넣으므로 값이 모두 진짜다.</p>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">칸</th><th scope="col">필수</th><th scope="col">뜻</th></tr></thead><tbody>
 <tr><td><code>type</code></td><td>예</td><td>이벤트 종류(<a href="/ko/spec/namespaces/">03</a>).</td></tr>
@@ -181,7 +179,7 @@
 <tr><td><code>hail.conversation.tombstone</code></td><td>이어 갈 대화 ID <code>successor</code>, 선택 <code>reason</code></td><td>만든 주체, 또는 호스트 운영자</td></tr>
 <tr><td><code>hail.member</code></td><td><code>membership</code>(<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, 선택 <code>reason</code></td><td><code>invite</code>와 <code>remove</code>는 설정이 허락한 멤버, <code>join</code>은 초대받은 주체, <code>leave</code>는 본인</td></tr>
 <tr><td><code>hail.message</code></td><td><code>parts</code>(A2A 파트), 선택 <code>replyTo</code> 이벤트 ID, 선택 <code>taskId</code></td><td>멤버</td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code>(파트), 선택 <code>grantId</code>, 선택 <code>budget</code></td><td>멤버(<a href="/ko/spec/tasks/">07</a>)</td></tr>
+<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code>(파트), <code>performer</code>(<code>direct</code> 대화에서만 생략 가능), 선택 <code>grantId</code>, 선택 <code>budget</code></td><td>멤버(<a href="/ko/spec/tasks/">07</a>)</td></tr>
 <tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code>, <code>reason</code>(auth required일 때만), 선택 <code>message</code></td><td>일을 하는 쪽</td></tr>
 <tr><td><code>hail.task.artifact</code></td><td><code>taskId</code>, <code>artifact</code>(A2A Artifact), 선택 <code>append</code>, <code>lastChunk</code></td><td>일을 하는 쪽</td></tr>
 <tr><td><code>hail.task.cancel</code></td><td><code>taskId</code>, 선택 <code>reason</code></td><td>요청한 쪽, 또는 양쪽의 주인</td></tr>
@@ -223,7 +221,7 @@
 <tr><td><code>hail.conversation.config</code></td><td><code>joinRule</code>, <code>historyVisibility</code></td></tr>
 <tr><td><code>hail.conversation.tombstone</code></td><td><code>successor</code></td></tr>
 <tr><td><code>hail.member</code></td><td><code>membership</code>, <code>principal</code></td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code></td></tr>
+<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>performer</code></td></tr>
 <tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code></td></tr>
 <tr><td><code>hail.task.artifact</code>, <code>hail.task.cancel</code></td><td><code>taskId</code></td></tr>
 <tr><td><code>hail.redaction</code></td><td><code>redacts</code></td></tr>
@@ -253,7 +251,7 @@
       <a class="prev" href="/ko/spec/identity-keys/" rel="prev"><span class="pl">이전</span><span class="pt">05. 신원과 키</span></a>
       <a class="next" href="/ko/spec/tasks/" rel="next"><span class="pl">다음</span><span class="pt">07. 일</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/06-conversations.md">이 문서의 원본</a>은 <code>ko/spec/06-conversations.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/06-conversations.md">이 문서의 원본</a>은 <code>ko/spec/06-conversations.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

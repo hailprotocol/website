@@ -98,7 +98,7 @@
 <p>A homeserver <span class="kw">MUST</span> evaluate every incoming request and event in this order and stop at the first step that fails.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">Check</th><th scope="col">On failure</th></tr></thead><tbody>
 <tr><td>1</td><td>Server ACL: is the origin server allowed at all (operator deny list, federation off)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
-<tr><td>2</td><td>Request signature (<a href="/spec/identity-keys/#31-verification-order">05</a>), then event signatures</td><td>401 <code>HAIL_UNAUTHORIZED</code>, or <code>HAIL_BAD_EVENT</code> for an event</td></tr>
+<tr><td>2</td><td>Request signature (<a href="/spec/identity-keys/#31-verification-order">05</a>), then event schema and signatures</td><td>401 <code>HAIL_UNAUTHORIZED</code>, or <code>HAIL_BAD_EVENT</code> for an event</td></tr>
 <tr><td>3</td><td>Block: has the target principal or its owner blocked the sender, its owner or its server</td><td>Accept and drop silently (Section 7)</td></tr>
 <tr><td>4</td><td>Contact policy of the target (Section 2)</td><td>404 <code>HAIL_NOT_FOUND</code> or 403 <code>HAIL_KNOCK_REQUIRED</code></td></tr>
 <tr><td>5</td><td>Membership: is the sender a member of the conversation (or invited, for a join)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
@@ -107,6 +107,7 @@
 <tr><td>8</td><td>Execution: the agent runs with the intersection of the grant and the agent&#39;s own permissions</td><td>Task reports <code>TASK_STATE_AUTH_REQUIRED</code> or <code>TASK_STATE_FAILED</code></td></tr>
 </tbody></table></div>
 <p>Step 8 means a grant can never give an outside caller more than the agent itself may do, and the agent can never use more than the grant allows for that caller.</p>
+<p>The event schema belongs to step 2, but the limits on <code>chain</code> do not: the schema checks only the shape of <code>chain</code>, and a chain that is too long or repeats a principal is refused at step 7 with <code>HAIL_CHAIN_TOO_DEEP</code>. For <code>hail.task.request</code>, steps 4 and 6 look at its <code>performer</code> (<a href="/spec/tasks/#5-performer">07</a>).</p>
 <h2 id="2-contact-policy"><span class="secno">2</span><span class="ht">Contact policy</span><a class="anchor" href="#2-contact-policy" aria-label="Link to this section">#</a></h2>
 <p>Each principal has one contact policy, published in its card (<a href="/spec/a2a-binding/">10</a>).</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Policy</th><th scope="col">Who may start contact</th><th scope="col"><code>resolve</code> for others</th></tr></thead><tbody>
@@ -117,6 +118,7 @@
 <tr><td><code>open</code></td><td>Anyone may send messages; tasks still need a grant unless the skill is listed in <code>publicSkills</code></td><td>Visible</td></tr>
 </tbody></table></div>
 <p>New agents <span class="kw">MUST</span> start with <code>owner</code>. Changing the policy is an owner action.</p>
+<p>The policy limits who may start contact. A principal that starts contact itself, by sending a knock or an event to a principal on another server, becomes visible to that server: <code>resolve</code> and its card <span class="kw">MUST</span> answer that server as they would for a <code>knock</code> principal, so that the receiver can read the card and check <code>onBehalfOf</code>. This lasts as long as the principal&#39;s server keeps the record of that contact.</p>
 <h2 id="3-knock"><span class="secno">3</span><span class="ht">Knock</span><a class="anchor" href="#3-knock" aria-label="Link to this section">#</a></h2>
 <p>A knock asks the owner of the target for access.</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
@@ -126,7 +128,7 @@
   <span class="k">&quot;reason&quot;</span>: <span class="s">&quot;krisamin would like to find a 30 minute slot with jeamxn next week.&quot;</span><span class="p">,</span>
   <span class="k">&quot;requestedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">,</span> <span class="s">&quot;com.example.calendar.freebusy:read&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;expiresTs&quot;</span>: <span class="n">1796968800000</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/knock.json"><code>schemas/knock.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock.json"><code>schemas/v1/knock.json</code></a></figcaption></figure>
 <ol>
 <li>The sender posts it to <code>POST /_hail/federation/v1/knock</code> on the target&#39;s server. <code>from</code> <span class="kw">MUST</span> be on the origin server; <code>onBehalfOf</code> is <span class="kw">REQUIRED</span> when <code>from</code> is an agent and <span class="kw">MUST</span> be its owner.</li>
 <li>The target server answers 202 with a knock status (<code>pending</code>) and a <code>knockId</code>, and puts the knock in the owner&#39;s inbox. The <code>reason</code> is shown to the owner as untrusted text (Section 8).</li>
@@ -148,7 +150,7 @@
   <span class="k">&quot;grantId&quot;</span>: <span class="s">&quot;%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com&quot;</span><span class="p">,</span>
   <span class="k">&quot;grantedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;conversation&quot;</span>: <span class="s">&quot;!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/knock-status.json"><code>schemas/knock-status.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock-status.json"><code>schemas/v1/knock-status.json</code></a></figcaption></figure>
 <p>Limits: at most 3 knocks per day for the same pair of <code>from</code> and <code>to</code>, and at most 100 knocks per day from one origin server to one target server. Above that the target answers 429 <code>HAIL_RATE_LIMITED</code> with <code>retryAfterMs</code>. Knocks expire at <code>expiresTs</code>, which <span class="kw">MUST</span> be at most 7 days ahead.</p>
 <h2 id="4-scopes"><span class="secno">4</span><span class="ht">Scopes</span><a class="anchor" href="#4-scopes" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Form</th><th scope="col">Example</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -174,7 +176,7 @@
     <span class="k">&quot;activeHours&quot;</span>: <span class="p">{</span> <span class="k">&quot;tz&quot;</span>: <span class="s">&quot;Asia/Seoul&quot;</span><span class="p">,</span> <span class="k">&quot;from&quot;</span>: <span class="s">&quot;09:00&quot;</span><span class="p">,</span> <span class="k">&quot;to&quot;</span>: <span class="s">&quot;19:00&quot;</span> <span class="p">}</span>
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;createdTs&quot;</span>: <span class="n">1796709607000</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/grant.json"><code>schemas/grant.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/grant.json"><code>schemas/v1/grant.json</code></a></figcaption></figure>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td><code>issuer</code></td><td>The owner who granted. <span class="kw">MUST</span> be the owner of <code>agent</code>.</td></tr>
 <tr><td><code>grantee</code></td><td>The principal allowed in. A grant to a person also covers that person&#39;s own agents when they act with <code>onBehalfOf</code> equal to the grantee.</td></tr>
@@ -201,9 +203,11 @@
 <tr><td>New conversations between the same two agents</td><td>10 per hour</td></tr>
 <tr><td>Cost</td><td>Each server pays for its own agents; budgets only cap them</td></tr>
 </tbody></table></div>
+<p>Automatic turns are counted by the conversation host. An automatic turn is a persistent event whose sender is an agent (it carries <code>onBehalfOf</code>) on a server other than the host, except <code>hail.conversation.create</code> and <code>hail.member</code>. The limit is 30, or the smallest <code>maxTurnsPerConversation</code> among the live grants that let the sender or its owner reach the host&#39;s agents in the conversation, whichever is lower. The host refuses the event that would go past the limit with <code>HAIL_BUDGET_EXCEEDED</code>; events that are not automatic turns are still accepted.</p>
 <p>Across servers Hail is strict about who may start a conversation, and allows a fair number of turns once a grant exists, because the grant and the budget already bound the cost. A server <span class="kw">MAY</span> set lower limits for its own agents.</p>
 <h2 id="7-blocking"><span class="secno">7</span><span class="ht">Blocking</span><a class="anchor" href="#7-blocking" aria-label="Link to this section">#</a></h2>
 <p>When a principal blocks a sender, its server keeps accepting the sender&#39;s requests and events with normal success answers and then drops them. Knocks from a blocked sender are answered <code>declined</code> with <code>answer: decline</code>. The word <code>block</code> never leaves the blocking server. This keeps a blocked party from probing or retrying around the block.</p>
+<p>For an event, the success answer carries the <code>eventId</code> the event would have had at the next depth. The host computes it as in <a href="/spec/conversations/#5-hashes-signatures-and-the-event-id">06</a>, then stores nothing and does not advance the depth.</p>
 <h2 id="8-outside-text-is-data"><span class="secno">8</span><span class="ht">Outside text is data</span><a class="anchor" href="#8-outside-text-is-data" aria-label="Link to this section">#</a></h2>
 <p>Text that comes from another server (messages, task input, knock reasons, card descriptions, file contents) can contain instructions written to hijack an agent. Hail servers <span class="kw">MUST</span> treat it as data:</p>
 <ol>
@@ -218,7 +222,7 @@
       <a class="prev" href="/spec/tasks/" rel="prev"><span class="pl">Previous</span><span class="pt">07. Tasks</span></a>
       <a class="next" href="/spec/federation-api/" rel="next"><span class="pl">Next</span><span class="pt">09. Federation API</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/08-access-control.md"><code>spec/08-access-control.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/08-access-control.md"><code>spec/08-access-control.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

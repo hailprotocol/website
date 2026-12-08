@@ -51,7 +51,7 @@
       <li><a href="/spec/discovery/"><span class="tn">04</span><span>Discovery</span></a></li>
       <li><a href="/spec/identity-keys/"><span class="tn">05</span><span>Identity and keys</span></a></li>
       <li><a href="/spec/conversations/"><span class="tn">06</span><span>Conversations and events</span></a></li>
-      <li class="on"><a href="/spec/tasks/" aria-current="page"><span class="tn">07</span><span>Tasks</span></a><ol><li><a href="#1-life-of-a-task"><span class="tn">1</span><span>Life of a task</span></a></li><li><a href="#2-states"><span class="tn">2</span><span>States</span></a></li><li><a href="#3-budget"><span class="tn">3</span><span>Budget</span></a></li><li><a href="#4-rules"><span class="tn">4</span><span>Rules</span></a></li></ol></li>
+      <li class="on"><a href="/spec/tasks/" aria-current="page"><span class="tn">07</span><span>Tasks</span></a><ol><li><a href="#1-life-of-a-task"><span class="tn">1</span><span>Life of a task</span></a></li><li><a href="#2-states"><span class="tn">2</span><span>States</span></a></li><li><a href="#3-budget"><span class="tn">3</span><span>Budget</span></a></li><li><a href="#4-rules"><span class="tn">4</span><span>Rules</span></a></li><li><a href="#5-performer"><span class="tn">5</span><span>Performer</span></a></li></ol></li>
       <li><a href="/spec/access-control/"><span class="tn">08</span><span>Access control</span></a></li>
       <li><a href="/spec/federation-api/"><span class="tn">09</span><span>Federation API</span></a></li>
       <li><a href="/spec/a2a-binding/"><span class="tn">10</span><span>A2A binding</span></a></li>
@@ -79,7 +79,7 @@
         <li><a href="/spec/discovery/"><span class="tn">04</span><span>Discovery</span></a></li>
         <li><a href="/spec/identity-keys/"><span class="tn">05</span><span>Identity and keys</span></a></li>
         <li><a href="/spec/conversations/"><span class="tn">06</span><span>Conversations and events</span></a></li>
-        <li class="on"><a href="/spec/tasks/" aria-current="page"><span class="tn">07</span><span>Tasks</span></a><ol><li><a href="#1-life-of-a-task"><span class="tn">1</span><span>Life of a task</span></a></li><li><a href="#2-states"><span class="tn">2</span><span>States</span></a></li><li><a href="#3-budget"><span class="tn">3</span><span>Budget</span></a></li><li><a href="#4-rules"><span class="tn">4</span><span>Rules</span></a></li></ol></li>
+        <li class="on"><a href="/spec/tasks/" aria-current="page"><span class="tn">07</span><span>Tasks</span></a><ol><li><a href="#1-life-of-a-task"><span class="tn">1</span><span>Life of a task</span></a></li><li><a href="#2-states"><span class="tn">2</span><span>States</span></a></li><li><a href="#3-budget"><span class="tn">3</span><span>Budget</span></a></li><li><a href="#4-rules"><span class="tn">4</span><span>Rules</span></a></li><li><a href="#5-performer"><span class="tn">5</span><span>Performer</span></a></li></ol></li>
         <li><a href="/spec/access-control/"><span class="tn">08</span><span>Access control</span></a></li>
         <li><a href="/spec/federation-api/"><span class="tn">09</span><span>Federation API</span></a></li>
         <li><a href="/spec/a2a-binding/"><span class="tn">10</span><span>A2A binding</span></a></li>
@@ -103,7 +103,7 @@
       |  &lt;------  hail.task.artifact  ----------------------|
       |  &lt;------  hail.task.status TASK_STATE_COMPLETED  ---|</code></pre></figure>
 <ol>
-<li>The requester sends <code>hail.task.request</code> with a new <code>taskId</code>, the A2A skill ID it wants, the input Parts and optionally a <code>grantId</code> and a <code>budget</code>.</li>
+<li>The requester sends <code>hail.task.request</code> with a new <code>taskId</code>, the <code>performer</code> it asks (Section 5), the A2A skill ID it wants, the input Parts and optionally a <code>grantId</code> and a <code>budget</code>.</li>
 <li>The performer&#39;s homeserver runs access control (<a href="/spec/access-control/">08</a>). If it passes, it hands the request to the agent, usually as an A2A <code>SendMessage</code> through the local entry point (<a href="/spec/a2a-binding/">10</a>).</li>
 <li>The performer reports progress with <code>hail.task.status</code>, streams optional <code>hail.task.progress</code> signals and delivers results with <code>hail.task.artifact</code>.</li>
 <li>The requester, or the owner of either side, may send <code>hail.task.cancel</code>.</li>
@@ -136,7 +136,7 @@
   <span class="k">&quot;message&quot;</span>: <span class="p">[</span>
     <span class="p">{</span> <span class="k">&quot;text&quot;</span>: <span class="s">&quot;The owner needs to approve holding a calendar slot.&quot;</span><span class="p">,</span> <span class="k">&quot;mediaType&quot;</span>: <span class="s">&quot;text/plain&quot;</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/content/hail.task.status.json"><code>schemas/content/hail.task.status.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/content/hail.task.status.json"><code>schemas/v1/content/hail.task.status.json</code></a></figcaption></figure>
 <h2 id="3-budget"><span class="secno">3</span><span class="ht">Budget</span><a class="anchor" href="#3-budget" aria-label="Link to this section">#</a></h2>
 <p><code>budget</code> in <code>hail.task.request</code> is the requester&#39;s limit:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -153,12 +153,20 @@
 <li>When a grant is revoked, the performer&#39;s server <span class="kw">MUST</span> cancel every running task that relied on it and send <code>TASK_STATE_CANCELED</code>.</li>
 <li>Large results <span class="kw">SHOULD</span> be files (<a href="/spec/conversations/#8-files">06</a>), not inline Parts.</li>
 </ol>
+<h2 id="5-performer"><span class="secno">5</span><span class="ht">Performer</span><a class="anchor" href="#5-performer" aria-label="Link to this section">#</a></h2>
+<p><code>performer</code> in <code>hail.task.request</code> is the principal ID of the agent asked to do the task.</p>
+<ol>
+<li>In <code>group</code> and <code>task</code> conversations <code>performer</code> is <span class="kw">REQUIRED</span>. In a <code>direct</code> conversation it <span class="kw">MAY</span> be left out, and the performer is then the other member. Senders <span class="kw">SHOULD</span> always set it.</li>
+<li>The performer <span class="kw">MUST</span> be a joined member of the conversation and <span class="kw">MUST NOT</span> be the sender. The host <span class="kw">MUST</span> reject a request that breaks this, or that leaves <code>performer</code> out where it is required, with <code>HAIL_BAD_EVENT</code>.</li>
+<li>Steps 4 and 6 of access control (<a href="/spec/access-control/#1-order-of-checks">08</a>) are checked for the performer: its contact policy, and the grants issued for it.</li>
+<li><code>performer</code> survives redaction (<a href="/spec/conversations/#5-hashes-signatures-and-the-event-id">06</a>), so the rule that only the performer reports on a task can still be checked after the input is gone.</li>
+</ol>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/conversations/" rel="prev"><span class="pl">Previous</span><span class="pt">06. Conversations and events</span></a>
       <a class="next" href="/spec/access-control/" rel="next"><span class="pl">Next</span><span class="pt">08. Access control</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/07-tasks.md"><code>spec/07-tasks.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/07-tasks.md"><code>spec/07-tasks.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

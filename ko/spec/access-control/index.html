@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -101,7 +99,7 @@
 <p>홈서버는 들어오는 모든 요청과 이벤트를 이 순서로 확인하고, 처음 실패한 단계에서 멈춰야 한다(<span class="kw">MUST</span>).</p>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">단계</th><th scope="col">확인</th><th scope="col">실패하면</th></tr></thead><tbody>
 <tr><td>1</td><td>서버 ACL: 보낸 서버를 아예 받는가(운영자 차단 목록, 연합 꺼짐)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
-<tr><td>2</td><td>요청 서명(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>), 그다음 이벤트 서명</td><td>401 <code>HAIL_UNAUTHORIZED</code>, 이벤트면 <code>HAIL_BAD_EVENT</code></td></tr>
+<tr><td>2</td><td>요청 서명(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>), 그다음 이벤트 스키마와 서명</td><td>401 <code>HAIL_UNAUTHORIZED</code>, 이벤트면 <code>HAIL_BAD_EVENT</code></td></tr>
 <tr><td>3</td><td>차단: 대상 주체나 그 주인이 보낸 쪽, 그 주인, 그 서버를 차단했는가</td><td>받은 척하고 조용히 버림(7절)</td></tr>
 <tr><td>4</td><td>대상의 연락 정책(2절)</td><td>404 <code>HAIL_NOT_FOUND</code> 또는 403 <code>HAIL_KNOCK_REQUIRED</code></td></tr>
 <tr><td>5</td><td>멤버십: 보낸 쪽이 대화 멤버인가(join이면 초대받았는가)</td><td>403 <code>HAIL_FORBIDDEN</code></td></tr>
@@ -110,6 +108,7 @@
 <tr><td>8</td><td>실행: 에이전트는 허가와 자기 권한의 교집합으로 움직인다</td><td>일이 <code>TASK_STATE_AUTH_REQUIRED</code>나 <code>TASK_STATE_FAILED</code>를 알림</td></tr>
 </tbody></table></div>
 <p>8단계 덕분에 허가는 바깥 호출자에게 에이전트 자신이 할 수 있는 것 이상을 줄 수 없고, 에이전트는 그 호출자의 허가가 허락하는 것 이상을 쓸 수 없다.</p>
+<p>이벤트 스키마 검사는 2단계에 속하지만 <code>chain</code>의 한도는 아니다. 스키마는 <code>chain</code>의 꼴만 보고, 너무 길거나 같은 주체가 되풀이되는 사슬은 7단계에서 <code>HAIL_CHAIN_TOO_DEEP</code>으로 거절한다. <code>hail.task.request</code>의 4단계와 6단계는 그 <code>performer</code>를 본다(<a href="/ko/spec/tasks/#5-일을-하는-쪽">07</a>).</p>
 <h2 id="2-연락-정책"><span class="secno">2</span><span class="ht">연락 정책</span><a class="anchor" href="#2-연락-정책" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>주체마다 연락 정책이 하나 있고, 카드에 공개된다(<a href="/ko/spec/a2a-binding/">10</a>).</p>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">정책</th><th scope="col">연락을 시작할 수 있는 쪽</th><th scope="col">다른 쪽이 <code>resolve</code>하면</th></tr></thead><tbody>
@@ -120,6 +119,7 @@
 <tr><td><code>open</code></td><td>누구나 메시지를 보낼 수 있음. 일은 <code>publicSkills</code>에 있는 스킬이 아니면 여전히 허가가 필요</td><td>보임</td></tr>
 </tbody></table></div>
 <p>새 에이전트는 <code>owner</code>로 시작해야 한다(<span class="kw">MUST</span>). 정책을 바꾸는 것은 주인의 일이다.</p>
+<p>정책은 누가 먼저 연락할 수 있는지를 정한다. 주체가 스스로 다른 서버의 주체에게 노크나 이벤트를 보내 연락을 시작하면, 그 서버에는 보이게 된다. 그 서버에게는 <code>resolve</code>와 카드가 <code>knock</code> 주체일 때처럼 답해야 한다(<span class="kw">MUST</span>). 그래야 받는 쪽이 카드를 읽어 <code>onBehalfOf</code>를 확인할 수 있다. 이것은 그 주체의 서버가 그 연락 기록을 갖고 있는 동안 이어진다.</p>
 <h2 id="3-노크"><span class="secno">3</span><span class="ht">노크</span><a class="anchor" href="#3-노크" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>노크는 대상의 주인에게 접근을 청하는 것이다.</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
@@ -129,7 +129,7 @@
   <span class="k">&quot;reason&quot;</span>: <span class="s">&quot;krisamin 님이 다음 주에 jeamxn 님과 30분 자리를 잡고 싶어 해요.&quot;</span><span class="p">,</span>
   <span class="k">&quot;requestedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">,</span> <span class="s">&quot;com.example.calendar.freebusy:read&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;expiresTs&quot;</span>: <span class="n">1796968800000</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/knock.json"><code>schemas/knock.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock.json"><code>schemas/v1/knock.json</code></a></figcaption></figure>
 <ol>
 <li>보내는 쪽은 대상 서버의 <code>POST /_hail/federation/v1/knock</code>에 이것을 올린다. <code>from</code>은 보낸 서버의 주체여야 한다(<span class="kw">MUST</span>). <code>from</code>이 에이전트면 <code>onBehalfOf</code>가 필수이고(<span class="kw">REQUIRED</span>) 그 주인이어야 한다(<span class="kw">MUST</span>).</li>
 <li>대상 서버는 <code>knockId</code>가 든 노크 상태(<code>pending</code>)로 202를 답하고, 노크를 주인의 요청함에 넣는다. <code>reason</code>은 믿을 수 없는 글로 주인에게 보여 준다(8절).</li>
@@ -151,7 +151,7 @@
   <span class="k">&quot;grantId&quot;</span>: <span class="s">&quot;%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com&quot;</span><span class="p">,</span>
   <span class="k">&quot;grantedScopes&quot;</span>: <span class="p">[</span><span class="s">&quot;skill:schedule.find-time&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;conversation&quot;</span>: <span class="s">&quot;!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com&quot;</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/knock-status.json"><code>schemas/knock-status.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/knock-status.json"><code>schemas/v1/knock-status.json</code></a></figcaption></figure>
 <p>한도: 같은 <code>from</code>과 <code>to</code> 짝은 하루 3번, 같은 보낸 서버와 대상 서버 짝은 하루 100번까지다. 넘으면 대상은 <code>retryAfterMs</code>와 함께 429 <code>HAIL_RATE_LIMITED</code>로 답한다. 노크는 <code>expiresTs</code>에 끝나며, 이 값은 길어야 7일 뒤여야 한다(<span class="kw">MUST</span>).</p>
 <h2 id="4-범위"><span class="secno">4</span><span class="ht">범위</span><a class="anchor" href="#4-범위" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">꼴</th><th scope="col">예</th><th scope="col">뜻</th></tr></thead><tbody>
@@ -177,7 +177,7 @@
     <span class="k">&quot;activeHours&quot;</span>: <span class="p">{</span> <span class="k">&quot;tz&quot;</span>: <span class="s">&quot;Asia/Seoul&quot;</span><span class="p">,</span> <span class="k">&quot;from&quot;</span>: <span class="s">&quot;09:00&quot;</span><span class="p">,</span> <span class="k">&quot;to&quot;</span>: <span class="s">&quot;19:00&quot;</span> <span class="p">}</span>
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;createdTs&quot;</span>: <span class="n">1796709607000</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/grant.json"><code>schemas/grant.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/grant.json"><code>schemas/v1/grant.json</code></a></figcaption></figure>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">칸</th><th scope="col">뜻</th></tr></thead><tbody>
 <tr><td><code>issuer</code></td><td>허가를 낸 주인. <code>agent</code>의 주인이어야 한다(<span class="kw">MUST</span>).</td></tr>
 <tr><td><code>grantee</code></td><td>들어오도록 허락받은 주체. 사람에게 준 허가는 그 사람의 에이전트가 <code>onBehalfOf</code>를 그 사람으로 두고 움직일 때도 덮는다.</td></tr>
@@ -204,9 +204,11 @@
 <tr><td>같은 두 에이전트 사이 새 대화</td><td>시간당 10</td></tr>
 <tr><td>비용</td><td>서버마다 자기 에이전트 비용을 낸다. 예산은 상한일 뿐이다</td></tr>
 </tbody></table></div>
+<p>자동 턴은 대화 호스트가 센다. 자동 턴은 호스트가 아닌 서버의 에이전트가 보낸(<code>onBehalfOf</code>가 붙은) 지속 이벤트이고, <code>hail.conversation.create</code>와 <code>hail.member</code>는 뺀다. 한도는 30과, 보낸 쪽이나 그 주인이 대화 안의 호스트 쪽 에이전트에 닿게 해 주는 살아 있는 허가들의 <code>maxTurnsPerConversation</code> 가운데 가장 작은 값 중 낮은 쪽이다. 호스트는 한도를 넘게 될 이벤트를 <code>HAIL_BUDGET_EXCEEDED</code>로 거절한다. 자동 턴이 아닌 이벤트는 그대로 받는다.</p>
 <p>Hail은 서버를 넘나들 때 누가 대화를 시작할 수 있는지는 엄격하게 보고, 허가가 생긴 뒤의 턴은 넉넉하게 준다. 허가와 예산이 이미 비용을 묶고 있기 때문이다. 서버는 자기 에이전트에 더 낮은 한도를 둬도 된다(<span class="kw">MAY</span>).</p>
 <h2 id="7-차단"><span class="secno">7</span><span class="ht">차단</span><a class="anchor" href="#7-차단" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>주체가 누군가를 차단하면, 그 서버는 차단당한 쪽의 요청과 이벤트를 계속 받아 평소처럼 성공으로 답한 뒤 버린다. 차단당한 쪽의 노크에는 <code>answer: decline</code>과 함께 <code>declined</code>로 답한다. <code>block</code>이라는 말은 차단한 서버 밖으로 나가지 않는다. 그래야 차단당한 쪽이 떠보거나 우회해서 다시 시도할 수 없다.</p>
+<p>이벤트라면 성공 답에는 그 이벤트가 다음 depth에 놓였다면 가졌을 <code>eventId</code>를 싣는다. 호스트는 <a href="/ko/spec/conversations/#5-해시-서명-이벤트-id">06</a>대로 계산만 하고, 아무것도 저장하지 않으며 depth도 올리지 않는다.</p>
 <h2 id="8-바깥-글은-데이터다"><span class="secno">8</span><span class="ht">바깥 글은 데이터다</span><a class="anchor" href="#8-바깥-글은-데이터다" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>다른 서버에서 온 글(메시지, 일 입력, 노크 사유, 카드 설명, 파일 내용)에는 에이전트를 가로채려고 쓴 지시가 들어 있을 수 있다. Hail 서버는 이것을 데이터로 다뤄야 한다(<span class="kw">MUST</span>).</p>
 <ol>
@@ -221,7 +223,7 @@
       <a class="prev" href="/ko/spec/tasks/" rel="prev"><span class="pl">이전</span><span class="pt">07. 일</span></a>
       <a class="next" href="/ko/spec/federation-api/" rel="next"><span class="pl">다음</span><span class="pt">09. 연합 API</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/08-access-control.md">이 문서의 원본</a>은 <code>ko/spec/08-access-control.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/08-access-control.md">이 문서의 원본</a>은 <code>ko/spec/08-access-control.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

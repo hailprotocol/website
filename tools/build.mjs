@@ -38,6 +38,10 @@ function specDir() {
 }
 const SPEC = specDir();
 const show = (p) => execFileSync("git", ["-C", SPEC, "show", `${SHA}:${p}`], { encoding: "utf8" });
+const allFiles = execFileSync("git", ["-C", SPEC, "ls-tree", "-r", "--name-only", SHA], { encoding: "utf8" }).split("\n");
+// The repository path of a schema named in a `<!-- schema: x -->` note, wherever the schemas folder keeps it.
+const schemaPath = (v) => allFiles.find((f) => f.startsWith("schemas/") && f.endsWith("/" + v + ".json")) || allFiles.find((f) => f === `schemas/${v}.json`) || `schemas/${v}.json`;
+const vectorPath = (v) => allFiles.find((f) => f.startsWith("vectors/") && f.endsWith("/" + v)) || `vectors/${v}`;
 const list = (p) => execFileSync("git", ["-C", SPEC, "ls-tree", "--name-only", SHA, p + "/"], { encoding: "utf8" }).split("\n").filter((f) => f.endsWith(".md")).map((f) => posix.basename(f));
 
 // ---------------------------------------------------------------- helpers
@@ -150,10 +154,10 @@ function render(lang, file, md) {
           const parts = note.split(";").map((s) => s.trim()).filter(Boolean).map((p) => {
             const i = p.indexOf(":");
             const k = p.slice(0, i).trim(), v = p.slice(i + 1).trim();
-            if (k === "schema") return `${lang === "ko" ? K.schema : "Checked against"} <a href="${ghBase}schemas/${v}.json"><code>schemas/${esc(v)}.json</code></a>`;
+            if (k === "schema") return `${lang === "ko" ? K.schema : "Checked against"} <a href="${ghBase}${schemaPath(v)}"><code>${esc(schemaPath(v))}</code></a>`;
             if (k === "vector") {
               const [f, c] = v.split("/");
-              return `${lang === "ko" ? K.copied : "copied from"} <a href="${ghBase}vectors/${f}"><code>vectors/${esc(f)}</code></a>${c ? `, ${lang === "ko" ? K.case : "case"} <code>${esc(c)}</code>` : ""}`;
+              return `${lang === "ko" ? K.copied : "copied from"} <a href="${ghBase}${vectorPath(f)}"><code>${esc(vectorPath(f))}</code></a>${c ? `, ${lang === "ko" ? K.case : "case"} <code>${esc(c)}</code>` : ""}`;
             }
             return esc(p);
           });
@@ -246,9 +250,9 @@ ${alt.map((a) => `<link rel="alternate" hreflang="${a.lang}" href="https://hailp
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
-${lang === "ko" ? '<link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>\n' : ""}<link rel="stylesheet" href="/assets/site.css">
+${lang === "ko"
+  ? '<link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>\n'
+  : '<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>\n'}<link rel="stylesheet" href="/assets/site.css">
 </head>`;
 }
 

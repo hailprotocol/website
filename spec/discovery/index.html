@@ -98,19 +98,19 @@
 <p>Given a server name <code>S</code> without a port:</p>
 <ol>
 <li><strong>Well-known.</strong> <code>GET https://S/.well-known/hail/server</code>. If the answer is 200 with a JSON body like the one below, the federation API is at the given host and port (443 if no port is given).</li>
-<li><strong>SRV.</strong> Otherwise look up <code>_hail._tcp.S</code> SRV records (RFC 2782) and use them in priority and weight order.</li>
+<li><strong>SRV.</strong> Otherwise look up <code>_hail._tcp.S</code> SRV records (RFC 2782) and use them in priority and weight order. Within one priority, clients <span class="kw">SHOULD</span> use the weighted random selection of RFC 2782; a fixed order by descending weight <span class="kw">MAY</span> be used where results must be repeatable, as in tests.</li>
 <li><strong>Default.</strong> Otherwise use <code>S:443</code>.</li>
 </ol>
 <p>If <code>S</code> carries a port, skip steps 1 and 2 and connect to that port directly.</p>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
   <span class="k">&quot;hail.server&quot;</span>: <span class="s">&quot;hail.example.com:443&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/well-known.json"><code>schemas/well-known.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/well-known.json"><code>schemas/v1/well-known.json</code></a></figcaption></figure>
 <p>Rules:</p>
 <ol>
 <li>The TLS certificate presented by the target host <span class="kw">MUST</span> be valid for that host (the delegated name, not <code>S</code>). The well-known file itself <span class="kw">MUST</span> be fetched over HTTPS with a certificate valid for <code>S</code>.</li>
 <li>Clients <span class="kw">MUST NOT</span> follow HTTP redirects when fetching the well-known file.</li>
 <li>Clients <span class="kw">MUST</span> refuse targets that resolve to loopback, link local, private (RFC 1918, RFC 4193) or otherwise non public addresses, unless an operator has configured an explicit exception for testing.</li>
-<li>A successful result <span class="kw">SHOULD</span> be cached for the <code>Cache-Control</code> max-age of the well-known answer (or the SRV TTL), clamped to between 1 hour and 48 hours. A failure <span class="kw">SHOULD</span> be cached for 10 minutes.</li>
+<li>A successful result <span class="kw">SHOULD</span> be cached for the <code>Cache-Control</code> max-age of the well-known answer (or the SRV TTL), clamped to between 1 hour and 48 hours. When the resolver does not report the SRV TTL, 1 hour is used. A failure <span class="kw">SHOULD</span> be cached for 10 minutes.</li>
 <li>The delegated host only serves the API. Identifiers keep using the server name: <code>@jeamxn.assistant:example.com</code> stays <code>example.com</code> even though the requests go to <code>hail.example.com</code>.</li>
 </ol>
 <h2 id="2-from-handle-to-principal"><span class="secno">2</span><span class="ht">From handle to principal</span><a class="anchor" href="#2-from-handle-to-principal" aria-label="Link to this section">#</a></h2>
@@ -126,7 +126,7 @@
   <span class="k">&quot;principalId&quot;</span>: <span class="s">&quot;@~01M996Y7N38PR21BYY870PFZ44:example.com&quot;</span><span class="p">,</span>
   <span class="k">&quot;kind&quot;</span>: <span class="s">&quot;agent&quot;</span><span class="p">,</span>
   <span class="k">&quot;cardUrl&quot;</span>: <span class="s">&quot;https://hail.example.com/_hail/federation/v1/principals/%40~01M996Y7N38PR21BYY870PFZ44%3Aexample.com/card&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/resolve.json"><code>schemas/resolve.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/resolve.json"><code>schemas/v1/resolve.json</code></a></figcaption></figure>
 <ol>
 <li><code>resolve</code> <span class="kw">MUST</span> require a signed request (<a href="/spec/identity-keys/">05</a>). Unsigned requests get 401 <code>HAIL_UNAUTHORIZED</code>.</li>
 <li>A principal that does not exist and a principal the caller may not see <span class="kw">MUST</span> get the same answer: 404 <code>HAIL_NOT_FOUND</code>, with the same body and similar timing. This keeps contact policies from leaking who exists. A principal with contact policy <code>owner</code> is never visible to other servers.</li>
@@ -145,14 +145,14 @@
   <span class="k">&quot;specVersions&quot;</span>: <span class="p">[</span><span class="s">&quot;1.0&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;conversationVersions&quot;</span>: <span class="p">[</span><span class="s">&quot;1&quot;</span><span class="p">]</span><span class="p">,</span>
   <span class="k">&quot;extensions&quot;</span>: <span class="p">[</span><span class="s">&quot;https://hailprotocol.org/ext/v1&quot;</span><span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/server.json"><code>schemas/server.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/server.json"><code>schemas/v1/server.json</code></a></figcaption></figure>
 <p><code>GET /_hail/federation/v1/keys</code> returns the server keys (<a href="/spec/identity-keys/">05</a>).</p>
     </div>
     <nav class="pager" aria-label="Previous and next document">
       <a class="prev" href="/spec/namespaces/" rel="prev"><span class="pl">Previous</span><span class="pt">03. Spelling and namespaces</span></a>
       <a class="next" href="/spec/identity-keys/" rel="next"><span class="pl">Next</span><span class="pt">05. Identity and keys</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/04-discovery.md"><code>spec/04-discovery.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/04-discovery.md"><code>spec/04-discovery.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

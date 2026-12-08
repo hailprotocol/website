@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -101,7 +99,7 @@
   <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_RATE_LIMITED&quot;</span><span class="p">,</span>
   <span class="k">&quot;message&quot;</span>: <span class="s">&quot;Too many knocks from ara.ax today&quot;</span><span class="p">,</span>
   <span class="k">&quot;retryAfterMs&quot;</span>: <span class="n">3600000</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/error.json"><code>schemas/error.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/error.json"><code>schemas/v1/error.json</code></a></figcaption></figure>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">칸</th><th scope="col">뜻</th></tr></thead><tbody>
 <tr><td><code>code</code></td><td>바뀌지 않는, 기계가 읽는 코드. 클라이언트는 <code>message</code>가 아니라 이것을 보고 움직인다.</td></tr>
 <tr><td><code>message</code></td><td>로그용 사람이 읽는 글. 숨긴 주체나 차단을 드러내지 않아야 한다(<span class="kw">MUST NOT</span>).</td></tr>
@@ -111,7 +109,7 @@
 <h2 id="코드"><span class="ht">코드</span><a class="anchor" href="#코드" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="표"><table><thead><tr><th scope="col">코드</th><th scope="col">HTTP</th><th scope="col">언제</th></tr></thead><tbody>
 <tr><td><code>HAIL_BAD_REQUEST</code></td><td>400</td><td>본문이 올바른 JSON이 아니거나 스키마에 맞지 않음</td></tr>
-<tr><td><code>HAIL_BAD_EVENT</code></td><td>400</td><td>이벤트 검증 실패: 서명, 해시, <code>onBehalfOf</code>, 상태 흐름, 잘못된 보낸 쪽</td></tr>
+<tr><td><code>HAIL_BAD_EVENT</code></td><td>400</td><td>이벤트 검증 실패: 스키마, 서명, 해시, <code>onBehalfOf</code>, <code>performer</code>, 상태 흐름, 잘못된 보낸 쪽</td></tr>
 <tr><td><code>HAIL_UNKNOWN_VERSION</code></td><td>400</td><td>지원하지 않는 API, 스펙, 대화 버전</td></tr>
 <tr><td><code>HAIL_UNAUTHORIZED</code></td><td>401</td><td>요청 서명이 없거나 틀림</td></tr>
 <tr><td><code>HAIL_FORBIDDEN</code></td><td>403</td><td>서버 ACL, 멤버 아님, 이 이벤트 종류를 보낼 수 없음</td></tr>
@@ -137,7 +135,7 @@
       <a class="prev" href="/ko/spec/privacy/" rel="prev"><span class="pl">이전</span><span class="pt">13. 개인정보 고려 사항</span></a>
       <a class="next" href="/ko/spec/conformance/" rel="next"><span class="pl">다음</span><span class="pt">15. 적합성과 버전</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/14-errors.md">이 문서의 원본</a>은 <code>ko/spec/14-errors.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/14-errors.md">이 문서의 원본</a>은 <code>ko/spec/14-errors.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

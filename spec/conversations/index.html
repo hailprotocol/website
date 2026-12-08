@@ -153,7 +153,7 @@
   <span class="p">}</span><span class="p">,</span>
   <span class="k">&quot;depth&quot;</span>: <span class="n">3</span><span class="p">,</span>
   <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/event.json"><code>schemas/event.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/events.json"><code>vectors/events.json</code></a>, case <code>cases</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/event.json"><code>schemas/v1/event.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/events.json"><code>vectors/events.json</code></a>, case <code>cases</code></figcaption></figure>
 <p>The block above is replaced from <code>vectors/events.json</code> by <code>scripts/sync-docs.mjs</code>, so the values are real.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td><code>type</code></td><td>Yes</td><td>Event type (<a href="/spec/namespaces/">03</a>).</td></tr>
@@ -178,7 +178,7 @@
 <tr><td><code>hail.conversation.tombstone</code></td><td><code>successor</code> conversation ID, optional <code>reason</code></td><td>Creator, or the host operator</td></tr>
 <tr><td><code>hail.member</code></td><td><code>membership</code> (<code>invite</code>, <code>join</code>, <code>leave</code>, <code>remove</code>), <code>principal</code>, optional <code>reason</code></td><td><code>invite</code> and <code>remove</code>: members allowed by config; <code>join</code>: the invited principal; <code>leave</code>: the principal itself</td></tr>
 <tr><td><code>hail.message</code></td><td><code>parts</code> (A2A Parts), optional <code>replyTo</code> event ID, optional <code>taskId</code></td><td>Members</td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code> (Parts), optional <code>grantId</code>, optional <code>budget</code></td><td>Members (<a href="/spec/tasks/">07</a>)</td></tr>
+<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>input</code> (Parts), <code>performer</code> (optional only in <code>direct</code> conversations), optional <code>grantId</code>, optional <code>budget</code></td><td>Members (<a href="/spec/tasks/">07</a>)</td></tr>
 <tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code>, <code>reason</code> (only for auth required), optional <code>message</code></td><td>Performer of the task</td></tr>
 <tr><td><code>hail.task.artifact</code></td><td><code>taskId</code>, <code>artifact</code> (A2A Artifact), optional <code>append</code>, <code>lastChunk</code></td><td>Performer</td></tr>
 <tr><td><code>hail.task.cancel</code></td><td><code>taskId</code>, optional <code>reason</code></td><td>Requester, or the owner of either side</td></tr>
@@ -220,7 +220,7 @@
 <tr><td><code>hail.conversation.config</code></td><td><code>joinRule</code>, <code>historyVisibility</code></td></tr>
 <tr><td><code>hail.conversation.tombstone</code></td><td><code>successor</code></td></tr>
 <tr><td><code>hail.member</code></td><td><code>membership</code>, <code>principal</code></td></tr>
-<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code></td></tr>
+<tr><td><code>hail.task.request</code></td><td><code>taskId</code>, <code>skill</code>, <code>performer</code></td></tr>
 <tr><td><code>hail.task.status</code></td><td><code>taskId</code>, <code>state</code></td></tr>
 <tr><td><code>hail.task.artifact</code>, <code>hail.task.cancel</code></td><td><code>taskId</code></td></tr>
 <tr><td><code>hail.redaction</code></td><td><code>redacts</code></td></tr>
@@ -250,7 +250,7 @@
       <a class="prev" href="/spec/identity-keys/" rel="prev"><span class="pl">Previous</span><span class="pt">05. Identity and keys</span></a>
       <a class="next" href="/spec/tasks/" rel="next"><span class="pl">Next</span><span class="pt">07. Tasks</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/06-conversations.md"><code>spec/06-conversations.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/06-conversations.md"><code>spec/06-conversations.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

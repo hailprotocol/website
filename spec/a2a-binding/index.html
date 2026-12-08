@@ -166,7 +166,7 @@
       <span class="k">&quot;signature&quot;</span>: <span class="s">&quot;SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ&quot;</span>
     <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/agent-card.json"><code>schemas/agent-card.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, case <code>signedCard</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, case <code>signedCard</code></figcaption></figure>
 <p>To verify it: remove <code>signatures</code>, apply JCS to the rest, base64url encode it, join <code>protected</code> and that string with a dot, and verify the Ed25519 signature with the key <code>ed25519:2026a</code> from <code>GET https://ara.ax/_hail/federation/v1/keys</code>.</p>
 <h2 id="3-entry-point-and-operations"><span class="secno">3</span><span class="ht">Entry point and operations</span><a class="anchor" href="#3-entry-point-and-operations" aria-label="Link to this section">#</a></h2>
 <p>The card lists <code>https://&lt;host&gt;/_hail/a2a/v1/&lt;principalId&gt;</code> (percent encoded) as its HTTP+JSON interface. Through it:</p>
@@ -205,7 +205,7 @@
       <a class="prev" href="/spec/federation-api/" rel="prev"><span class="pl">Previous</span><span class="pt">09. Federation API</span></a>
       <a class="next" href="/spec/bridges/" rel="next"><span class="pl">Next</span><span class="pt">11. Bridges</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/10-a2a-binding.md"><code>spec/10-a2a-binding.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/10-a2a-binding.md"><code>spec/10-a2a-binding.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

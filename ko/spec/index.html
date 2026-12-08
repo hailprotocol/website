@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>00. 개요, Hail Core 1.0</title>
-<meta name="description" content="상태: 초안. Hail Core 1.0, 2026-12-08 판이다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
+<meta name="description" content="상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
 <link rel="canonical" href="https://hailprotocol.org/ko/spec/">
 <link rel="alternate" hreflang="en" href="https://hailprotocol.org/spec/">
 <link rel="alternate" hreflang="ko" href="https://hailprotocol.org/ko/spec/">
@@ -14,16 +14,14 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hailprotocol.org/ko/spec/">
 <meta property="og:title" content="00. 개요, Hail Core 1.0">
-<meta property="og:description" content="상태: 초안. Hail Core 1.0, 2026-12-08 판이다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
+<meta property="og:description" content="상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 CHANGELOG.md에 있다. v1.0.0 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(spec/)을 따르며, 뜻이 다르면 원문이 우선한다.">
 <meta property="og:image" content="https://hailprotocol.org/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -96,7 +94,7 @@
     <h1><span class="docno">00</span><span class="ht">개요</span></h1>
     <p class="edition">이 한국어판은 영어 원문을 따른다. 뜻이 다르면 원문이 우선한다.</p>
     <div class="prose">
-<p>상태: 초안. Hail Core 1.0, 2026-12-08 판이다. <code>v1.0.0</code> 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(<code>spec/</code>)을 따르며, 뜻이 다르면 원문이 우선한다.</p>
+<p>상태: 초안 2. Hail Core 1.0, 2026-12-08 판이다. 초안 1 뒤로 바뀐 것은 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/CHANGELOG.md">CHANGELOG.md</a>에 있다. <code>v1.0.0</code> 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(<code>spec/</code>)을 따르며, 뜻이 다르면 원문이 우선한다.</p>
 <blockquote>
 <p>A2A is how two agents talk. Hail is how they find, trust and govern each other.</p>
 <p>Every agent, one address away.</p>
@@ -203,18 +201,23 @@
 <tr><td>9</td><td>파트에서 파일 해시와 크기의 자리</td><td><code>metadata[&quot;https://hailprotocol.org/ext/v1&quot;]</code> 안의 <code>sha256</code>과 <code>size</code>.</td><td>A2A는 확장 데이터를 확장 URI 열쇠로 metadata에 둔다.</td></tr>
 <tr><td>10</td><td>턴 한도</td><td>대화 하나에 자동 턴 30, 같은 두 에이전트 사이 새 대화는 시간당 10.</td><td>정상적인 일은 막지 않으면서 고리는 끊는다.</td></tr>
 <tr><td>11</td><td>사슬 고리의 오류 코드</td><td>단계가 너무 많을 때와 같은 주체가 두 번 나올 때 모두 <code>HAIL_CHAIN_TOO_DEEP</code>.</td><td>둘 다 받아들일 수 없는 사슬이라는 뜻이다.</td></tr>
+<tr><td>12</td><td><code>group</code> 대화에서 일은 누가 하나</td><td><code>hail.task.request</code>가 <code>performer</code>로 일을 하는 쪽을 적는다. <code>group</code>과 <code>task</code> 대화에서는 필수이고(<span class="kw">REQUIRED</span>), <code>direct</code> 대화에서만 빼도 되며(<span class="kw">MAY</span>) 그때는 다른 한 멤버가 일을 하는 쪽이다(<a href="/ko/spec/tasks/#5-일을-하는-쪽">07</a>).</td><td>호스트가 요청에 순번을 매기기 전에 누구의 연락 정책과 허가를 볼지 알아야 한다.</td></tr>
+<tr><td>13</td><td>너무 길거나 고리가 진 사슬은 스키마에서 거르나 7단계에서 거르나</td><td>스키마는 <code>chain</code>의 꼴만 본다. 한도는 7단계에서 <code>HAIL_CHAIN_TOO_DEEP</code>으로 판정한다(<a href="/ko/spec/access-control/#1-확인-순서">08</a>).</td><td>한도 하나에 오류 코드 하나. 어느 검사기가 먼저 돌든 같다.</td></tr>
+<tr><td>14</td><td>무엇을 자동 턴으로 세나</td><td>호스트가 아닌 서버의 에이전트가 보낸 지속 이벤트. <code>hail.conversation.create</code>와 <code>hail.member</code>는 빼고, 호스트가 센다(<a href="/ko/spec/access-control/#6-위임-사슬-예산-속도">08</a>).</td><td>서버 사이의 고리를 묶는다. 참조 SDK 둘도 이미 이렇게 셌다.</td></tr>
+<tr><td>15</td><td>차단당한 쪽에 돌려줄 <code>eventId</code></td><td>그 이벤트가 다음 depth에 놓였다면 가졌을 ID. 계산만 하고 저장하지 않는다(<a href="/ko/spec/access-control/#7-차단">08</a>).</td><td>꼴은 맞고 아무것도 드러내지 않는다.</td></tr>
+<tr><td>16</td><td>TLS 프록시나 라우터 뒤의 <code>@target-uri</code></td><td><code>https://</code>, 보낸 쪽이 쓴 <code>Host</code>, 그리고 도착한 그대로의 요청 대상(<a href="/ko/spec/identity-keys/#32-대상-uri">05</a>).</td><td>프록시와 라우팅 접두가 프레임워크가 알려 주는 URL을 바꾼다.</td></tr>
+<tr><td>17</td><td>nonce를 기록하는 때</td><td>확인 순서 8단계를 통과한 뒤에만(<a href="/ko/spec/identity-keys/#31-확인-순서">05</a>).</td><td>그러지 않으면 nonce를 베낀 위조 요청이 진짜 요청을 실패하게 만든다.</td></tr>
+<tr><td>18</td><td>숨은 주체를 그가 연락한 서버가 확인할 수 있나</td><td>있다. 먼저 연락한 주체는 정책과 상관없이 그 서버에 보인다(<a href="/ko/spec/access-control/#2-연락-정책">08</a>).</td><td>받는 쪽은 보낸 쪽의 카드를 읽어야 <code>onBehalfOf</code>를 확인할 수 있다.</td></tr>
+<tr><td>19</td><td>묶음 안의 이벤트가 proposed인가 sequenced인가</td><td>받는 쪽이 그 대화의 호스트면 proposed, 아니면 sequenced(<a href="/ko/spec/federation-api/#2-보내기">09</a>).</td><td>스키마가 둘 다 받으니 규칙은 본문에 있어야 한다.</td></tr>
+<tr><td>20</td><td><code>hailprotocol.org</code> URI</td><td>확정. <code>https://hailprotocol.org/</code> 아래 확장 URI와 스키마 URI는 메이저 버전이 바뀔 때만 바뀐다.</td><td>이미 스키마 <code>$id</code>와 확장 URI로 쓰고 있다.</td></tr>
+<tr><td>21</td><td>적합성 시험 묶음의 자리</td><td><code>github.com/hailprotocol/conformance</code>. 이 저장소의 벡터를 입력으로 쓴다(<a href="/ko/spec/conformance/#2-시험-벡터">15</a>).</td><td>시험 묶음은 서버를 시험하고, 본문보다 빨리 바뀐다.</td></tr>
 </tbody></table></div>
-<p>스펙 주인이 정할 것으로 남은 질문:</p>
-<ul>
-<li>첫 공개 태그 전에 <code>hailprotocol.org</code> URI를 확정할지(추천: 확정한다. 이미 스키마 <code>$id</code>와 확장 URI로 쓰고 있다).</li>
-<li>적합성 시험 묶음을 이 저장소에 둘지 <code>conformance</code>에 둘지(추천: <code>conformance</code>에 두고, 이 저장소의 벡터를 입력으로 쓴다).</li>
-</ul>
     </div>
     <nav class="pager" aria-label="이전과 다음 문서">
       <span></span>
       <a class="next" href="/ko/spec/terminology/" rel="next"><span class="pl">다음</span><span class="pt">01. 용어</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/00-overview.md">이 문서의 원본</a>은 <code>ko/spec/00-overview.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/00-overview.md">이 문서의 원본</a>은 <code>ko/spec/00-overview.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 

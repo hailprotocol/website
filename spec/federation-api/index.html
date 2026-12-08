@@ -115,14 +115,14 @@
 <li><code>txnId</code> is 1 to 64 characters of <code>[A-Za-z0-9._~-]</code>, unique per origin and destination. A ULID is <span class="kw">RECOMMENDED</span>.</li>
 <li>At most 50 events and 50 ephemeral signals per transaction, and at most 1 MiB (1,048,576 bytes) of body. Larger requests get 413 <code>HAIL_TOO_LARGE</code>.</li>
 <li>The answer is 200 with one result per event, in request order, even if some events failed. A repeated <code>txnId</code> returns the stored answer.</li>
-<li>A participant sends unsequenced events (schema <code>proposed-event</code>) to the host. The host sends sequenced events (schema <code>event</code>) to participants.</li>
+<li>A participant sends unsequenced events (schema <code>proposed-event</code>) to the host. The host sends sequenced events (schema <code>event</code>) to participants. A receiver tells them apart by the conversation ID: for a conversation it hosts, every event <span class="kw">MUST</span> be a proposed event; for any other conversation, every event <span class="kw">MUST</span> be a sequenced event from its host. Anything else is refused with <code>HAIL_BAD_EVENT</code>.</li>
 </ul>
 <figure class="code"><span class="lang-tag">JSON</span><pre tabindex="0"><code><span class="p">{</span>
   <span class="k">&quot;results&quot;</span>: <span class="p">[</span>
     <span class="p">{</span> <span class="k">&quot;eventId&quot;</span>: <span class="s">&quot;$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs&quot;</span> <span class="p">}</span><span class="p">,</span>
     <span class="p">{</span> <span class="k">&quot;error&quot;</span>: <span class="p">{</span> <span class="k">&quot;code&quot;</span>: <span class="s">&quot;HAIL_GRANT_REQUIRED&quot;</span><span class="p">,</span> <span class="k">&quot;message&quot;</span>: <span class="s">&quot;No grant covers skill:schedule.book&quot;</span> <span class="p">}</span> <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/transaction-result.json"><code>schemas/transaction-result.json</code></a></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/transaction-result.json"><code>schemas/v1/transaction-result.json</code></a></figcaption></figure>
 <h2 id="3-events-and-state"><span class="secno">3</span><span class="ht">Events and state</span><a class="anchor" href="#3-events-and-state" aria-label="Link to this section">#</a></h2>
 <p><code>GET conversations/{id}/events</code> answers only if the caller&#39;s server has, or had, a member in the conversation, and only with events that the conversation&#39;s <code>historyVisibility</code> allows it to see (<code>joined</code>: from the member&#39;s join onward; <code>shared</code>: everything). <code>next</code> is the depth to ask for next, or <code>null</code> at the end.</p>
 <p><code>GET conversations/{id}/state</code> is how a new participant learns the current members and configuration before it fetches history.</p>
@@ -135,7 +135,7 @@
       <a class="prev" href="/spec/access-control/" rel="prev"><span class="pl">Previous</span><span class="pt">08. Access control</span></a>
       <a class="next" href="/spec/a2a-binding/" rel="next"><span class="pl">Next</span><span class="pt">10. A2A binding</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/09-federation-api.md"><code>spec/09-federation-api.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/09-federation-api.md"><code>spec/09-federation-api.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

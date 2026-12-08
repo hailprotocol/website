@@ -125,7 +125,7 @@
   <span class="k">&quot;signatures&quot;</span>: <span class="p">{</span>
     <span class="k">&quot;ed25519:2026a&quot;</span>: <span class="s">&quot;BmDfr9YnKpJCo9Z5_aIuDEYTy-CYsparmW3nKAuUU_pLmrDSEP6WOftbMiQ8GlNiVYjAVDBlh-69HpulHB3oAg&quot;</span>
   <span class="p">}</span>
-<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/keys.json"><code>schemas/keys.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, case <code>document</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>Checked against <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/keys.json"><code>schemas/v1/keys.json</code></a>, copied from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/server-keys.json"><code>vectors/server-keys.json</code></a>, case <code>document</code></figcaption></figure>
 <p>This document is copied from <code>vectors/server-keys.json</code>, so the signature is real.</p>
 <p>A server learns another server&#39;s keys by fetching them directly over HTTPS. It <span class="kw">SHOULD</span> cache them until <code>validUntilTs</code> and <span class="kw">MUST NOT</span> accept a key document whose <code>serverName</code> differs from the host it asked.</p>
 <h2 id="3-request-signatures"><span class="secno">3</span><span class="ht">Request signatures</span><a class="anchor" href="#3-request-signatures" aria-label="Link to this section">#</a></h2>
@@ -155,12 +155,21 @@
 <li><code>alg</code> is <code>ed25519</code> and <code>keyid</code> names the server in <code>Hail-Origin</code>.</li>
 <li><code>Hail-Destination</code> is this server&#39;s name.</li>
 <li>Now is not before <code>created</code> minus 60 seconds and not after <code>expires</code>; <code>expires</code> minus <code>created</code> is at most 300.</li>
-<li>The nonce has not been seen from this origin within the last 10 minutes.</li>
+<li>The nonce has not been seen from this origin within the last 10 minutes. This step only looks; it does not record the nonce.</li>
 <li><code>Content-Digest</code> matches the received body.</li>
 <li>The key is current, or old with <code>expiredTs</code> after <code>created</code>, and not revoked.</li>
 <li>The signature verifies over the reconstructed signature base.</li>
 </ol>
 <p>Only after all eight checks does the request reach access control (<a href="/spec/access-control/">08</a>).</p>
+<p>The receiver <span class="kw">MUST</span> record the nonce only after step 8 has passed. Recording it earlier would let a forged request that copies a real nonce make the real request fail.</p>
+<h3 id="32-target-uri"><span class="secno">3.2</span><span class="ht">Target URI</span><a class="anchor" href="#32-target-uri" aria-label="Link to this section">#</a></h3>
+<p><code>@target-uri</code> is the absolute URI the sender requested: <code>https://</code>, the authority, then the path and query exactly as sent.</p>
+<ol>
+<li>The authority is the federation host found by discovery (<a href="/spec/discovery/">04</a>), in lower case, with the port only when it is not 443. When the server name is delegated, it is the delegated host (<code>hail.example.com</code>), not the server name.</li>
+<li>The sender puts the same authority in the <code>Host</code> header.</li>
+<li>The receiver rebuilds the URI from the <code>Host</code> header and the request target as it arrived, before any percent decoding, removal of a routing prefix or other rewriting. The query string is part of it, so <code>GET conversations/{id}/events?from=4</code> is signed with its query.</li>
+<li>A receiver behind a TLS proxy uses the scheme <code>https</code> and the <code>Host</code> the sender used. If the proxy changes the <code>Host</code> header or the path, the receiver <span class="kw">MUST</span> be configured with its public authority and path prefix and use those instead.</li>
+</ol>
 <h2 id="4-event-signatures"><span class="secno">4</span><span class="ht">Event signatures</span><a class="anchor" href="#4-event-signatures" aria-label="Link to this section">#</a></h2>
 <p>Each event carries two signatures, explained in <a href="/spec/conversations/#5-hashes-signatures-and-the-event-id">06</a>:</p>
 <ul>
@@ -181,7 +190,7 @@
       <a class="prev" href="/spec/discovery/" rel="prev"><span class="pl">Previous</span><span class="pt">04. Discovery</span></a>
       <a class="next" href="/spec/conversations/" rel="next"><span class="pl">Next</span><span class="pt">06. Conversations and events</span></a>
     </nav>
-    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/spec/05-identity-keys.md"><code>spec/05-identity-keys.md</code></a> at commit <code>8e9edca086a1</code>.</p>
+    <p class="doc-src">Built from <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/spec/05-identity-keys.md"><code>spec/05-identity-keys.md</code></a> at commit <code>8e123daf5182</code>.</p>
   </main>
 </div>
 

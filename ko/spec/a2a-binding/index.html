@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="page-doc">
@@ -169,7 +167,7 @@
       <span class="k">&quot;signature&quot;</span>: <span class="s">&quot;SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ&quot;</span>
     <span class="p">}</span>
   <span class="p">]</span>
-<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/schemas/agent-card.json"><code>schemas/agent-card.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, 사례 <code>signedCard</code></figcaption></figure>
+<span class="p">}</span></code></pre><figcaption>검사 스키마 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/schemas/v1/agent-card.json"><code>schemas/v1/agent-card.json</code></a>, 원본 <a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/vectors/card-signature.json"><code>vectors/card-signature.json</code></a>, 사례 <code>signedCard</code></figcaption></figure>
 <p>확인하는 법: <code>signatures</code>를 빼고 나머지에 JCS를 적용해 base64url로 인코딩한다. <code>protected</code>와 그 문자열을 점으로 잇고, <code>GET https://ara.ax/_hail/federation/v1/keys</code>에서 받은 <code>ed25519:2026a</code> 키로 Ed25519 서명을 확인한다.</p>
 <h2 id="3-입구와-동작"><span class="secno">3</span><span class="ht">입구와 동작</span><a class="anchor" href="#3-입구와-동작" aria-label="이 절로 바로 가는 링크">#</a></h2>
 <p>카드는 <code>https://&lt;호스트&gt;/_hail/a2a/v1/&lt;주체 ID&gt;</code>(퍼센트 인코딩)를 HTTP+JSON 인터페이스로 적는다. 이 입구로는 다음과 같이 동작한다.</p>
@@ -208,7 +206,7 @@
       <a class="prev" href="/ko/spec/federation-api/" rel="prev"><span class="pl">이전</span><span class="pt">09. 연합 API</span></a>
       <a class="next" href="/ko/spec/bridges/" rel="next"><span class="pl">다음</span><span class="pt">11. 다리</span></a>
     </nav>
-    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e9edca086a1185ea6420b9b8c79f0db05f9c1a1/ko/spec/10-a2a-binding.md">이 문서의 원본</a>은 <code>ko/spec/10-a2a-binding.md</code>, 커밋 <code>8e9edca086a1</code>에서 만들었다.</p>
+    <p class="doc-src"><a href="https://github.com/hailprotocol/specification/blob/8e123daf5182757a245445c70c1554ed2c84280d/ko/spec/10-a2a-binding.md">이 문서의 원본</a>은 <code>ko/spec/10-a2a-binding.md</code>, 커밋 <code>8e123daf5182</code>에서 만들었다.</p>
   </main>
 </div>
 
