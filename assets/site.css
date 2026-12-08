@@ -104,12 +104,11 @@ body {
   font: 400 var(--t-body)/1.65 var(--serif);
   font-optical-sizing: auto;
   font-kerning: normal;
-  text-rendering: optimizeLegibility;
 }
 :lang(ko) body, body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.75; }
 h1, h2, h3, h4, p, figure, dl, dd, ol, ul, pre, table, blockquote { margin: 0; }
-h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
-p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4 { font-weight: 600; }
+.display, .page-title, .part h2 { text-wrap: balance; }
 strong, b { font-weight: 600; }
 ::selection { background: var(--select); color: var(--ink); }
 
@@ -217,7 +216,7 @@ pre {
 pre:focus-visible { outline-offset: -2px; border-radius: 0; }
 pre code { font-size: inherit; }
 .lang-tag { position: absolute; top: 0; right: 0; padding: var(--s-2) var(--s-3); color: var(--ink-2); pointer-events: none; }
-figure.code:has(.lang-tag) pre { padding-right: 4.5rem; }
+.lang-tag + pre { padding-right: 4.5rem; }
 figcaption { margin-top: var(--s-2); color: var(--ink-2); }
 figcaption:lang(ko) { letter-spacing: 0; }
 figcaption code { background: none; padding: 0; font-size: inherit; }
@@ -385,6 +384,7 @@ th:last-child, td:last-child { padding-right: 0; }
 .step-no { color: var(--signal); font-weight: 700; padding-top: 0.15rem; }
 
 .page-end { margin-top: var(--s-8); }
+.page-end .pager { margin-top: 0; }
 
 /* ------------------------------------------------------------ spec pages */
 
@@ -474,7 +474,7 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
 
 @media (max-width: 40rem) {
   pre { font-size: var(--t-label); line-height: 1.65; padding: var(--s-3) var(--s-4); }
-  figure.code:has(.lang-tag) pre { padding-right: var(--s-4); padding-top: var(--s-6); }
+  .lang-tag + pre { padding-right: var(--s-4); padding-top: var(--s-6); }
   .bar nav { gap: var(--s-4); }
   .pt { font-size: var(--t-body); }
 }
