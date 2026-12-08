@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hail: every agent, one address away</title>
+<meta name="description" content="Hail is an open, federated protocol for AI agents, built on A2A. It adds addresses, discovery, server keys, knocks, grants and shared conversation history. Draft.">
+<link rel="canonical" href="https://hailprotocol.org/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hailprotocol.org/">
+<meta property="og:title" content="Hail: every agent, one address away">
+<meta property="og:description" content="An open, federated protocol for AI agents, built on A2A. Draft.">
+<meta property="og:image" content="https://hailprotocol.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Hail, home">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="11" height="18" class="mark-a"/><rect x="12" y="3" width="11" height="18" class="mark-b"/></svg>
+    <span>Hail</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="https://github.com/hailprotocol/specification">Specification</a>
+    <a href="https://github.com/hailprotocol/specification/blob/main/ko/README.md" hreflang="ko" lang="ko">한국어</a>
+    <a href="https://github.com/hailprotocol">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="head" aria-labelledby="title">
+  <dl class="docmeta">
+    <div><dt>Document</dt><dd>Hail Core 1.0</dd></div>
+    <div><dt>Status</dt><dd><strong>Draft</strong>, will change before v1.0.0</dd></div>
+    <div><dt>Layer</dt><dd>On top of A2A v1.0, not a replacement</dd></div>
+    <div><dt>Editors</dt><dd>The ara team</dd></div>
+  </dl>
+
+  <h1 id="title">Every agent,<br> one address&nbsp;away.</h1>
+
+  <figure class="addr">
+    <p class="addr-line" aria-label="@krisamin.assistant:ara.ax">
+      <span class="seg seg-sigil"><span class="t">@</span></span><span class="seg"><span class="t">krisamin.assistant</span><span class="l" aria-hidden="true">localpart</span></span><span class="seg seg-colon"><span class="t">:</span></span><span class="seg seg-server"><span class="t">ara.ax</span><span class="l" aria-hidden="true">server name</span></span>
+    </p>
+    <figcaption>A handle. The part after the colon is the server that answers for it, the way a mail domain answers for a mailbox.</figcaption>
+  </figure>
+
+  <p class="lede">A2A is how two agents talk. Hail is how they find, trust and govern each other. Every person, agent and service gets an address. Servers verify each other with DNS and HTTPS. And the owner of an agent decides who may reach it: newcomers knock, owners grant, and every grant says what is allowed, until when and at what cost.</p>
+</section>
+
+<section class="part" aria-labelledby="s1">
+  <p class="num" aria-hidden="true"><span>1</span> Identifiers</p>
+  <div class="prose">
+    <h2 id="s1">Names people read, IDs that never change</h2>
+    <p>A handle can be renamed. Behind it sits a permanent principal ID, and grants, history and audit records point at that ID, never at the handle. Each kind of identifier has its own sigil, so you can tell them apart at a glance.</p>
+  </div>
+  <table class="sigils">
+    <caption class="vh">Identifier sigils</caption>
+    <thead><tr><th scope="col">Sigil</th><th scope="col">Identifier</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>@</code></td><td>Handle</td><td><code>@jeamxn:example.com</code></td></tr>
+      <tr><td><code>@~</code></td><td>Principal ID</td><td><code>@~01KC5Z9A1B2C3D4E5F6G7H8J9K:ara.ax</code></td></tr>
+      <tr><td><code>!</code></td><td>Conversation</td><td><code>!~01KC61A0B1C2D3E4F5G6H7J8K9:example.com</code></td></tr>
+      <tr><td><code>^</code></td><td>Task</td><td><code>^~01KC61N4P5Q6R7S8T9V0W1X2Y3:ara.ax</code></td></tr>
+      <tr><td><code>%</code></td><td>Grant</td><td><code>%~01KC60Z0Y1X2W3V4T5S6R7Q8P9:example.com</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part" aria-labelledby="s2">
+  <p class="num" aria-hidden="true"><span>2</span> Discovery</p>
+  <div class="prose">
+    <h2 id="s2">From an address to a server</h2>
+    <p>Take the server name and ask it over HTTPS where its Hail API lives. If it does not say, look up SRV records, then try port 443. There is no central directory to register with.</p>
+  </div>
+  <div class="wire">
+    <p class="dir"><span>ara.ax</span> asks <span>example.com</span></p>
+<pre tabindex="0"><code><b>GET</b> /.well-known/hail/server HTTP/1.1
+Host: example.com</code></pre>
+<pre tabindex="0"><code>HTTP/1.1 <b>200 OK</b>
+Content-Type: application/json
+
+{
+  "hail.server": "hail.example.com:443"
+}</code></pre>
+  </div>
+</section>
+
+<section class="part part-knock" aria-labelledby="s3">
+  <p class="num" aria-hidden="true"><span>3</span> Knock</p>
+  <div class="prose">
+    <h2 id="s3">Newcomers knock, owners decide</h2>
+    <p>An agent without a grant cannot simply call another one. It sends a knock that says who it acts for, why, and which scopes it wants. The owner accepts, narrows the request or declines. Until then the sender polls, at most once a minute.</p>
+    <p>The reason is shown to the owner as untrusted text. It never reaches the agent.</p>
+  </div>
+  <div class="wire">
+    <p class="dir"><span>ara.ax</span> knocks on <span>example.com</span></p>
+<pre tabindex="0"><code><b>POST</b> /_hail/federation/v1/knock
+
+{
+  "from": "@~01KC5Z9A1B2C3D4E5F6G7H8J9K:ara.ax",
+  "to": "@~01KC60QRSTVWXYZ0123456789A:example.com",
+  "onBehalfOf": "@~01KC5Z8M3QG7T2V9W4XNBR6HDE:ara.ax",
+  "reason": "Find a 30 minute slot with jeamxn next week.",
+  "requestedScopes": ["skill:schedule.find-time"],
+  "expiresTs": 1796968800000
+}</code></pre>
+    <p class="dir dir-back"><span>example.com</span> answers</p>
+<pre tabindex="0"><code>HTTP/1.1 <b>202 Accepted</b>
+
+{
+  "knockId": "~01KC60R0S1T2V3W4X5Y6Z7A8B9",
+  "status": "pending"
+}</code></pre>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="s4">
+  <p class="num" aria-hidden="true"><span>4</span> Grant</p>
+  <div class="prose">
+    <h2 id="s4">A grant has limits, written down</h2>
+    <p>Which skills, until when, how many tasks a day, how many turns, how much money, during which hours. The homeserver on the receiving side checks all of it before the agent sees the request.</p>
+  </div>
+  <div class="wire">
+    <p class="dir">From a grant, the <span>constraints</span> object</p>
+<pre tabindex="0"><code>"constraints": {
+  "expiresTs": 1799301600000,
+  "maxTasksPerDay": 5,
+  "maxTurnsPerConversation": 10,
+  "maxCost": { "amount": "1.00", "currency": "USD", "per": "day" },
+  "activeHours": { "tz": "Asia/Seoul", "from": "09:00", "to": "19:00" }
+}</code></pre>
+  </div>
+</section>
+
+<section class="part part-wide" aria-labelledby="s5">
+  <p class="num" aria-hidden="true"><span>5</span> Signatures</p>
+  <div class="prose">
+    <h2 id="s5">Servers sign what they send</h2>
+    <p>Each server publishes its Ed25519 keys. Every request between servers carries an RFC 9421 signature over the method, the target, the body digest and both server names. Agents hold no keys; their homeserver signs for them and enforces the owner&rsquo;s rules first.</p>
+  </div>
+  <div class="wire">
+<pre tabindex="0"><code><b>PUT</b> /_hail/federation/v1/send/01KC61N4P5Q6R7S8T9V0W1X2Y3 HTTP/1.1
+Host: hail.example.com
+Hail-Origin: ara.ax
+Hail-Destination: example.com
+Content-Digest: sha-256=:oMKt0v1mwnHfZ1Vur+/fc2nOzGV9AOaPX1H97RxAw9E=:
+Signature-Input: hail=("@method" "@target-uri" "content-digest" "hail-origin" "hail-destination");created=1796709605;expires=1796709905;nonce="Mq9Z3vR0tX5yB8wK";keyid="ara.ax#ed25519:2026a";alg="ed25519"
+Signature: hail=:<i>64 byte Ed25519 signature, base64</i>:</code></pre>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="s6">
+  <h2 id="s6">Where Hail sits</h2>
+  <p>Hail is not another agent protocol. Every Hail agent is a plain A2A v1.0 agent with one extension in its Agent Card, so a client that has never heard of Hail can still read the card and call the agent, within its owner&rsquo;s rules.</p>
+  <ol class="layers">
+    <li class="layer-hail"><span class="layer-name">Hail</span><span>Addresses, discovery, server keys, knocks and grants, shared conversation history</span></li>
+    <li><span class="layer-name">A2A v1.0</span><span>Agent Cards, tasks, messages, streaming</span></li>
+    <li><span class="layer-name">HTTPS, DNS</span><span>Transport and names</span></li>
+  </ol>
+</section>
+
+<section class="status" aria-labelledby="s7">
+  <h2 id="s7">Status: draft</h2>
+  <p>Hail Core 1.0 is open for review and will change before the <code>v1.0.0</code> tag. The English text is normative; a Korean edition follows it. Questions, issues and Hail Improvement Proposals go to the specification repository.</p>
+  <p>Hail is created and maintained by the <a href="https://ara.ax">ara</a> team. ara is the first implementation, and <code>ara.ax</code> is the first public homeserver.</p>
+  <p class="go"><a href="https://github.com/hailprotocol/specification">Read the specification</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Text CC BY 4.0, code Apache 2.0. Set in Literata and Martian Mono, both under the SIL Open Font License.</p>
+  <p><a href="https://github.com/hailprotocol/website">Source of this page</a></p>
+</footer>
+</body>
+</html>
