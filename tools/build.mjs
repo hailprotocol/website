@@ -193,7 +193,7 @@ const NAV = [
   { href: "https://github.com/hailprotocol", label: "GitHub", match: () => false },
 ];
 
-const MARK = `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="11" height="18" class="mark-a"/><rect x="12" y="3" width="11" height="18" class="mark-b"/></svg>`;
+const MARK = `<svg class="mark" viewBox="0 13 64 38" aria-hidden="true"><path class="mark-a" d="M1 32A10 10 0 1 1 21 32A10 10 0 1 1 1 32ZM40 32A11.5 11.5 0 1 1 63 32A11.5 11.5 0 1 1 40 32ZM47 32A4.5 4.5 0 1 0 56 32A4.5 4.5 0 1 0 47 32Z"/><path class="mark-b" d="M26.39 14.908A23 23 0 0 1 26.39 49.092A3.5 3.5 0 0 1 21.706 43.89A16 16 0 0 0 21.706 20.11A3.5 3.5 0 0 1 26.39 14.908Z"/></svg>`;
 
 function header(path) {
   const items = NAV.map((n) => `<a href="${n.href}"${n.match(path) ? ' aria-current="page"' : ""}>${n.label}</a>`).join("\n    ");

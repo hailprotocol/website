@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <style>.a{fill:#161513}.b{fill:#b8360a}@media (prefers-color-scheme:dark){.a{fill:#ece7dc}.b{fill:#ff7b47}}</style>
-  <rect class="a" x="2" y="5" width="14" height="22"/>
-  <rect class="b" x="16" y="5" width="14" height="22"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32"><title>Hail</title><style>.a{fill:#161513}.b{fill:#b8360a}@media (prefers-color-scheme:dark){.a{fill:#ece7dc}.b{fill:#ff7b47}}</style><path class="a" d="M4 32A8 8 0 1 1 20 32A8 8 0 1 1 4 32ZM36 32A12 12 0 1 1 60 32A12 12 0 1 1 36 32ZM44 32A4 4 0 1 0 52 32A4 4 0 1 0 44 32Z"/><path class="b" d="M27.745 17.162A28 28 0 0 1 27.745 46.838A4 4 0 0 1 20.961 42.598A20 20 0 0 0 20.961 21.402A4 4 0 0 1 27.745 17.162Z"/></svg>
