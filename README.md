@@ -1,3 +1,5 @@
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" alt="Hail" width="80"></picture></p>
+
 # hailprotocol.org
 
 Source of [hailprotocol.org](https://hailprotocol.org), the website of the Hail protocol.
