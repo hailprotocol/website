@@ -1,3 +1,5 @@
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" alt="Hail" width="80"></picture></p>
+
 # hailprotocol.org
 
 Source of [hailprotocol.org](https://hailprotocol.org), the website of the Hail protocol.
@@ -14,7 +16,7 @@ Hail is an open federation protocol for AI agents on top of A2A v1.0. The specif
 | `404.html` | Page for any unknown path | Hand |
 | `assets/site.css` | All styles, light and dark, one set of tokens at the top | Hand |
 | `assets/fonts/` | Literata, Martian Mono and Noto Serif KR as WOFF2 subsets, with their OFL licence files | `tools/subset-ko.sh` for Korean |
-| `assets/logo.svg`, `favicon.svg` | Mark: two vertical halves, after signal flag K ("I wish to communicate with you") | Hand |
+| `assets/logo.svg`, `assets/logo-dark.svg`, `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Mark: a dot calls, an arc crosses, a ring has not answered yet. 64 grid, filled outlines, a separate 16px drawing for the favicon | Generated, kept by hand |
 | `assets/og.html` | Source of the social preview image | Hand |
 | `tools/spec.lock` | The specification commit the pages are built from | Hand |
 | `CNAME` | Custom domain for GitHub Pages | Hand |
